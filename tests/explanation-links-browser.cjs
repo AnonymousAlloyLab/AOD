@@ -40,7 +40,10 @@ async function exercise(browser) {
     // Ensure a test can never pass by clicking a fabricated relation.
     for(const {world,frame,relation,row} of links){
       const state=evidence[world].frames[frame-1];
-      if(relation)assert(state.fields[relation].tuples.some(t=>JSON.stringify(t)===JSON.stringify(row)));
+      if(relation){
+        const {tuples,sampleTuples}=state.fields[relation];
+        assert((tuples || sampleTuples).some(t=>JSON.stringify(t)===JSON.stringify(row)));
+      }
       else assert(Object.values(state.sets).some(s=>s.members.includes(row[0])));
     }
     reply={explanation,links};
@@ -184,7 +187,29 @@ async function exercise(browser) {
   },[]);
   await atom(dialog,name).click();
   await centered({'#resultCard':name});
-  assert.deepEqual(calls,[[6,'pair'],[6,'question'],[6,'question'],[58227,'pair'],[58227,'pair'],[7390,'witness']]);
+
+  // A sampled transition can be hidden by the default source. Show the
+  // full caption even when the same arrow has other events in the edit.
+  await page.setViewportSize({width:1320,height:810});
+  await open(26435);
+  assert.equal(await page.inputValue('#before .ie-source'),'State$0');
+  const transition=['State$1','Event$10','State$0'];
+  const dense=await explain('#explainPair',{
+    scene:'State$1 moves to State$0 on Event$10.',details:'Several events can lead to the same state.',
+    check:'What happens after this event?'
+  },[link('scene','moves to','original','State.trans',transition)]);
+  assert.equal(dense.original.frames[0].fields['State.trans'].complete,false);
+  await edge(dialog,'moves to').click();
+  await centered({'#before':'State$1 → State$0','#after':'State$1 → State$0'});
+  assert.equal(await page.inputValue('#before .ie-source'),'State$1');
+  assert((await page.textContent('#before .ie-selection')).endsWith(transition.join(' → ')));
+  assert.match(await page.textContent('#after .ie-selection'),/Different values/);
+  assert(await page.locator('.ie-comparison .ie-selection').evaluateAll(nodes=>
+    nodes.every(n=>n.scrollWidth<=n.clientWidth+1)));
+  await page.mouse.move(1,1);
+  await page.screenshot({path:'.cache/visual-review/1320x810-26435-explanation-link.png'});
+  assert.deepEqual(calls,[[6,'pair'],[6,'question'],[6,'question'],[58227,'pair'],[58227,'pair'],
+    [7390,'witness'],[26435,'pair']]);
   assert.deepEqual(errors,[]);
 }
 

@@ -284,6 +284,9 @@
   color:#4c36a2; font:600 12px/1.5 var(--ie-type);
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
+.ie-comparison:has(.ie-return-note) .ie-selection {
+  white-space:normal; overflow-wrap:anywhere;
+}
 .ie-directions {
   display:inline-flex; flex-wrap:wrap; gap:5px;
   font:600 12px/1.35 var(--sans); white-space:nowrap;
