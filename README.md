@@ -63,8 +63,12 @@ Green **+** marks additions in **Your edit**.
 Red **−** and dashed lines mark removals in the original. Amber **Δ** marks
 an atom whose sets changed or an arrow whose underlying tuples changed.
 Signed set names and middle values identify what changed. Expand the change
-count above either tree for the full list, including changes outside the
-current filters.
+count above either tree and **select a change** to center its atom or
+arrow label in both views at 100%. The list also supports ↑, ↓, Home,
+End and Enter or Space. AOD adjusts filters that hide the target.
+A dashed purple outline marks an empty position when an item exists on
+only one side. The caption identifies the exact change, including middle
+values on grouped arrows. Navigation preserves your edits and answers.
 
 For temporal models the trees compare the displayed frames. Choosing a frame
 also selects it in the other trace when it exists. If the frame numbers
@@ -305,6 +309,7 @@ node tests/layout-browser.cjs
 node tests/diagram-edit-browser.cjs
 node tests/diagram-diff-browser.cjs
 node tests/diagram-align-browser.cjs
+node tests/diagram-change-browser.cjs
 node tests/diagram-highlight-browser.cjs
 node tests/diagram-responsive-browser.cjs
 node tests/diagram-diff-corpus.mjs

@@ -1,4 +1,4 @@
-import {diagram,compareFrames,planDiagrams} from "./diagram.js";
+import {diagram,compareFrames,planDiagrams,revealChange} from "./diagram.js";
 import {diagramView,diagramHighlights} from "./diagram-view.js";
 
 // A snapshot has one set of tuples per relation per frame. Atom names are
@@ -48,7 +48,7 @@ export function renderPair(before, after, schema, original, edited, onChange) {
 // entries each own a separate camera with no comparison or linked events.
 function renderViews(schema, bindings) {
   const camera = diagramView();
-  const links = bindings.length===2 ? diagramHighlights() : null;
+  const links = bindings.length===2 ? diagramHighlights(camera) : null;
   const views = bindings.map(([container,data,change]) => instanceView(container,schema,data,change,refresh));
   function refresh(index,focus) {
     if (index != null) for (const view of views) view.align(index);
@@ -59,7 +59,18 @@ function renderViews(schema, bindings) {
         "Original frame "+(left.active+1)+" → edited frame "+(right.active+1);
     }
     const scenes = planDiagrams(schema,views,diff);
-    const figures = views.map((v,i)=>v.draw({scene:scenes[i],diff,camera,refresh,links}));
+    function visit(row,side) {
+      const entry=diff.entries[row];
+      // Navigation never commits an edit or restarts a dialogue.
+      let redraw=!!right.view.edit;
+      right.view.edit=null;
+      for (const view of views) if (revealChange(schema,view,entry)) redraw=true;
+      if (redraw) refresh();
+      links.change(entry,row,side);
+    }
+    const figures = views.map((v,i)=>v.draw({
+      scene:scenes[i],diff,camera,refresh,links,visit:row=>visit(row,i)
+    }));
     links?.mount(figures,scenes,right.view.edit,index!=null);
     camera.mount(figures,focus);
   }
@@ -461,6 +472,10 @@ function instanceView(container, schema, instance, onChange, refresh) {
     for (const child of [...panel.children]) if (child !== viewer) child.remove();
     if (temporal) panel.prepend(traceBar());
     const wide = viewer.querySelector("dialog[open]");
+    // A quick filter change can redraw the pair before the browser
+    // dispatches the previous details element's asynchronous toggle event.
+    const changes=viewer.querySelector(".ie-diff-details");
+    if (changes) view.showChanges=changes.open;
     const actions = editable ? {
       canEdit, capacity, roots, extensions, members, addAtom, membership, changeTuple,
       undo:history.length ? undo : null, hint

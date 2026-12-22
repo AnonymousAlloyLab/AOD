@@ -60,6 +60,12 @@ export function diagramView() {
     restore(pane);
   }
 
+  function midpoint(element) {
+    const rect=element.querySelector(".ie-box,.ie-edge-label");
+    return [rect.x.baseVal.value+rect.width.baseVal.value/2,
+            rect.y.baseVal.value+rect.height.baseVal.value/2];
+  }
+
   // Anchor in diagram coordinates even if a saved dialogue opens on a
   // different step and its editor has no screen rectangle yet.
   function anchor(focus, chart) {
@@ -70,9 +76,8 @@ export function diagramView() {
     const root = target || chart?.querySelector('.ie-node[data-root="true"]') ||
       nodes.find(n=>n.dataset.root==="true") || nodes[0];
     if (!root) return;
-    const rect = root.querySelector(".ie-box,.ie-edge-label");
-    center = [rect.x.baseVal.value+rect.width.baseVal.value/2,
-              target ? rect.y.baseVal.value+rect.height.baseVal.value/2 : 0];
+    center=midpoint(root);
+    if (!target) center[1]=0;
   }
 
   function zoom(canvas, ratio, atom) {
@@ -82,12 +87,42 @@ export function diagramView() {
     else if (ratio===1 || fit) anchor(undefined,pane.chart);
     else remember(pane);
     const current = pane.chart.getBoundingClientRect().width/pane.chart.viewBox.baseVal.width;
+    unpad();
     fit = !ratio;
     if (ratio===1) scale=1;
     else scale=ratio ? Math.min(4,Math.max(.001,current*ratio)) : 0;
     size();
     readout();
     restore();
+  }
+
+  function unpad() {
+    for (const {canvas} of panes) {
+      canvas.classList.remove("ie-locating");
+      canvas.style.removeProperty("--ie-focus-height");
+    }
+  }
+
+  function locate(element) {
+    center=midpoint(element);
+    const box=element.ownerSVGElement.viewBox.baseVal;
+    const y=center[1]-box.y;
+    // Leave enough scroll room to center even a root or an outside lane.
+    // Small trees get only the height needed to keep their siblings visible.
+    fit=false;
+    scale=1;
+    size();
+    for (const {canvas} of panes) {
+      canvas.style.setProperty("--ie-focus-height",2*Math.max(y,box.height-y)+"px");
+      canvas.classList.add("ie-locating");
+    }
+    reflow();
+  }
+
+  function endLocate() {
+    if (!panes[0]?.canvas.classList.contains("ie-locating")) return;
+    unpad();
+    reflow();
   }
 
   // Keep the desktop rows level even if just one timeline, filter bar or
@@ -175,14 +210,14 @@ export function diagramView() {
     restore();
   }
 
-  return {mount, zoom, reflow};
+  return {mount, zoom, reflow, locate, endLocate};
 }
 
 // A pair links visible projections only. An arrow can represent several
 // fields and several middle atoms, even when its endpoints do not change.
-export function diagramHighlights() {
+export function diagramHighlights(camera) {
   const groups = new Map();
-  let pinned, dismiss, captions;
+  let pinned, dismiss, captions, lists, missing;
   const marks = {hover:[], selected:[], focus:[]};
 
   function identity(item) {
@@ -195,6 +230,19 @@ export function diagramHighlights() {
   function matches(item) {
     return groups.get(item?.key)?.filter(g=>
       !item.fields || [...g.fields].some(f=>item.fields.has(f))) || [];
+  }
+
+  function markRow(list,index) {
+    const previous=list.querySelector('[aria-pressed="true"]');
+    previous?.setAttribute("aria-pressed","false");
+    const row=list.children[index];
+    if (!row) return;
+    row.firstElementChild.setAttribute("aria-pressed","true");
+    // Reveal the same row in an open peer list without scrolling the page.
+    const bounds=list.getBoundingClientRect(), rect=row.getBoundingClientRect();
+    if (rect.top<bounds.top || rect.bottom>bounds.bottom) {
+      list.scrollTop+=rect.top-bounds.top+(rect.height-bounds.height)/2;
+    }
   }
 
   function mark(mode, item) {
@@ -213,10 +261,27 @@ export function diagramHighlights() {
     }
     marks[mode] = active;
     if (mode==="selected") {
+      if (!item?.entry) camera.endLocate();
+      missing?.remove();
+      missing=null;
+      for (const list of lists) markRow(list,item?.changeIndex);
       for (const [side,caption] of captions.entries()) {
         const local=active.find(group=>group.side===side);
         caption.textContent = !active.length ? "" : (local || active[0]).name+
           (active.length===1 ? " · No visible match" : "");
+        if (item?.entry) {
+          const {kind,text}=item.entry;
+          caption.textContent=local ? (kind==="added" ? "+ " : "− ")+text :
+            (side ? "Absent in your edit" : "Absent in original")+" · "+text;
+          // Leave an empty locator in an unused slot without inventing
+          // an atom, an edge, or a second interactive editing target.
+          if (!local && !groups.get(item.key).some(g=>g.side===side)) {
+            missing=active[0].element.querySelector(".ie-box,.ie-edge-label").cloneNode(false);
+            missing.setAttribute("class","ie-missing");
+            missing.setAttribute("aria-hidden","true");
+            caption.closest(".ie-diagram").querySelector(".ie-graph").append(missing);
+          }
+        }
         caption.title=caption.textContent;
       }
     }
@@ -233,6 +298,19 @@ export function diagramHighlights() {
     mark("selected",pinned);
   }
 
+  function change(entry,changeIndex,side) {
+    const id=entry.row ? identity({kind:"edge",rows:[entry]}) : {key:entry.atom};
+    pin({...id,entry,changeIndex},entry.kind==="added" ? 1 : 0);
+    camera.locate(marks.selected[0].element);
+    // A filter change can replace the list. Keep keyboard navigation on
+    // the chosen row while bringing the diagram into view on small screens.
+    const list=lists[side];
+    const button=list.children[changeIndex].firstElementChild;
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:"nearest",inline:"nearest"});
+    list.closest(".ie-diagram").querySelector(".ie-canvas").scrollIntoView({block:"nearest",inline:"nearest"});
+  }
+
   function clear() {
     dismiss?.();
     edit(null);
@@ -242,7 +320,11 @@ export function diagramHighlights() {
   function mount(figures, scenes, editState, reset) {
     groups.clear();
     for (const mode in marks) marks[mode]=[];
-    if (reset || editState) pinned=null;
+    if (reset || editState || pinned?.entry) pinned=null;
+    lists=figures.map(f=>f.querySelector(".ie-diff-list")).filter(Boolean);
+    for (const list of lists) {
+      list.parentElement.addEventListener("toggle",()=>markRow(list,pinned?.changeIndex));
+    }
     captions=figures.map(figure=>figure.querySelector(".ie-selection"));
     figures.forEach((figure,side)=>{
       const canvas = figure.querySelector(".ie-canvas");
@@ -338,7 +420,7 @@ export function diagramHighlights() {
   }
 
   return {
-    mount,edit,
+    mount,edit,change,
     find(atom,side) { pin({key:atom},side); },
     onDismiss(callback) { dismiss=callback; }
   };

@@ -37,6 +37,14 @@ async function exercise(browser,width,height) {
       assert(await before.locator('.ie-canvas').evaluate(c=>
         c.scrollWidth<=c.clientWidth+1 && c.scrollHeight<=c.clientHeight+1),
         name+' full desktop should show the entire classroom');
+      for (const side of ['before','after']) {
+        await page.locator('#'+side+' .ie-relation').selectOption('Class.Groups');
+        await page.click('#'+side+' .ie-diff-summary');
+      }
+      await before.locator('.ie-visit-change').filter({hasText:'Class$0 → Person$1 → Group$2'}).click();
+      assert.equal(await page.locator('.ie-visit-change[aria-pressed=true]').count(),2);
+      await page.mouse.move(10,10);
+      await snap('change');
     }
     if (width===1360 && id===6) {
       for (const side of ['before','after']) {

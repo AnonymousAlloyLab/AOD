@@ -47,9 +47,9 @@ export function compareFrames(schema, original, edited) {
     // subset entries separate, just as in the exported dialogue.
     for (const [name,action] of sets) {
       if (roots.has(name)) {
-        entries.push({kind:action,text:"Atom · "+atom+" ("+name+")"});
+        entries.push({kind:action,atom,text:"Atom · "+atom+" ("+name+")"});
         sets.delete(name);
-      } else entries.push({kind:action,text:atom+" ∈ "+name});
+      } else entries.push({kind:action,atom,text:atom+" ∈ "+name});
     }
     nodes.set(atom,{kind,sets});
   }
@@ -84,7 +84,7 @@ export function compareFrames(schema, original, edited) {
   return {nodes,edge,entries,groupChanged};
 }
 
-function differences(diff,state) {
+function differences(diff,state,visit) {
   const details = html("details","diff-details");
   const summary = html("summary","diff-summary");
   const {entries} = diff;
@@ -105,17 +105,69 @@ function differences(diff,state) {
     if (!details.open || list.childElementCount) return;
     for (const {kind,text} of entries) {
       const line = html("li",kind);
-      line.append(html("span","sign",sign[kind]),text);
+      const button = html("button","visit-change");
+      button.type="button";
+      button.value=list.childElementCount;
+      button.tabIndex=list.childElementCount ? -1 : 0;
+      button.title="Locate in both trees";
+      button.setAttribute("aria-label","Locate "+kind+" "+text);
+      button.setAttribute("aria-pressed","false");
+      button.append(html("span","sign",sign[kind]),html("span","change-text",text));
+      line.append(button);
       list.append(line);
     }
   }
+  // A single tab stop keeps the trees reachable past thousands of tuples.
+  list.onfocusin=event=>{
+    if (!event.target.matches("button")) return;
+    const previous=list.querySelector('button[tabindex="0"]');
+    if (previous) previous.tabIndex=-1;
+    event.target.tabIndex=0;
+  };
+  list.onkeydown=event=>{
+    const row=event.target.closest("li");
+    if (!row) return;
+    const next={ArrowUp:row.previousElementSibling,ArrowDown:row.nextElementSibling,
+                Home:list.firstElementChild,End:list.lastElementChild}[event.key];
+    if (next===undefined) return;
+    event.preventDefault();
+    next?.firstElementChild.focus();
+  };
+  list.onclick=event=>{
+    const button=event.target.closest("button");
+    if (button) visit(Number(button.value));
+  };
   details.open = !!state.showChanges;
   populate();
-  details.ontoggle = () => {
-    state.showChanges = details.open;
-    populate();
-  };
+  details.ontoggle = populate;
   return details;
+}
+
+// Only adjust filters that exclude the requested item. A tuple can be
+// absent from the other frame even when its directed relation still exists.
+export function revealChange(schema,{frame,view},entry) {
+  if (!view.source && !view.relation) return false;
+  const {atom,field,row}=entry;
+  if (row) {
+    if (!frame[field].some(t=>t[0]===row[0] && t.at(-1)===row.at(-1))) return false;
+    if ((!view.source || view.source===row[0]) && (!view.relation || view.relation===field)) return false;
+    if (view.source) view.source=row[0];
+    if (view.relation) view.relation=field;
+  } else {
+    if (view.source===atom || !schema.sigs.some(s=>frame[s.name].includes(atom))) return false;
+    const related=fields=>fields.flatMap(f=>frame[f.name]).filter(t=>t.includes(atom));
+    const visible=t=>!view.source || t[0]===view.source;
+    let rows=related(schema.fields.filter(f=>!view.relation || f.name===view.relation));
+    if (rows.some(visible)) return false;
+    if (view.relation && !rows.length) {
+      view.relation="";
+      rows=related(schema.fields);
+    }
+    // Prefer a single branch for dense instances. Only an isolated atom
+    // needs all source and relation filters cleared.
+    if (view.source && !rows.some(visible)) view.source=rows[0]?.[0] || "";
+  }
+  return true;
 }
 
 function tuples(schema, frame) {
@@ -489,7 +541,7 @@ function picture(data,box,interactive) {
   return chart;
 }
 
-export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refresh,links}) {
+export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refresh,links,visit}) {
   const {data,box,sources,fields,dense,pairs}=scene;
   const figure=html("figure","diagram");
   const head=html("div","head");
@@ -504,7 +556,7 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   figure.append(head,controls,canvas);
   if (diff) {
     if (diff.context) canvas.before(html("span","note ie-frame-diff",diff.context));
-    if (diff.entries.length) canvas.before(differences(diff,state));
+    if (diff.entries.length) canvas.before(differences(diff,state,visit));
     else canvas.before(html("span","note ie-match",schema.temporal ? "No changes in the displayed frames" : "No changes"));
   }
   const bind = actions && diagramEditor({figure, canvas, schema, frame, state, actions, html, links});

@@ -12,6 +12,15 @@ original. Its purple outline stays in both trees while you hover over
 
 ![Both trees with the same selected arrow and hovered atom at 1360 × 880](screenshots/compare.png)
 
+## Locate a change
+
+In the same submission, filter both trees to `Class.Groups`. Open **17 changes**
+and select the removal of `Class$0 → Person$1 → Group$2`. Both trees center
+the arrow to `Group$2`. Its label shows `Person$1` in the original and
+`Person$0` in the edit. Escape clears the selection.
+
+![The selected change and its matching arrows centered at 1920 × 1080](screenshots/change.png)
+
 ## Jump between trees on a phone
 
 In [submission 24167](http://127.0.0.1:8791/#24167), tap `Node$0`, then
@@ -54,6 +63,7 @@ To refresh the examples after inspection, run
 
 ```sh
 cp .cache/visual-review/1360x880-6-compare.png docs/screenshots/compare.png
+cp .cache/visual-review/1920x1080-6-change.png docs/screenshots/change.png
 cp .cache/visual-review/390x844-24167-edit.png docs/screenshots/phone.png
 cp .cache/visual-review/768x1024-26435-source.png docs/screenshots/tablet.png
 ```
