@@ -71,7 +71,7 @@ function renderViews(schema, bindings) {
     const figures = views.map((v,i)=>v.draw({
       scene:scenes[i],diff,camera,refresh,links,visit:row=>visit(row,i)
     }));
-    links?.mount(figures,scenes,right.view.edit,index!=null);
+    links?.mount(figures,scenes,right.view.edit,index!=null,diff.entries);
     camera.mount(figures,focus);
   }
   refresh();

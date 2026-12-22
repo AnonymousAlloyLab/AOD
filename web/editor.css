@@ -35,7 +35,7 @@
 .ie-name { font: 600 13px/1.4 var(--ie-type); }
 .ie-note, .ie-empty, .ie-loop, .ie-type { color: var(--ie-sub); font-size: 12px; }
 .ie-loop { margin: 0 0 0 auto; }
-.ie-type { font: 400 11px/1.4 system-ui, sans-serif; }
+.ie-type { font: 400 11px/1.4 var(--sans); }
 .ie-empty { font-style: italic; }
 .ie-child { border-top: 1px solid #edf1f3; padding-top: 7px; column-gap: 9px; }
 .ie-child > .ie-name { font-size: 12px; }
@@ -58,7 +58,12 @@
   white-space: normal;
 }
 .ie-instance button, .ie-instance select { cursor: pointer; }
-.ie-instance .ie-select { display: block; padding: 4px 3px; min-height: 30px; }
+.ie-instance select {
+  background-image: linear-gradient(45deg,transparent 50%,#536a76 50%),linear-gradient(-45deg,transparent 50%,#536a76 50%);
+  background-repeat: no-repeat; background-size: 4px 4px;
+  background-position: right 11px center,right 7px center;
+}
+.ie-instance .ie-select { display: block; padding: 4px 20px 4px 6px; min-height: 30px; }
 .ie-instance .ie-btn, .ie-instance .ie-tab {
   color: var(--ie-accent);
   background: #f6fbf9;
@@ -94,7 +99,7 @@
 .ie-instance .ie-observed { border-color: #3877be; box-shadow: 0 0 0 2px #d3e6fa; }
 .ie-observation { font-size: 12px; color: #18559c; font-weight: 600; }
 .ie-instance label.ie-order { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ie-sub); }
-.ie-order .ie-select { padding: 1px 3px; min-height: 24px; font: inherit; }
+.ie-instance .ie-order .ie-select { padding: 1px 19px 1px 5px; min-height: 24px; font: inherit; }
 
 /* Keep the viewport inside its card, including on phones and wide graphs. */
 .ie-diagram {
@@ -107,11 +112,11 @@
 .ie-diagram button, .ie-diagram select {
   padding: 3px 7px; min-height: 28px; color: var(--ie-accent);
 }
-.ie-diagram button { min-width: 29px; font: 600 14px/1.1 system-ui,sans-serif; }
+.ie-diagram button { min-width: 29px; font: 600 14px/1.1 var(--sans); }
 .ie-diagram button:is(.ie-fit,.ie-expand,.ie-close,.ie-actual,.ie-peer) { font-size: 12px; }
 .ie-diagram .ie-actual { min-width:49px; padding-inline:3px; font-variant-numeric:tabular-nums; }
 .ie-diagram .ie-fit[aria-pressed=true] { border-color:#70b8a8; background:#e2f6ef; }
-.ie-diagram select { max-width:100%; font: 500 12px/1.3 system-ui,sans-serif; }
+.ie-diagram select { max-width:100%; padding-right:21px; font: 500 12px/1.3 var(--sans); }
 .ie-canvas {
   --ie-limit: clamp(340px,52dvh,600px);
   overflow: auto; max-height: var(--ie-limit); min-height: 82px; border-radius: 8px;
@@ -160,7 +165,7 @@
    share the same geometry without exposing editing affordances. */
 .ie-diagram .ie-editbar { gap: 6px; }
 .ie-diagram .ie-editbar button, .ie-diagram .ie-inspector button {
-  font: 600 12px/1.35 system-ui,sans-serif; min-height: 32px; padding: 5px 10px;
+  font: 600 12px/1.35 var(--sans); min-height: 32px; padding: 5px 10px;
 }
 .ie-diagram .ie-undo-edit { margin-left: auto; }
 .ie-diagram .ie-editbar button[aria-pressed=true],
@@ -218,6 +223,15 @@
 .ie-diff-summary:hover .ie-diff-title { text-decoration:underline; }
 .ie-diff-legend { display:flex; gap:4px; flex-wrap:wrap; }
 .ie-key { background:var(--diff-bg); color:var(--diff-ink); padding:2px 5px; border-radius:5px; font-size:11px; }
+.ie-change-nav { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-top:4px; }
+.ie-change-nav .ie-note { margin-right:auto; font-weight:600; color:#4c36a2; }
+.ie-change-nav button.ie-step-change { font-size:12px; padding-inline:6px; }
+.ie-diff-details.ie-matched .ie-diff-list { max-height:clamp(100px,17dvh,160px); }
+.ie-viewer > .ie-diagram .ie-diff-list { scroll-margin-top:calc(var(--bar-offset,80px) + 38px); }
+.ie-linked-selected :is(.ie-box,.ie-edge-label) { scroll-margin-block:14px; }
+.ie-viewer > .ie-diagram .ie-diff-details.ie-matched ~ .ie-canvas:not(.ie-locating) {
+  --ie-limit:clamp(200px,100dvh - 500px,52dvh);
+}
 .ie-diff-list {
   padding:4px 8px; margin:5px 0 0; list-style:none; border:1px solid var(--ie-edge);
   background:white; border-radius:7px; font:500 12px/1.5 var(--ie-type);
@@ -234,6 +248,7 @@
   color:#4c36a2; background:#f0ecff; border-color:#a49adb;
 }
 .ie-diff-list .ie-visit-change[aria-pressed=true]::after { color:#4c36a2; content:"◉"; }
+.ie-visit-change[aria-current=true] { box-shadow:inset 4px 0 #6141bc; }
 .ie-diff-list li+li { border-top:1px solid #edf1f3; }
 .ie-diff-list .ie-sign { color:var(--diff-ink); font-weight:700; flex:none; }
 .ie-match { padding:4px 0; }

@@ -127,14 +127,21 @@ export function diagramView() {
 
   // Keep the desktop rows level even if just one timeline, filter bar or
   // list of changes wraps. Stacked cards have no shared vertical baseline.
-  function align() {
-    if (panes.length !== 2) return;
-    const [a,b] = panes.map(p=>p.canvas);
+  function alignPair(a,b,enabled) {
     const left = a.getBoundingClientRect(), right = b.getBoundingClientRect();
-    const offset = !panes.some(wide) && left.right<=right.left ?
+    const offset = enabled && left.right<=right.left ?
       (right.top-(parseFloat(b.style.marginTop)||0))-(left.top-(parseFloat(a.style.marginTop)||0)) : 0;
     a.style.marginTop = Math.max(0,offset)+"px";
     b.style.marginTop = Math.max(0,-offset)+"px";
+  }
+
+  function align() {
+    if (panes.length !== 2) return;
+    const [a,b]=panes, paired=!panes.some(wide);
+    // Filters can take an extra line on one side. Align the open lists
+    // before measuring the trees below them.
+    if (a.details && b.details) alignPair(a.details,b.details,paired && a.details.open && b.details.open);
+    alignPair(a.canvas,b.canvas,paired);
   }
 
   function reflow() {
@@ -201,7 +208,10 @@ export function diagramView() {
   function mount(figures, focus) {
     observer.disconnect();
     cancelAnimationFrame(pending);
-    panes = figures.map(f=>({canvas:f.querySelector(".ie-canvas"),chart:f.querySelector(".ie-graph")}));
+    panes = figures.map(f=>({
+      canvas:f.querySelector(".ie-canvas"), chart:f.querySelector(".ie-graph"),
+      details:f.querySelector(".ie-diff-details")
+    }));
     for (const pane of panes) listen(pane);
     size();
     readout();
@@ -217,14 +227,16 @@ export function diagramView() {
 // fields and several middle atoms, even when its endpoints do not change.
 export function diagramHighlights(camera) {
   const groups = new Map();
-  let pinned, dismiss, captions, lists, missing;
+  const lists = [], changes = new Map();
+  let pinned, dismiss, captions, missing, selectedRows=[], position=0;
   const marks = {hover:[], selected:[], focus:[]};
+  const arrowKey = row=>JSON.stringify([row[0],row.at(-1)]);
 
   function identity(item) {
     if (item?.kind==="atom") return {key:item.atom};
     if (item?.kind!=="edge") return null;
     const row = item.rows[0].row;
-    return {key:JSON.stringify([row[0],row.at(-1)]),fields:new Set(item.rows.map(r=>r.field))};
+    return {key:arrowKey(row),fields:new Set(item.rows.map(r=>r.field))};
   }
 
   function matches(item) {
@@ -232,20 +244,36 @@ export function diagramHighlights(camera) {
       !item.fields || [...g.fields].some(f=>item.fields.has(f))) || [];
   }
 
-  function markRow(list,index) {
-    const previous=list.querySelector('[aria-pressed="true"]');
-    previous?.setAttribute("aria-pressed","false");
-    const row=list.children[index];
-    if (!row) return;
-    row.firstElementChild.setAttribute("aria-pressed","true");
-    // Reveal the same row in an open peer list without scrolling the page.
-    const bounds=list.getBoundingClientRect(), rect=row.getBoundingClientRect();
-    if (rect.top<bounds.top || rect.bottom>bounds.bottom) {
-      list.scrollTop+=rect.top-bounds.top+(rect.height-bounds.height)/2;
-    }
+  function showRows(item,expand) {
+    // A list click singles out a tuple. A tree click represents all changes
+    // to the selected atom or to the visible fields on the directed arrow.
+    selectedRows=item?.entry ? [item.changeIndex] : (changes.get(item?.key) || [])
+      .filter(row=>!item.fields || item.fields.has(row.field)).map(row=>row.index);
+    position=0;
+    for (const view of lists) view?.select(selectedRows,position,expand);
   }
 
-  function mark(mode, item) {
+  function step(direction) {
+    position=(position+direction+selectedRows.length)%selectedRows.length;
+    for (const view of lists) view.select(selectedRows,position,false);
+  }
+
+  // Expanding the lists adds height above the trees. Once the editor has
+  // opened, keep the chosen item and the current match on screen together.
+  function revealSelection(side) {
+    const {list}=lists[side];
+    const group=marks.selected.find(g=>g.side===side);
+    if (!group) return;
+    requestAnimationFrame(()=>{
+      if (!list.isConnected || !marks.selected.includes(group) || !selectedRows.length) return;
+      camera.reflow();
+      const target=group.element.querySelector(".ie-box,.ie-edge-label");
+      target.scrollIntoView({block:"nearest",inline:"nearest"});
+      list.scrollIntoView({block:"nearest",inline:"nearest"});
+    });
+  }
+
+  function mark(mode, item, expand=false) {
     const active = matches(item);
     for (const group of new Set([...marks[mode],...active])) {
       const {element,overlay} = group;
@@ -264,7 +292,8 @@ export function diagramHighlights(camera) {
       if (!item?.entry) camera.endLocate();
       missing?.remove();
       missing=null;
-      for (const list of lists) markRow(list,item?.changeIndex);
+      showRows(item,expand);
+      if (expand && selectedRows.length) revealSelection(item.side ?? 1);
       for (const [side,caption] of captions.entries()) {
         const local=active.find(group=>group.side===side);
         caption.textContent = !active.length ? "" : (local || active[0]).name+
@@ -289,13 +318,13 @@ export function diagramHighlights(camera) {
 
   function edit(item) {
     pinned = null;
-    mark("selected",identity(item));
+    mark("selected",identity(item),true);
   }
 
   function pin(id, side) {
     dismiss?.();
     pinned={...id,side};
-    mark("selected",pinned);
+    mark("selected",pinned,!id.entry);
   }
 
   function change(entry,changeIndex,side) {
@@ -304,7 +333,7 @@ export function diagramHighlights(camera) {
     camera.locate(marks.selected[0].element);
     // A filter change can replace the list. Keep keyboard navigation on
     // the chosen row while bringing the diagram into view on small screens.
-    const list=lists[side];
+    const {list}=lists[side];
     const button=list.children[changeIndex].firstElementChild;
     button.focus({preventScroll:true});
     button.scrollIntoView({block:"nearest",inline:"nearest"});
@@ -317,14 +346,16 @@ export function diagramHighlights(camera) {
     mark("focus",null);
   }
 
-  function mount(figures, scenes, editState, reset) {
+  function mount(figures, scenes, editState, reset, entries) {
     groups.clear();
+    changes.clear();
+    entries.forEach(({atom,row,field},index)=>{
+      const key=atom ?? arrowKey(row);
+      if (!changes.has(key)) changes.set(key,[]);
+      changes.get(key).push({index,field});
+    });
     for (const mode in marks) marks[mode]=[];
     if (reset || editState || pinned?.entry) pinned=null;
-    lists=figures.map(f=>f.querySelector(".ie-diff-list")).filter(Boolean);
-    for (const list of lists) {
-      list.parentElement.addEventListener("toggle",()=>markRow(list,pinned?.changeIndex));
-    }
     captions=figures.map(figure=>figure.querySelector(".ie-selection"));
     figures.forEach((figure,side)=>{
       const canvas = figure.querySelector(".ie-canvas");
@@ -420,7 +451,8 @@ export function diagramHighlights(camera) {
   }
 
   return {
-    mount,edit,change,
+    mount,edit,change,step,
+    setList(side,view) { lists[side]=view; },
     find(atom,side) { pin({key:atom},side); },
     onDismiss(callback) { dismiss=callback; }
   };

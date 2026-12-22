@@ -21,6 +21,15 @@ the arrow to `Group$2`. Its label shows `Person$1` in the original and
 
 ![The selected change and its matching arrows centered at 1920 × 1080](screenshots/change.png)
 
+## Find every change on an arrow
+
+Select the same arrow from `Class$0` to `Group$2` in either tree. Both
+lists open and highlight two changes. Use **Next** to move from the
+removal with `Person$1` to the addition with `Person$0`. **Previous** moves
+both lists back. Selecting a single row isolates just that tuple.
+
+![Both lists displaying the first of two matches for the selected arrow](screenshots/selection.png)
+
 ## Jump between trees on a phone
 
 In [submission 24167](http://127.0.0.1:8791/#24167), tap `Node$0`, then
@@ -54,7 +63,10 @@ server running, use `node tests/diagram-responsive-browser.cjs`. The test
 opens each of the four submissions at 320 × 640, 390 × 844, 768 × 1024,
 1360 × 880 and 1920 × 1080 CSS pixels. It also checks phone navigation,
 dialog fit, zoom reset and atom lookup in selected combinations. Touch
-input and device scaling are emulated by Chromium.
+input and device scaling are emulated by Chromium. Run
+`node tests/diagram-selection-browser.cjs` to check selection in both
+directions and `node tests/responsive-shell-browser.cjs` to check the
+landscape submission drawer and the narrow recovery table.
 
 Review the files in `.cache/visual-review/` for readability, clipped
 controls and missing highlights. The checks assert geometry and behavior
@@ -64,6 +76,7 @@ To refresh the examples after inspection, run
 ```sh
 cp .cache/visual-review/1360x880-6-compare.png docs/screenshots/compare.png
 cp .cache/visual-review/1920x1080-6-change.png docs/screenshots/change.png
+cp .cache/visual-review/1920x1080-6-selection.png docs/screenshots/selection.png
 cp .cache/visual-review/390x844-24167-edit.png docs/screenshots/phone.png
 cp .cache/visual-review/768x1024-26435-source.png docs/screenshots/tablet.png
 ```

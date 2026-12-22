@@ -48,7 +48,7 @@ function tasks(){
   $('predicate').replaceChildren(new Option('All tasks',''),...items.map(p=>new Option(p,p)));
 }
 function highlight(){
-  for(const b of $('list').children)b.setAttribute('aria-current',String(+b.dataset.id===current?.r.id));
+  for(const b of $('list').querySelectorAll('[data-id]'))b.setAttribute('aria-current',String(+b.dataset.id===current?.r.id));
 }
 async function search(n=0) {
   const rev=++searchId;
@@ -71,13 +71,31 @@ async function search(n=0) {
       b.title=r.path;
       return b;
     });
+    if(!items.length){
+      const empty=el('div','','empty');
+      empty.append(el('b','No matching submissions'),el('span','Try a different search or remove a filter.'),
+        btn('Clear filters',()=>{$('clear').click();$('query').focus()}));
+      items.push(empty);
+    }
     $('list').replaceChildren(...items);
     $('list').scrollTop=0;
     highlight();
   } catch(e){error(e)}
 }
+// On narrow screens the submission list is a drawer over the page.
+const drawerLayout=matchMedia('(max-width:965px)');
+drawerLayout.addEventListener('change',()=>drawer(false));
+function drawer(open){
+  if($('aside').classList.contains('open')===open)return;
+  $('aside').classList.toggle('open',open);
+  $('shade').classList.toggle('open',open);
+  bar.inert=open;
+  document.querySelector('main').inert=open;
+  $('browse').setAttribute('aria-expanded',String(open));
+  if(drawerLayout.matches)$(open?'hide':'browse').focus({preventScroll:true});
+}
 function choose(id) {
-  $('aside').classList.remove('open');
+  drawer(false);
   if(location.hash!=='#'+id)location.hash=id;
   else openCase();
 }
@@ -103,7 +121,15 @@ async function openCase(){
     $('loading').hidden=true;
     selectSession(r);
     scrollMain();
-  } catch(e){if(rev===openId)error(e)}
+  } catch(e){
+    if(rev!==openId)return;
+    error(e);
+    // Without an earlier submission to fall back on, offer a way forward.
+    if(!current){
+      $('loading').hidden=true;
+      $('error').append(' ',btn('Open the worked example',()=>choose(DEMO)));
+    }
+  }
 }
 function showCase(){
   const r=current.r;
@@ -148,6 +174,7 @@ function editStatus(){
   $('delta').textContent=n?noun(n,'change')+' across the instance.':'The instances match. Make an edit before continuing.';
   for(const id of ['start','continue']){
     $(id).disabled=!n||s.busy;
+    $(id).classList.toggle('busy',s.busy);
     $(id).textContent=s.busy?'Evaluating in Alloy…':s.analysis?'Resume dialogue →':'Start questions →';
   }
   nav();
@@ -293,7 +320,7 @@ function result(s){
     panel.append(el('h2',s.pool.length===1?'One candidate remains':'No split in the sample'));
     more('Ask Alloy to search beyond the sample. It will return a new question if candidates differ, or check their shared behavior against the reference.');
     const b=btn(s.busy?'Checking in Alloy…':'Check in Alloy',check,'primary');
-    b.disabled=s.busy;panel.append(b);
+    b.disabled=s.busy;b.classList.toggle('busy',s.busy);panel.append(b);
   }
   if(!s.question&&!s.busy&&extra(s)) {
     panel.append(btn('Practice on another instance',()=>{askExtra(s);showScreen(2)}));
@@ -565,15 +592,22 @@ function model(){
 $('showModel').onclick=model;
 $('help').onclick=()=>dialog('Output-directed debugging',$('guide').content.cloneNode(true));
 $('close').onclick=()=>$('modal').close();
+// Close on a press outside the dialog, but not when a text selection ends there.
+let outside=false;
+$('modal').onpointerdown=e=>{
+  const box=$('modal').getBoundingClientRect();
+  outside=e.target===$('modal')&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom);
+};
+$('modal').onclick=()=>{if(outside)$('modal').close();outside=false};
 $('save').onclick=exportJSON;
 $('group').onchange=()=>{tasks();search()};
 for(const id of ['predicate','status','basis'])$(id).onchange=()=>search();
 $('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(),170)};
 $('clear').onclick=()=>{for(const k of ['query','group','status','basis'])$(k).value='';tasks();search()};
 $('prev').onclick=()=>search(page-1);$('next').onclick=()=>search(page+1);
-$('browse').onclick=()=>$('aside').classList.add('open');
-$('hide').onclick=()=>$('aside').classList.remove('open');
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hide').click()});
+$('browse').onclick=()=>drawer(true);
+$('hide').onclick=$('shade').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 $('repairMenu').onchange=()=>selectSession(current.r,current);
 $('demo').onclick=()=>{$('repairMenu').value='aod';choose(DEMO)};
 $('reset').onclick=()=>{

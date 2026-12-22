@@ -84,7 +84,7 @@ export function compareFrames(schema, original, edited) {
   return {nodes,edge,entries,groupChanged};
 }
 
-function differences(diff,state,visit) {
+function differences(diff,state,visit,step) {
   const details = html("details","diff-details");
   const summary = html("summary","diff-summary");
   const {entries} = diff;
@@ -99,7 +99,19 @@ function differences(diff,state,visit) {
   summary.append(legend);
   const list = html("ul","diff-list");
   list.setAttribute("aria-label","All changes in the displayed frames");
-  details.append(summary,list);
+  const nav=html("div","change-nav");
+  const status=html("span","note");
+  status.setAttribute("role","status");
+  nav.hidden=true;
+  nav.append(status);
+  for (const [label,direction] of [["↑ Previous",-1],["Next ↓",1]]) {
+    const button=html("button","step-change",label);
+    button.type="button";
+    button.setAttribute("aria-label",direction===1 ? "Next matching change" : "Previous matching change");
+    button.onclick=()=>step(direction);
+    nav.append(button);
+  }
+  details.append(summary,nav,list);
   // Large transition tables can contain thousands of changes.
   function populate() {
     if (!details.open || list.childElementCount) return;
@@ -118,11 +130,13 @@ function differences(diff,state,visit) {
     }
   }
   // A single tab stop keeps the trees reachable past thousands of tuples.
-  list.onfocusin=event=>{
-    if (!event.target.matches("button")) return;
+  function tabStop(button) {
     const previous=list.querySelector('button[tabindex="0"]');
     if (previous) previous.tabIndex=-1;
-    event.target.tabIndex=0;
+    button.tabIndex=0;
+  }
+  list.onfocusin=event=>{
+    if (event.target.matches("button")) tabStop(event.target);
   };
   list.onkeydown=event=>{
     const row=event.target.closest("li");
@@ -137,10 +151,38 @@ function differences(diff,state,visit) {
     const button=event.target.closest("button");
     if (button) visit(Number(button.value));
   };
-  details.open = !!state.showChanges;
+  let selected=[], position=0;
+  function reveal(center=false) {
+    if (!details.open) return;
+    populate();
+    for (const index of selected) list.children[index].firstElementChild.setAttribute("aria-pressed","true");
+    if (!selected.length) return;
+    const row=list.children[selected[position]];
+    if (selected.length>1) row.firstElementChild.setAttribute("aria-current","true");
+    tabStop(row.firstElementChild);
+    // Scroll just the list. Keep focus in the SVG or its edit inspector.
+    const area=list.getBoundingClientRect(), rect=row.getBoundingClientRect();
+    if (center || rect.top<area.top+1 || rect.bottom>area.bottom-1) {
+      list.scrollTop+=rect.top-area.top+(rect.height-area.height)/2;
+    }
+  }
+  function select(indices,current,expand) {
+    list.children[selected[position]]?.firstElementChild.removeAttribute("aria-current");
+    for (const index of selected) list.children[index]?.firstElementChild.setAttribute("aria-pressed","false");
+    selected=indices;
+    position=current;
+    nav.hidden=indices.length<2;
+    status.textContent=nav.hidden ? "" : "Match "+(position+1)+" of "+indices.length;
+    details.classList.toggle("ie-matched",indices.length>0);
+    if (expand && indices.length) details.open=true;
+    // When starting in a tree or stepping through matches, discard any
+    // previous scroll offset so equal-width lists line up on the same row.
+    reveal(expand || indices.length>1);
+  }
+  details.open=!!state.showChanges;
+  details.ontoggle=()=>reveal();
   populate();
-  details.ontoggle = populate;
-  return details;
+  return {details,list,select};
 }
 
 // Only adjust filters that exclude the requested item. A tuple can be
@@ -556,7 +598,9 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   figure.append(head,controls,canvas);
   if (diff) {
     if (diff.context) canvas.before(html("span","note ie-frame-diff",diff.context));
-    if (diff.entries.length) canvas.before(differences(diff,state,visit));
+    const changes=diff.entries.length ? differences(diff,state,visit,links.step) : null;
+    links.setList(actions ? 1 : 0,changes);
+    if (changes) canvas.before(changes.details);
     else canvas.before(html("span","note ie-match",schema.temporal ? "No changes in the displayed frames" : "No changes"));
   }
   const bind = actions && diagramEditor({figure, canvas, schema, frame, state, actions, html, links});

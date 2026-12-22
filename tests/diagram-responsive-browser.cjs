@@ -45,6 +45,14 @@ async function exercise(browser,width,height) {
       assert.equal(await page.locator('.ie-visit-change[aria-pressed=true]').count(),2);
       await page.mouse.move(10,10);
       await snap('change');
+      await before.locator('.ie-edge[data-from="Class$0"][data-to="Group$2"] .ie-edge-label')
+        .click({position:{x:5,y:8}});
+      await page.mouse.move(10,10);
+      assert.equal(await page.locator('.ie-visit-change[aria-pressed=true]').count(),4);
+      const [left,right]=await page.locator('.ie-visit-change[aria-current=true]').evaluateAll(
+        buttons=>buttons.map(b=>b.getBoundingClientRect().top));
+      assert(Math.abs(left-right)<=1,'Matching rows should line up across both trees');
+      await snap('selection');
     }
     if (width===1360 && id===6) {
       for (const side of ['before','after']) {
@@ -60,6 +68,9 @@ async function exercise(browser,width,height) {
     if (width===768 && id===26435) {
       await before.locator('.ie-node[data-atom="State$0"]').tap();
       await snap('source');
+      const [left,right]=await page.locator('.ie-visit-change[aria-pressed=true]').evaluateAll(
+        buttons=>buttons.map(b=>b.getBoundingClientRect().top));
+      assert(Math.abs(left-right)<=1,'Wrapped filters should leave the matching membership rows level');
     }
     if (width<=705 && (id===24167 || id===6)) {
       const atom = id===24167 ? 'Node$0' : 'Person$0';

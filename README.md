@@ -70,6 +70,12 @@ A dashed purple outline marks an empty position when an item exists on
 only one side. The caption identifies the exact change, including middle
 values on grouped arrows. Navigation preserves your edits and answers.
 
+You can also start from either tree. Select a changed atom or arrow to
+open both lists and scroll to the first match. Each atom matches its own
+addition, removal and membership changes. An arrow matches every changed
+tuple for its visible relations in that direction. **Previous** and
+**Next** move both lists together. Selecting one row singles out that change.
+
 For temporal models the trees compare the displayed frames. Choosing a frame
 also selects it in the other trace when it exists. If the frame numbers
 differ, both numbers appear above the diagrams. The total below the pair
@@ -310,6 +316,8 @@ node tests/diagram-edit-browser.cjs
 node tests/diagram-diff-browser.cjs
 node tests/diagram-align-browser.cjs
 node tests/diagram-change-browser.cjs
+node tests/diagram-selection-browser.cjs
+node tests/responsive-shell-browser.cjs
 node tests/diagram-highlight-browser.cjs
 node tests/diagram-responsive-browser.cjs
 node tests/diagram-diff-corpus.mjs

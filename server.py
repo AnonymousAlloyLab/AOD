@@ -8,7 +8,7 @@ from validate import _FIELD_MULT
 
 FILES={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/editor.css':'editor.css',
        '/recovery':'recovery.html','/recovery.js':'recovery.js','/recovery.css':'recovery.css',
-       '/app.js':'app.js','/editor.js':'editor.js','/dialogue.js':'dialogue.js',
+       '/favicon.svg':'favicon.svg','/app.js':'app.js','/editor.js':'editor.js','/dialogue.js':'dialogue.js',
        '/diagram.js':'diagram.js','/diagram-edit.js':'diagram-edit.js','/diagram-view.js':'diagram-view.js'}
 
 REPORTS = {'original':'oracle-v38/rates.csv','local':'mutations-v38/rates.csv',
@@ -78,7 +78,7 @@ class Handler(BaseHTTPRequestHandler):
             params={k:v[-1] for k,v in parse_qs(path.query).items()}
             if path.path in FILES:
                 f=ROOT/'web'/FILES[path.path]
-                return self.send(f.read_bytes(),kind={'.html':'text/html','.css':'text/css','.js':'text/javascript'}[f.suffix])
+                return self.send(f.read_bytes(),kind={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml'}[f.suffix])
             if path.path=='/api/reports':
                 return self.send(reports())
             if path.path=='/api/download' and params.get('report') in REPORTS:

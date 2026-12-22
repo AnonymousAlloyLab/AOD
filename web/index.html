@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AOD · Output-directed debugging</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
 <link rel="stylesheet" href="/editor.css">
 <script type="module" src="/app.js"></script>
@@ -11,10 +12,11 @@
 <body>
 <header class="bar">
   <div class="row brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163442"/><g fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m14 9-8 9 8 9" stroke="white"/><path d="M20 9h9v9m0-9L16 22" stroke="#62dfb3"/></g></svg><b>AOD</b><span>Output-directed debugging</span></div>
-  <div class="row"><button id="browse" class="mobile">Browse</button><a class="toReport" href="/recovery" target="_blank" rel="noopener" title="View recovery by question in a new tab"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2v16h16M5 13l4-5 3 2 6-7"/></svg>Recovery</a><button class="plain" id="help" aria-label="How it works"><span>How it works</span><span class="brief">Help</span></button><button id="save" aria-label="Save dialogue" disabled>↓ Save<span> dialogue</span></button></div>
+  <div class="row"><button id="browse" class="mobile" aria-controls="aside" aria-expanded="false">Browse</button><a class="toReport" href="/recovery" target="_blank" rel="noopener" title="View recovery by question in a new tab"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2v16h16M5 13l4-5 3 2 6-7"/></svg>Recovery</a><button class="plain" id="help" aria-label="How it works"><span>How it works</span><span class="brief">Help</span></button><button id="save" aria-label="Save dialogue" disabled>↓ Save<span> dialogue</span></button></div>
 </header>
 <div class="layout">
-<aside id="aside">
+<div id="shade"></div>
+<aside id="aside" aria-label="Submissions">
   <div class="filters">
     <div class="row spread"><h2>Submissions</h2><span class="tag">ACGN v3.8</span><button class="mobile" id="hide">Close</button></div>
     <input id="query" type="search" aria-label="Find a submission" placeholder="Search ID, predicate or prompt">
@@ -86,7 +88,7 @@
             <div class="overline" id="round"></div>
             <h2>Should this instance be allowed?</h2>
             <p id="practice" class="small" hidden>This is an extra practice example. Check your answer against the reference in Your evidence.</p>
-            <div class="row responses"><button id="yes" class="primary">✓ Accept</button><button id="no">× Reject</button></div>
+            <div class="row responses"><button id="yes">✓ Accept</button><button id="no">× Reject</button></div>
             <div id="witness"></div>
           </div>
           <div class="card" id="resultCard"></div>
@@ -100,7 +102,7 @@
   </div>
 </main>
 </div>
-<dialog id="modal"><div class="row spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="detail"></div></dialog>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="row spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="detail"></div></dialog>
 <template id="guide">
   <h3>Start from one of 61,598 submissions</h3>
   <p>Browse 181 exercises across 17 model families. The labels come from ACGN v3.8. The 42,820 incorrect cases have a concrete disagreement with the reference. The 18,778 correct cases are controls with contrasting examples.</p>
@@ -114,6 +116,7 @@
   <p>Zoom or drag the dotted background to move both trees together. <b>Fit</b> shows the entire diagram. Click the zoom percentage to return to 100% at the selection or root. On larger diagrams, <b>Find atom</b> takes you to a visible atom at 100%. Each tree has its own filters.</p>
   <p><b>+ Added</b> marks additions in your edit. <b>− Removed</b> marks removals in the original. <b>Δ Changed</b> marks an atom with different set memberships or an arrow with different tuples.</p>
   <p>Expand the change count above either tree and select a row to center its atom or arrow label in both trees at 100%. AOD adjusts filters that hide the target. A dashed purple outline marks an empty position. Use ↑ and ↓ to move through the list, then Enter or Space to select.</p>
+  <p>Select an atom or arrow in either tree to see its changes in both lists. An atom highlights its membership changes. An arrow highlights all changed tuples for its visible relations. Use <b>Previous</b> and <b>Next</b> to move between matches. Hovering leaves the lists alone.</p>
   <p>In temporal models, the trees compare the displayed frames. Selecting a frame also selects the same number in the other trace when available.</p>
   <h3>Edit the diagram</h3>
   <p>Under <b>Your edit</b>, choose <b>+ Atom</b> to create an atom. Select a node to change its set memberships or remove it. You can also edit in the expanded view.</p>

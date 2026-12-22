@@ -29,6 +29,7 @@
 .report th,.report td{text-align:right;padding:8px 5px;white-space:nowrap}
 .report th{color:var(--sub);font-size:13px}
 .report tr{border-bottom:1px solid var(--edge)}
+.report th:last-child,.report td:last-child{padding-right:0}
 .report th:first-child,.report td:first-child{text-align:left;padding-left:0}
 .report tbody tr:last-child{border:0}
 .report .notes{margin-top:20px}
@@ -41,3 +42,7 @@
 .report .original{color:#985016}
 .report .local{color:#4d5faf}
 .report .expanded{color:#007660}
+@media(max-width:380px){
+  .report th,.report td{padding-inline:3px}
+  .report td:first-child{white-space:normal}
+}
