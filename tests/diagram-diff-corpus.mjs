@@ -6,6 +6,7 @@ import {createInterface} from 'node:readline';
 import {createGunzip} from 'node:zlib';
 import {changes} from '../web/dialogue.js';
 import {compareFrames,planDiagrams,revealChange} from '../web/diagram.js';
+import {indexChanges} from '../web/diagram-view.js';
 
 const data = new URL('../data/',import.meta.url);
 const schemas = JSON.parse(readFileSync(new URL('schemas.json',data)));
@@ -13,6 +14,7 @@ const input = createReadStream(new URL('examples.jsonl.gz',data)).pipe(createGun
 const at = ({frames,loop}, t) => frames[t] ?? frames[loop+(t-loop)%(frames.length-loop)];
 const pair = row => row[0]+'→'+row.at(-1);
 let cases = 0, sharedAtoms = 0, sharedEdges = 0, changesChecked = 0;
+let atomSelections = 0, arrowSelections = 0;
 for await (const line of createInterface({input})) {
   const row = JSON.parse(line);
   const schema = schemas[row.schema];
@@ -37,6 +39,16 @@ for await (const line of createInterface({input})) {
     return {nodes,links};
   }
   const old = index(a), next = index(b);
+  // Scan the displayed changes independently of the lookup tables. A loop
+  // or repeated argument contributes one row, even for an unchanged atom.
+  const lookup = indexChanges(diff.entries);
+  const indices = diff.entries.map((_,i)=>i);
+  for (const key of new Set([...old.nodes,...next.nodes])) {
+    const direct = indices.filter(i=>diff.entries[i].atom===key);
+    const related = indices.filter(i=>diff.entries[i].atom===key || diff.entries[i].row?.includes(key));
+    assert.deepEqual(lookup({key}),{label:key,direct,related},context+' '+key);
+    atomSelections++;
+  }
   const kind = (left,right,id) => !left.has(id) ? 'added' : !right.has(id) ? 'removed' : 'changed';
   for (const atom of atoms) {
     assert.equal(diff.nodes.get(atom).kind,kind(old.nodes,next.nodes,atom),context+' '+atom);
@@ -74,6 +86,19 @@ for await (const line of createInterface({input})) {
   assert.deepEqual(left.box,right.box,context);
   const positions = new Map(), routes = new Map();
   for (const scene of [left,right]) {
+    // Test the directed bundle and each available single-relation filter.
+    for (const {from,to,rows} of scene.pairs) {
+      const key = JSON.stringify([from,to]), label = from+' → '+to;
+      const visible = new Set(rows.map(r=>r.field));
+      const matches = indices.filter(i=>diff.entries[i].row?.[0]===from && diff.entries[i].row.at(-1)===to);
+      const filters = [visible];
+      if (visible.size>1) for (const name of visible) filters.push(new Set([name]));
+      for (const fields of filters) {
+        const direct = matches.filter(i=>fields.has(diff.entries[i].field));
+        assert.deepEqual(lookup({key,fields}),{label,direct,related:direct},context+' '+label);
+        arrowSelections++;
+      }
+    }
     for (const {atom,x,y,w,h} of scene.data.nodes) {
       const rect = [x,y,w,h];
       assert(rect.every(Number.isFinite),context+' '+atom);
@@ -99,3 +124,4 @@ assert.equal(cases,61598);
 console.log('Initial tree differences agree with dialogue changes for all '+cases+' paired submissions.');
 console.log('Aligned '+sharedAtoms+' shared atom boxes and '+sharedEdges+' shared arrow routes in initial views.');
 console.log('Checked filtered navigation targets for '+changesChecked+' changes in both initial frames.');
+console.log('Checked related rows for '+atomSelections+' atom selections and '+arrowSelections+' directed arrow selections.');

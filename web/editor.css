@@ -108,7 +108,7 @@
 }
 .ie-diagram .ie-head { gap: 7px; }
 .ie-diagram .ie-head .ie-note { font-weight: 600; font-variant-numeric: tabular-nums; }
-.ie-diagram .ie-wrap:empty { display: none; }
+.ie-diagram .ie-wrap:empty, .ie-diagram .ie-wrap:has(> .ie-change-filters[hidden]:only-child) { display:none; }
 .ie-diagram button, .ie-diagram select {
   padding: 3px 7px; min-height: 28px; color: var(--ie-accent);
 }
@@ -155,6 +155,9 @@
 }
 .ie-wide::backdrop { background:#142f40a6; }
 .ie-wide .ie-diagram { padding:14px; }
+@media(max-height:700px) {
+  .ie-wide .ie-diagram { padding:8px 10px; gap:4px; }
+}
 .ie-wide .ie-canvas {
   --ie-limit: clamp(min(180px,35dvh),94dvh - var(--ie-toolbar-height,180px),72dvh);
   min-height:min(360px,52dvh,var(--ie-limit));
@@ -222,6 +225,18 @@
 .ie-diff-details[open] .ie-diff-title::before { transform:rotate(90deg); }
 .ie-diff-summary:hover .ie-diff-title { text-decoration:underline; }
 .ie-diff-legend { display:flex; gap:4px; flex-wrap:wrap; }
+.ie-change-filters {
+  display:inline-flex; margin-left:auto; border:1px solid #cdd9de;
+  border-radius:8px; padding:2px; background:white; gap:2px;
+  scroll-margin-top:calc(var(--bar-offset,80px) + 6px);
+}
+.ie-change-filters button {
+  border:0; border-radius:5px; font-size:12px; gap:5px; padding:3px 7px;
+  color:var(--ie-sub); font-variant-numeric:tabular-nums;
+}
+.ie-change-filters button[aria-pressed=true]:enabled { background:#ede9ff; color:#4c36a2; }
+.ie-change-count { font-weight:500; }
+.ie-diff-list .ie-empty { padding:6px; }
 .ie-key { background:var(--diff-bg); color:var(--diff-ink); padding:2px 5px; border-radius:5px; font-size:11px; }
 .ie-change-nav { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-top:4px; }
 .ie-change-nav .ie-note { margin-right:auto; font-weight:600; color:#4c36a2; }
@@ -267,6 +282,9 @@
 }
 .ie-diagram .ie-peer,.ie-comparison:has(.ie-selection:empty) { display:none; }
 @media(max-width:705px) {
+  .ie-viewer > .ie-diagram .ie-wrap:has(.ie-change-filters:not([hidden])) ~ .ie-canvas:not(.ie-locating) {
+    --ie-limit:clamp(170px,100dvh - 500px,52dvh);
+  }
   .ie-viewer > .ie-diagram .ie-comparison { display:flex; }
   .ie-viewer > .ie-diagram .ie-selection { white-space:normal; }
   .ie-viewer > .ie-diagram .ie-peer { display:block; margin-left:auto; flex:none; }

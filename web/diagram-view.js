@@ -127,10 +127,10 @@ export function diagramView() {
 
   // Keep the desktop rows level even if just one timeline, filter bar or
   // list of changes wraps. Stacked cards have no shared vertical baseline.
-  function alignPair(a,b,enabled) {
+  function alignPair(a,b,enabled,edge="top") {
     const left = a.getBoundingClientRect(), right = b.getBoundingClientRect();
     const offset = enabled && left.right<=right.left ?
-      (right.top-(parseFloat(b.style.marginTop)||0))-(left.top-(parseFloat(a.style.marginTop)||0)) : 0;
+      (right[edge]-(parseFloat(b.style.marginTop)||0))-(left[edge]-(parseFloat(a.style.marginTop)||0)) : 0;
     a.style.marginTop = Math.max(0,offset)+"px";
     b.style.marginTop = Math.max(0,-offset)+"px";
   }
@@ -138,8 +138,11 @@ export function diagramView() {
   function align() {
     if (panes.length !== 2) return;
     const [a,b]=panes, paired=!panes.some(wide);
-    // Filters can take an extra line on one side. Align the open lists
-    // before measuring the trees below them.
+    // Filters can take an extra line on one side. Align the filter bars
+    // and open lists before measuring the trees below them.
+    if (a.filters && b.filters) {
+      alignPair(a.filters.parentElement,b.filters.parentElement,paired && !a.filters.hidden,"bottom");
+    }
     if (a.details && b.details) alignPair(a.details,b.details,paired && a.details.open && b.details.open);
     alignPair(a.canvas,b.canvas,paired);
   }
@@ -210,7 +213,7 @@ export function diagramView() {
     cancelAnimationFrame(pending);
     panes = figures.map(f=>({
       canvas:f.querySelector(".ie-canvas"), chart:f.querySelector(".ie-graph"),
-      details:f.querySelector(".ie-diff-details")
+      details:f.querySelector(".ie-diff-details"), filters:f.querySelector(".ie-change-filters")
     }));
     for (const pane of panes) listen(pane);
     size();
@@ -223,14 +226,39 @@ export function diagramView() {
   return {mount, zoom, reflow, locate, endLocate};
 }
 
+const arrowKey = row=>JSON.stringify([row[0],row.at(-1)]);
+
+// Keep the original change indices in display order. An atom can also be
+// a middle argument, or occur more than once in a single changed tuple.
+export function indexChanges(entries) {
+  const byAtom=new Map(), byArrow=new Map();
+  function add(map,key,index) {
+    if (!map.has(key)) map.set(key,[]);
+    map.get(key).push(index);
+  }
+  entries.forEach(({atom,row},index)=>{
+    if (!row) return add(byAtom,atom,index);
+    add(byArrow,arrowKey(row),index);
+    for (const member of new Set(row)) add(byAtom,member,index);
+  });
+  return ({key,fields})=>{
+    if (fields) {
+      const direct=(byArrow.get(key) || []).filter(i=>fields.has(entries[i].field));
+      return {label:JSON.parse(key).join(" → "),direct,related:direct};
+    }
+    const related=byAtom.get(key) || [];
+    return {label:key,direct:related.filter(i=>entries[i].atom===key),related};
+  };
+}
+
 // A pair links visible projections only. An arrow can represent several
 // fields and several middle atoms, even when its endpoints do not change.
 export function diagramHighlights(camera) {
   const groups = new Map();
-  const lists = [], changes = new Map();
+  const lists = [];
+  let lookup, scope, filtered=false;
   let pinned, dismiss, captions, missing, selectedRows=[], position=0;
   const marks = {hover:[], selected:[], focus:[]};
-  const arrowKey = row=>JSON.stringify([row[0],row.at(-1)]);
 
   function identity(item) {
     if (item?.kind==="atom") return {key:item.atom};
@@ -244,32 +272,52 @@ export function diagramHighlights(camera) {
       !item.fields || [...g.fields].some(f=>item.fields.has(f))) || [];
   }
 
+  function renderRows(expand) {
+    for (const view of lists) view?.select({selectedRows,position,expand,scope,filtered});
+  }
+
   function showRows(item,expand) {
-    // A list click singles out a tuple. A tree click represents all changes
-    // to the selected atom or to the visible fields on the directed arrow.
-    selectedRows=item?.entry ? [item.changeIndex] : (changes.get(item?.key) || [])
-      .filter(row=>!item.fields || item.fields.has(row.field)).map(row=>row.index);
+    // Inspecting a row within a filtered list should leave its siblings
+    // available. Only another tree selection changes the filter target.
+    if (!item?.entry || !filtered) scope=item && lookup(item);
+    if (!scope) filtered=false;
+    selectedRows=item?.entry ? [item.changeIndex] : scope?.direct || [];
     position=0;
-    for (const view of lists) view?.select(selectedRows,position,expand);
+    renderRows(expand && (filtered || selectedRows.length>0));
+  }
+
+  function filter(relatedOnly,side) {
+    filtered=relatedOnly;
+    renderRows(true);
+    camera.reflow();
+    revealSelection(side);
   }
 
   function step(direction) {
     position=(position+direction+selectedRows.length)%selectedRows.length;
-    for (const view of lists) view.select(selectedRows,position,false);
+    renderRows(false);
   }
 
   // Expanding the lists adds height above the trees. Once the editor has
   // opened, keep the chosen item and the current match on screen together.
   function revealSelection(side) {
-    const {list}=lists[side];
+    const {list,filters}=lists[side];
     const group=marks.selected.find(g=>g.side===side);
     if (!group) return;
     requestAnimationFrame(()=>{
-      if (!list.isConnected || !marks.selected.includes(group) || !selectedRows.length) return;
+      if (!list.isConnected || !marks.selected.includes(group)) return;
       camera.reflow();
       const target=group.element.querySelector(".ie-box,.ie-edge-label");
       target.scrollIntoView({block:"nearest",inline:"nearest"});
-      list.scrollIntoView({block:"nearest",inline:"nearest"});
+      if (list.parentElement.open) list.scrollIntoView({block:"nearest",inline:"nearest"});
+      // A short phone can fit the selected item and the filter, but not
+      // necessarily the entire inspector. Keep keyboard focus visible.
+      const focus=group.element.closest(".ie-diagram").querySelector(".ie-inspector :focus-visible");
+      const bottom=(focus || target).getBoundingClientRect().bottom;
+      const header=parseFloat(getComputedStyle(filters).scrollMarginTop);
+      if (bottom-filters.getBoundingClientRect().top <= innerHeight-header) {
+        filters.scrollIntoView({block:"nearest",inline:"nearest"});
+      }
     });
   }
 
@@ -293,7 +341,7 @@ export function diagramHighlights(camera) {
       missing?.remove();
       missing=null;
       showRows(item,expand);
-      if (expand && selectedRows.length) revealSelection(item.side ?? 1);
+      if (expand && item && lists[item.side ?? 1]) revealSelection(item.side ?? 1);
       for (const [side,caption] of captions.entries()) {
         const local=active.find(group=>group.side===side);
         caption.textContent = !active.length ? "" : (local || active[0]).name+
@@ -327,14 +375,19 @@ export function diagramHighlights(camera) {
     mark("selected",pinned,!id.entry);
   }
 
-  function change(entry,changeIndex,side) {
+  function change(entry,changeIndex,side,redraw) {
+    // Revealing a row can redraw both trees to change the visible source
+    // or close an inspector. The displayed frames and indices stay intact.
+    const anchor=filtered && scope;
+    redraw?.();
+    if (anchor) { scope=anchor; filtered=true; }
     const id=entry.row ? identity({kind:"edge",rows:[entry]}) : {key:entry.atom};
     pin({...id,entry,changeIndex},entry.kind==="added" ? 1 : 0);
     camera.locate(marks.selected[0].element);
     // A filter change can replace the list. Keep keyboard navigation on
     // the chosen row while bringing the diagram into view on small screens.
-    const {list}=lists[side];
-    const button=list.children[changeIndex].firstElementChild;
+    const {list,buttons}=lists[side];
+    const button=buttons.get(changeIndex);
     button.focus({preventScroll:true});
     button.scrollIntoView({block:"nearest",inline:"nearest"});
     list.closest(".ie-diagram").querySelector(".ie-canvas").scrollIntoView({block:"nearest",inline:"nearest"});
@@ -348,12 +401,8 @@ export function diagramHighlights(camera) {
 
   function mount(figures, scenes, editState, reset, entries) {
     groups.clear();
-    changes.clear();
-    entries.forEach(({atom,row,field},index)=>{
-      const key=atom ?? arrowKey(row);
-      if (!changes.has(key)) changes.set(key,[]);
-      changes.get(key).push({index,field});
-    });
+    lookup=indexChanges(entries);
+    if (reset || !entries.length) filtered=false;
     for (const mode in marks) marks[mode]=[];
     if (reset || editState || pinned?.entry) pinned=null;
     captions=figures.map(figure=>figure.querySelector(".ie-selection"));
@@ -451,7 +500,13 @@ export function diagramHighlights(camera) {
   }
 
   return {
-    mount,edit,change,step,
+    mount,edit,change,step,filter,
+    // A diagram filter closes the edit inspector. Retain the selection
+    // as a comparison if it is still visible in the new projection.
+    beforeFilter(editState) {
+      const id=identity(editState);
+      if (filtered && id) pinned={...id,side:1};
+    },
     setList(side,view) { lists[side]=view; },
     find(atom,side) { pin({key:atom},side); },
     onDismiss(callback) { dismiss=callback; }

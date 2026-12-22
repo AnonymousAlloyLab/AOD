@@ -30,6 +30,17 @@ both lists back. Selecting a single row isolates just that tuple.
 
 ![Both lists displaying the first of two matches for the selected arrow](screenshots/selection.png)
 
+## Filter changes around one atom
+
+In [submission 58227](http://127.0.0.1:8791/#58227), select `File$0` in
+**Your edit** and choose **Related**. Both lists narrow from nine changes
+to four. The highlighted rows show the new atom and its membership in
+`Trash`. The two remaining rows show an outgoing link to `File$2` and an
+incoming link from it. Select either link to inspect it, then choose
+**All changes** to see all nine rows again.
+
+![Four changes involving File$0 including both directions of File.link](screenshots/related.png)
+
 ## Jump between trees on a phone
 
 In [submission 24167](http://127.0.0.1:8791/#24167), tap `Node$0`, then
@@ -65,7 +76,8 @@ opens each of the four submissions at 320 × 640, 390 × 844, 768 × 1024,
 dialog fit, zoom reset and atom lookup in selected combinations. Touch
 input and device scaling are emulated by Chromium. Run
 `node tests/diagram-selection-browser.cjs` to check selection in both
-directions and `node tests/responsive-shell-browser.cjs` to check the
+directions, `node tests/diagram-related-browser.cjs` to check the related
+change filter and `node tests/responsive-shell-browser.cjs` to check the
 landscape submission drawer and the narrow recovery table.
 
 Review the files in `.cache/visual-review/` for readability, clipped
@@ -77,6 +89,7 @@ To refresh the examples after inspection, run
 cp .cache/visual-review/1360x880-6-compare.png docs/screenshots/compare.png
 cp .cache/visual-review/1920x1080-6-change.png docs/screenshots/change.png
 cp .cache/visual-review/1920x1080-6-selection.png docs/screenshots/selection.png
+cp .cache/visual-review/1360x1080-58227-related.png docs/screenshots/related.png
 cp .cache/visual-review/390x844-24167-edit.png docs/screenshots/phone.png
 cp .cache/visual-review/768x1024-26435-source.png docs/screenshots/tablet.png
 ```

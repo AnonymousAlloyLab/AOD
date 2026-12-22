@@ -65,8 +65,7 @@ function renderViews(schema, bindings) {
       let redraw=!!right.view.edit;
       right.view.edit=null;
       for (const view of views) if (revealChange(schema,view,entry)) redraw=true;
-      if (redraw) refresh();
-      links.change(entry,row,side);
+      links.change(entry,row,side,redraw ? refresh : null);
     }
     const figures = views.map((v,i)=>v.draw({
       scene:scenes[i],diff,camera,refresh,links,visit:row=>visit(row,i)
@@ -521,9 +520,11 @@ function instanceView(container, schema, instance, onChange, refresh) {
     get active() { return active; },
     get frame() { return frames[active]; },
     align(index) {
+      // A new comparison invalidates the old selection even when this
+      // trace has no corresponding frame and stays at its current index.
+      view.edit = null;
       if (index === active || !frames[index]) return;
       active = index;
-      view.edit = null;
       hint = "";
     }
   };

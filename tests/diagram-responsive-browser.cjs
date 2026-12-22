@@ -71,6 +71,9 @@ async function exercise(browser,width,height) {
       const [left,right]=await page.locator('.ie-visit-change[aria-pressed=true]').evaluateAll(
         buttons=>buttons.map(b=>b.getBoundingClientRect().top));
       assert(Math.abs(left-right)<=1,'Wrapped filters should leave the matching membership rows level');
+      const [a,b]=await page.locator('.ie-change-filters').evaluateAll(
+        bars=>bars.map(bar=>bar.getBoundingClientRect().bottom));
+      assert(Math.abs(a-b)<=1,'Related controls should line up when only one side has a source filter');
     }
     if (width<=705 && (id===24167 || id===6)) {
       const atom = id===24167 ? 'Node$0' : 'Person$0';
@@ -131,6 +134,8 @@ async function exercise(browser,width,height) {
       assert.equal(await found.getAttribute('data-atom'),atom);
       assert(await found.evaluate(inView),name+' did not reach '+atom);
       await snap('find');
+      assert(await wide.evaluate(dialog=>dialog.scrollHeight<=dialog.clientHeight+1),
+        name+' selected atom and change filters overflow the expanded view');
       await wide.locator('.ie-close').click();
     }
   }

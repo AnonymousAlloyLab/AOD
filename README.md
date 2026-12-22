@@ -76,6 +76,14 @@ addition, removal and membership changes. An arrow matches every changed
 tuple for its visible relations in that direction. **Previous** and
 **Next** move both lists together. Selecting one row singles out that change.
 
+Choose **Related** above either list to filter both lists to the selection.
+For an atom, this includes incoming and outgoing edges and every changed
+tuple containing it in a middle column, even outside the current diagram
+filters. A self-loop appears once. For an arrow, the filter keeps its
+direction and visible relations. Click any result to inspect it while
+keeping the list filtered. Select another atom or arrow to follow it,
+or choose **All changes** to restore the full lists.
+
 For temporal models the trees compare the displayed frames. Choosing a frame
 also selects it in the other trace when it exists. If the frame numbers
 differ, both numbers appear above the diagrams. The total below the pair
@@ -317,6 +325,7 @@ node tests/diagram-diff-browser.cjs
 node tests/diagram-align-browser.cjs
 node tests/diagram-change-browser.cjs
 node tests/diagram-selection-browser.cjs
+node tests/diagram-related-browser.cjs
 node tests/responsive-shell-browser.cjs
 node tests/diagram-highlight-browser.cjs
 node tests/diagram-responsive-browser.cjs

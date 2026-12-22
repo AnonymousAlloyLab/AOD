@@ -84,12 +84,13 @@ export function compareFrames(schema, original, edited) {
   return {nodes,edge,entries,groupChanged};
 }
 
-function differences(diff,state,visit,step) {
+function differences(diff,state,visit,links,side) {
   const details = html("details","diff-details");
   const summary = html("summary","diff-summary");
   const {entries} = diff;
-  summary.append(html("span","diff-title",entries.length.toLocaleString("en-US")+
-    (entries.length===1 ? " change" : " changes")));
+  const count=n=>n.toLocaleString("en-US");
+  const title=html("span","diff-title");
+  summary.append(title);
   const kinds = new Set(entries.map(e=>e.kind));
   if ([...diff.nodes.values()].some(n=>n.kind==="changed") || diff.groupChanged) kinds.add("changed");
   const legend = html("span","diff-legend");
@@ -97,8 +98,22 @@ function differences(diff,state,visit,step) {
     if (kinds.has(kind)) legend.append(html("span","key ie-"+kind,sign[kind]+" "+label));
   }
   summary.append(legend);
+  const filters=html("div","change-filters");
+  filters.setAttribute("role","group");
+  filters.setAttribute("aria-label","Filter changes");
+  const filterButton=(text,related)=>{
+    const button=html("button",related ? "related-changes" : "all-changes",text);
+    button.type="button";
+    button.append(html("span","change-count"));
+    button.onclick=()=>links.filter(related,side);
+    filters.append(button);
+    return button;
+  };
+  const all=filterButton("All changes",false), related=filterButton("Related",true);
+  all.lastChild.textContent=count(entries.length);
+  all.setAttribute("aria-label","All changes ("+count(entries.length)+")");
+  all.title="Show all changes in both lists";
   const list = html("ul","diff-list");
-  list.setAttribute("aria-label","All changes in the displayed frames");
   const nav=html("div","change-nav");
   const status=html("span","note");
   status.setAttribute("role","status");
@@ -108,18 +123,27 @@ function differences(diff,state,visit,step) {
     const button=html("button","step-change",label);
     button.type="button";
     button.setAttribute("aria-label",direction===1 ? "Next matching change" : "Previous matching change");
-    button.onclick=()=>step(direction);
+    button.onclick=()=>links.step(direction);
     nav.append(button);
   }
   details.append(summary,nav,list);
-  // Large transition tables can contain thousands of changes.
+  // Render just the visible rows. Their values address the full comparison
+  // even when keyboard navigation skips thousands of unrelated changes.
+  const buttons=new Map();
+  let subset=null;
   function populate() {
     if (!details.open || list.childElementCount) return;
-    for (const {kind,text} of entries) {
+    if (subset?.length===0) {
+      list.append(html("li","empty","No changes for this selection."));
+      return;
+    }
+    for (const index of subset || entries.keys()) {
+      const {kind,text}=entries[index];
       const line = html("li",kind);
       const button = html("button","visit-change");
       button.type="button";
-      button.value=list.childElementCount;
+      button.value=index;
+      buttons.set(index,button);
       button.tabIndex=list.childElementCount ? -1 : 0;
       button.title="Locate in both trees";
       button.setAttribute("aria-label","Locate "+kind+" "+text);
@@ -155,34 +179,52 @@ function differences(diff,state,visit,step) {
   function reveal(center=false) {
     if (!details.open) return;
     populate();
-    for (const index of selected) list.children[index].firstElementChild.setAttribute("aria-pressed","true");
+    for (const index of selected) buttons.get(index).setAttribute("aria-pressed","true");
     if (!selected.length) return;
-    const row=list.children[selected[position]];
-    if (selected.length>1) row.firstElementChild.setAttribute("aria-current","true");
-    tabStop(row.firstElementChild);
+    const row=buttons.get(selected[position]);
+    if (selected.length>1) row.setAttribute("aria-current","true");
+    tabStop(row);
     // Scroll just the list. Keep focus in the SVG or its edit inspector.
     const area=list.getBoundingClientRect(), rect=row.getBoundingClientRect();
     if (center || rect.top<area.top+1 || rect.bottom>area.bottom-1) {
       list.scrollTop+=rect.top-area.top+(rect.height-area.height)/2;
     }
   }
-  function select(indices,current,expand) {
-    list.children[selected[position]]?.firstElementChild.removeAttribute("aria-current");
-    for (const index of selected) list.children[index]?.firstElementChild.setAttribute("aria-pressed","false");
-    selected=indices;
+  function select({selectedRows,position:current,expand,scope,filtered}) {
+    buttons.get(selected[position])?.removeAttribute("aria-current");
+    for (const index of selected) buttons.get(index)?.setAttribute("aria-pressed","false");
+    const next=filtered ? scope.related : null;
+    if (next!==subset) {
+      subset=next;
+      buttons.clear();
+      list.replaceChildren();
+      list.scrollTop=0;
+    }
+    filters.hidden=!scope;
+    all.setAttribute("aria-pressed",String(!filtered));
+    related.setAttribute("aria-pressed",String(filtered));
+    if (scope) {
+      related.lastChild.textContent=count(scope.related.length);
+      related.setAttribute("aria-label","Changes related to "+scope.label+" ("+count(scope.related.length)+")");
+      related.title="Show only changes involving "+scope.label+" in both lists";
+    }
+    const n=subset?.length ?? entries.length;
+    title.textContent=count(n)+(n===1 ? " change" : " changes")+(filtered ? " · "+scope.label : "");
+    list.setAttribute("aria-label",filtered ? "Changes related to "+scope.label : "All changes in the displayed frames");
+    selected=selectedRows;
     position=current;
-    nav.hidden=indices.length<2;
-    status.textContent=nav.hidden ? "" : "Match "+(position+1)+" of "+indices.length;
-    details.classList.toggle("ie-matched",indices.length>0);
-    if (expand && indices.length) details.open=true;
+    nav.hidden=selected.length<2;
+    const label=filtered && selected.length<n ? "Direct " : "Match ";
+    status.textContent=nav.hidden ? "" : label+(position+1)+" of "+selected.length;
+    details.classList.toggle("ie-matched",filtered || selected.length>0);
+    if (expand) details.open=true;
     // When starting in a tree or stepping through matches, discard any
     // previous scroll offset so equal-width lists line up on the same row.
-    reveal(expand || indices.length>1);
+    reveal(expand || selected.length>1);
   }
   details.open=!!state.showChanges;
   details.ontoggle=()=>reveal();
-  populate();
-  return {details,list,select};
+  return {details,list,buttons,filters,select};
 }
 
 // Only adjust filters that exclude the requested item. A tuple can be
@@ -596,10 +638,11 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   const controls=html("div","wrap");
   head.append(summary,tools);
   figure.append(head,controls,canvas);
+  const side=actions ? 1 : 0;
+  const changes=diff?.entries.length ? differences(diff,state,visit,links,side) : null;
   if (diff) {
     if (diff.context) canvas.before(html("span","note ie-frame-diff",diff.context));
-    const changes=diff.entries.length ? differences(diff,state,visit,links.step) : null;
-    links.setList(actions ? 1 : 0,changes);
+    links.setList(side,changes);
     if (changes) canvas.before(changes.details);
     else canvas.before(html("span","note ie-match",schema.temporal ? "No changes in the displayed frames" : "No changes"));
   }
@@ -624,7 +667,12 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
     control.add(new Option(title,""));
     for (const option of options) control.add(new Option(option,option));
     control.value=state[key]||"";
-    control.onchange=()=>{state[key]=control.value; state.edit=null; refresh(null,state.source || null);};
+    control.onchange=()=>{
+      links?.beforeFilter(state.edit);
+      state[key]=control.value;
+      state.edit=null;
+      refresh(null,state.source || null);
+    };
     controls.append(control);
   }
   if (dense || state.source) filter("source",sources,"All sources");
@@ -637,13 +685,14 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
     for (const {atom} of data.nodes) finder.add(new Option(atom,atom));
     finder.onchange=()=>{
       camera.zoom(canvas,1,finder.value);
-      links?.find(finder.value,actions ? 1 : 0);
+      links?.find(finder.value,side);
       finder.selectedIndex=0;
       canvas.scrollIntoView({block:"nearest",inline:"nearest"});
       canvas.focus({preventScroll:true});
     };
     controls.append(finder);
   }
+  if (changes) controls.append(changes.filters);
   for (const [key,text,title,ratio] of [
     ["zoom-out","−","Zoom out",.8],["actual","100%","Reset zoom to 100%",1],
     ["zoom-in","+","Zoom in",1.25],["fit","Fit","Fit the entire diagram",0]

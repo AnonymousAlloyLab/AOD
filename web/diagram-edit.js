@@ -249,7 +249,8 @@ export function diagramEditor({figure, canvas, schema, frame, state, actions, ht
   }
 
   links?.onDismiss(()=>{
-    if (state.edit?.kind==="atom" || state.edit?.kind==="edge") show(null);
+    // The shared selection controller is already changing the selection.
+    if (state.edit?.kind==="atom" || state.edit?.kind==="edge") show(null,null,true);
   });
 
   canvas.addEventListener("click", event => {
