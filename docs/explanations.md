@@ -9,7 +9,7 @@ Choose **Explain example** above the diagrams for a local summary. To get
 a walkthrough like the one below, select a model and enter your own API
 key. Expand **Review what will be shared** to inspect the teaching
 instructions and structured data. The send button names the provider.
-Each click can cost money. Close the dialog to read the explanation
+Sending can cost money. Close the dialog to read the explanation
 alongside the diagrams. Editing the instance clears the old explanation.
 
 ![An explanation of why visiting an empty frame again differs from starting there](screenshots/explanation.png)
@@ -23,6 +23,35 @@ an earlier question in **Your evidence**. The hint describes the objects
 and asks what to count, trace or compare. You still choose **Accept** or
 **Reject**. A remaining counterexample in **Repairs** has its own
 explanation button.
+
+## Find an object or arrow
+
+In this response for [submission 6](http://127.0.0.1:8791/#6), select
+**Person$1** to find the person, **Class$2** to find the class, or
+**teaches** to follow the arrow from that person to that class.
+The links work in the dialog and in the explanation above the trees.
+
+![The person, teaching relationship and class are separate links](screenshots/explanation-links.png)
+
+AOD opens the relevant frame and centers both trees on the selection.
+It clears a direction filter and reveals hidden connections as needed.
+Here the edit removed the teaching arrow, so a dashed outline marks its
+place on the right. If two arrows have the same endpoints but involve
+different people, the captions show who appears on each side.
+
+![The teaching arrow in the original and the empty slot in the edit](screenshots/explanation-teaches.png)
+
+For a follow-up, an earlier answer or a remaining counterexample, links
+stay in that example's own diagram. Use **↑ Explanation** to return to
+the same words. Press **Escape** in the diagram to clear the selection.
+These actions keep edits and answers intact and make no provider request.
+
+AOD checks each proposed link against the objects and complete ordered
+rows in the supplied frame. If several arrows share one phrase, choose
+the exact connection below the sentence. AOD can also recognize object
+names and direct arrows in plain text. Mentions it cannot match stay
+plain text. A link confirms that the item exists in the example. You
+still need to check what the explanation says about it.
 
 ## Choosing a model
 
@@ -85,7 +114,8 @@ Those checks are excluded from the table.
 The browser requests a preview from the loopback server. AOD reconstructs
 the evidence from the catalog and the single instance in view. A generation
 request sends that snapshot to the selected provider with the instructions
-and a three-field output schema. No request runs in the background when
+and a schema for three paragraphs and a list of diagram links.
+No provider request runs in the background when
 you browse, edit, answer or open the preview.
 
 - For a pair, the provider sees the prompt, submitted predicate body, original

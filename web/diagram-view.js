@@ -2,6 +2,7 @@
 // in SVG coordinates so the same point survives a resize or a wider dialog.
 export function diagramView() {
   let panes = [], scale = 0, fit = false, center, pending;
+  let referenceOrigin;
   const applied = new WeakMap();
   const wide = pane => pane.canvas.closest("dialog[open]");
 
@@ -108,6 +109,7 @@ export function diagramView() {
   }
 
   function locate(element) {
+    clearReference();
     center=midpoint(element);
     const box=element.ownerSVGElement.viewBox.baseVal;
     const y=center[1]-box.y;
@@ -123,7 +125,45 @@ export function diagramView() {
     reflow();
   }
 
+  function clearReference() {
+    if (!referenceOrigin) return;
+    referenceOrigin.removeAttribute("aria-current");
+    referenceOrigin=null;
+    for (const {canvas} of panes) canvas.parentElement?.querySelector(".ie-return-note")?.remove();
+  }
+
+  function showReference(target,origin,label) {
+    locate(target);
+    referenceOrigin=origin;
+    origin.setAttribute("aria-current","true");
+    for (const {canvas} of panes) {
+      const back=document.createElement("button");
+      back.className="ie-return-note";
+      back.type="button";
+      back.textContent="↑ Explanation";
+      back.onclick=()=>{
+        origin.focus({preventScroll:true});
+        origin.scrollIntoView({block:"center",inline:"nearest"});
+      };
+      const footer=canvas.parentElement.querySelector(".ie-comparison");
+      if (footer) footer.append(back);
+      else {
+        back.textContent+=" · "+label;
+        canvas.after(back);
+      }
+    }
+    const canvas=target.closest(".ie-canvas");
+    canvas.focus({preventScroll:true});
+    requestAnimationFrame(()=>{
+      if (!canvas.isConnected || referenceOrigin!==origin) return;
+      reflow();
+      canvas.scrollIntoView({block:"center",inline:"nearest"});
+    });
+    return ()=>{ if (referenceOrigin===origin) clearReference(); };
+  }
+
   function endLocate() {
+    clearReference();
     if (!panes[0]?.canvas.classList.contains("ie-locating")) return;
     unpad();
     reflow();
@@ -213,6 +253,7 @@ export function diagramView() {
   }
 
   function mount(figures, focus) {
+    clearReference();
     observer.disconnect();
     cancelAnimationFrame(pending);
     panes = figures.map(f=>({
@@ -227,7 +268,7 @@ export function diagramView() {
     restore();
   }
 
-  return {mount, zoom, reflow, locate, endLocate};
+  return {mount, zoom, reflow, locate, endLocate, showReference};
 }
 
 const arrowKey = row=>JSON.stringify([row[0],row.at(-1)]);
@@ -455,7 +496,7 @@ export function diagramHighlights(camera,refocus) {
       missing?.remove();
       missing=null;
       showRows(item,expand);
-      if (expand && item && lists[item.side ?? 1]) revealSelection(item.side ?? 1);
+      if (expand && item && !item.reference && lists[item.side ?? 1]) revealSelection(item.side ?? 1);
       for (const [side,caption] of captions.entries()) {
         caption.parentElement.querySelector(".ie-directions")?.remove();
         const local=active.find(group=>group.side===side);
@@ -464,13 +505,24 @@ export function diagramHighlights(camera,refocus) {
         const group=neighbors[side](anchor);
         caption.textContent = !active.length ? "" : (local || active[0]).name+
           (active.length===1 && !atom ? " · No visible match" : "");
-        if (item?.entry) {
-          const {kind,text}=item.entry;
-          caption.textContent=local ? (kind==="added" ? "+ " : "− ")+text :
+        if (item?.entry || item?.reference) {
+          const {kind,text}=item.entry || item.reference;
+          const sign=kind ? (kind==="added" ? "+ " : "− ") : "";
+          caption.textContent=local ? sign+text :
             (side ? "Absent in your edit" : "Absent in original")+" · "+text;
+          // The same directed relation can survive an edit with different
+          // middle arguments. Only name a tuple that exists on this side.
+          if (local && item.reference?.row) {
+            const {field,row}=item.reference;
+            const rows=local.rows.filter(r=>r.field===field);
+            if (!rows.some(r=>r.row.every((a,i)=>a===row[i]))) {
+              caption.textContent="Different values · "+field+" · "+rows[0].row.join(" → ")+
+                (rows.length>1 ? " (+"+(rows.length-1)+")" : "");
+            }
+          }
           // Leave an empty locator in an unused slot without inventing
           // an atom, an edge, or a second interactive editing target.
-          if (!local && !groups.get(item.key).some(g=>g.side===side)) {
+          if (!local && active.length && !groups.get(item.key).some(g=>g.side===side)) {
             missing=active[0].element.querySelector(".ie-box,.ie-edge-label").cloneNode(false);
             missing.setAttribute("class","ie-missing");
             missing.setAttribute("aria-hidden","true");
@@ -567,7 +619,7 @@ export function diagramHighlights(camera,refocus) {
       function watch(element, item, name, hit, overlay) {
         const id = identity(item);
         if (!groups.has(id.key)) groups.set(id.key,[]);
-        groups.get(id.key).push({element,overlay,fields:id.fields,side,name});
+        groups.get(id.key).push({element,overlay,fields:id.fields,side,name,rows:item.rows});
         for (const target of hit ? [element,hit] : [element]) {
           target.onpointerenter = e=>{
             if (e.pointerType!=="touch" && !e.buttons) mark("hover",id);
@@ -653,6 +705,11 @@ export function diagramHighlights(camera,refocus) {
 
   return {
     mount,edit,change,step,filter,
+    reference(entry,side,text) {
+      const id=entry.row ? identity({kind:"edge",rows:[entry]}) : {key:entry.atom};
+      pin({...id,reference:{...entry,text}},side);
+      return marks.selected.find(g=>g.side===side)?.element;
+    },
     // A diagram filter closes the edit inspector. Retain the selection
     // as a comparison if it is still visible in the new projection.
     beforeFilter(editState) {

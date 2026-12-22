@@ -40,6 +40,11 @@ for a faster walkthrough. **Explain question** asks for a hint and leaves
 the decision to you. An explanation can be wrong. It never changes the
 exercise, answers or repair scores.
 
+Select an underlined name such as `Person$1` or a connection such as
+**teaches** to center and highlight it in both trees. In a follow-up,
+the link opens the matching spot in that question's diagram. Choose
+**↑ Explanation** to return to the sentence. These jumps work locally.
+
 AOD keeps keys in tab memory until **Forget keys** or reload. The local
 server forwards the selected key to its provider for that request.
 Keep credentials out of the project directory. Saved dialogues exclude
@@ -356,6 +361,7 @@ python3 -m unittest discover -s tests
 python3 tools/smoke.py --port 8791
 node tests/browser.cjs
 node tests/explanation-browser.cjs
+node tests/explanation-links-browser.cjs
 node tests/studio-browser.cjs
 node tests/layout-browser.cjs
 node tests/diagram-edit-browser.cjs

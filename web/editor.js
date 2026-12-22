@@ -37,15 +37,17 @@ function select(title, options, value) {
  * updates the same frame data and emits an independent snapshot.
  */
 export function renderInstance(container, schema, instance, onChange = null) {
-  renderViews(schema, [[container,instance,onChange]]);
+  return renderViews(schema, [[container,instance,onChange]]);
 }
 
 export function renderPair(before, after, schema, original, edited, onChange) {
-  renderViews(schema, [[before,original,null],[after,edited,onChange]]);
+  return renderViews(schema, [[before,original,null],[after,edited,onChange]]);
 }
 
 // A pair shares a layout and a camera. Standalone questions and history
-// entries each own a separate camera with no comparison or linked events.
+// entries each own a separate camera. Return a locator bound to this
+// rendering, so an explanation cannot select a similarly named object
+// in an unrelated question or the hidden comparison.
 function renderViews(schema, bindings) {
   const camera = diagramView();
   const links = bindings.length===2 ? diagramHighlights(camera,refocus) : null;
@@ -55,7 +57,7 @@ function renderViews(schema, bindings) {
     if (reveal) for (const view of views) revealChange(schema,view,{atom});
     refresh(null,atom,direction,!direction && !reveal ? atom : null);
   }
-  function refresh(index,focus,direction=null,retainAtom=null) {
+  function refresh(index,focus,direction=null,retainAtom=null,reference=null) {
     if (index != null) for (const view of views) view.align(index);
     const [left,right] = views;
     const diff = right && compareFrames(schema, left.frame, right.frame);
@@ -64,7 +66,13 @@ function renderViews(schema, bindings) {
         "Original frame "+(left.active+1)+" → edited frame "+(right.active+1);
     }
     if (direction) direction={...direction,indices:directionChanges(diff.entries,views,direction)};
-    const scenes = planDiagrams(schema,views,diff,direction,retainAtom);
+    let scenes = planDiagrams(schema,views,diff,direction,retainAtom);
+    if (reference) {
+      // Frame changes may have just initialized a dense graph's source.
+      // Reveal the reference independently in both projections.
+      const changed=views.map(view=>revealChange(schema,view,reference));
+      if (changed.some(Boolean)) scenes=planDiagrams(schema,views,diff);
+    }
     function visit(row,side) {
       const entry=diff.entries[row];
       // Navigation never commits an edit or restarts a dialogue.
@@ -78,8 +86,50 @@ function renderViews(schema, bindings) {
     }));
     links?.mount(figures,scenes,right.view.edit,index!=null,diff.entries);
     camera.mount(figures,focus);
+    return figures;
   }
   refresh();
+  return ({world,frame,relation,row},origin)=>{
+    const side=world==="edited" ? 1 : 0;
+    const index=frame-1;
+    if (!views[side]?.contains(index,relation,row)) return false;
+    const entry=relation ? {field:relation,row} : {atom:row[0]};
+    const figures=refresh(index,undefined,null,null,entry);
+    const label=relation ? relation+" · "+row.join(" → ") : row[0];
+    const target=links ? links.reference(entry,side,label) :
+      locateInQuestion(figures[0],entry,camera);
+    if (!target) return false;
+    return camera.showReference(target,origin,label);
+  };
+}
+
+// Read-only questions have no edit or comparison controller. The visible
+// arrow and its overlay label need the same highlight as the paired trees.
+function locateInQuestion(figure,{atom,row},camera) {
+  const canvas=figure.querySelector(".ie-canvas");
+  const edges=[...canvas.querySelectorAll(".ie-edge")];
+  const index=row && edges.findIndex(e=>e.dataset.from===row[0] && e.dataset.to===row.at(-1));
+  const target=row ? edges[index] : [...canvas.querySelectorAll(".ie-node")].find(n=>n.dataset.atom===atom);
+  if (!target) return;
+  const overlay=row && canvas.querySelectorAll("use")[index];
+  function clear() {
+    target.classList.remove("ie-linked-selected");
+    overlay?.classList.remove("ie-linked-selected");
+    camera.endLocate();
+    canvas.removeEventListener("click",clear);
+    figure.removeEventListener("keydown",escape);
+  }
+  function escape(event) {
+    if (event.key!=="Escape") return;
+    event.preventDefault();
+    clear();
+    canvas.focus({preventScroll:true});
+  }
+  target.classList.add("ie-linked-selected");
+  overlay?.classList.add("ie-linked-selected");
+  figure.addEventListener("keydown",escape);
+  canvas.addEventListener("click",clear);
+  return target;
 }
 
 function instanceView(container, schema, instance, onChange, refresh) {
@@ -523,6 +573,12 @@ function instanceView(container, schema, instance, onChange, refresh) {
   }
   return {
     draw, view,
+    contains(index,relation,row) {
+      const f=frames[index];
+      if (!f || !panel.isConnected || !Array.isArray(row)) return false;
+      if (!relation) return row.length===1 && sigs.some(s=>f[s.name].includes(row[0]));
+      return fields.some(field=>field.name===relation) && f[relation].some(t=>equal(t,row));
+    },
     get active() { return active; },
     get frame() { return frames[active]; },
     align(index) {

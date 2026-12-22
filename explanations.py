@@ -13,10 +13,26 @@ MODELS = {
     'gemini-helium': ('Gemini', 'Gemini Helium'),
 }
 
+_PARTS = ['scene', 'details', 'check']
+_WORLDS = ['original', 'edited', 'instance']
+_LINK_FIELDS = {
+    'part': {'type': 'string', 'enum': _PARTS},
+    'phrase': {'type': 'string'},
+    'world': {'type': 'string', 'enum': _WORLDS},
+    'frame': {'type': 'integer'},
+    'relation': {'type': 'string'},
+    'row': {'type': 'array', 'items': {'type': 'string'}},
+}
 _SCHEMA = {
     'type': 'object', 'additionalProperties': False,
-    'properties': {name: {'type': 'string'} for name in ('scene', 'details', 'check')},
-    'required': ['scene', 'details', 'check'],
+    'properties': {
+        **{name: {'type': 'string'} for name in _PARTS},
+        'links': {'type': 'array', 'items': {
+            'type': 'object', 'additionalProperties': False,
+            'properties': _LINK_FIELDS, 'required': list(_LINK_FIELDS),
+        }},
+    },
+    'required': [*_PARTS, 'links'],
 }
 
 _COMMON = """You are a patient teacher helping a first-time Alloy user read one small world.
@@ -44,6 +60,15 @@ check: Ask one open guiding question about what to count, trace or compare. End 
 The learner decides. Do not give, suggest or confirm an answer, verdict or repair in any field.
 Avoid the words accept, reject, correct, incorrect, valid, invalid, satisfies, violates, passes, fails, yes and no.
 There are no labels or predictions to infer."""
+_LINKS = """
+Supply diagram links separately from the prose. Use an empty list if nothing specific is pictured.
+Link each direct arrow you mention. Write the two object names with a short verb phrase between them.
+Copy the verb phrase verbatim. It must occur just once in the chosen part (scene, details or check).
+Use the actual world (original, edited or instance) and its one-based frame number.
+For an arrow, copy the full relation name and one complete ordered row from tuples or sampleTuples.
+Include every middle object. Use separate links for multiple arrows. Never link absent or inferred arrows.
+For a named object, use its exact name as phrase, an empty relation string and just that name in row.
+Give priority to arrows and to objects that need a specific frame."""
 
 
 class ExplanationError(Exception):
@@ -55,7 +80,7 @@ class ExplanationError(Exception):
 
 
 def instructions(kind):
-    return _COMMON + (_PAIR if kind == 'pair' else _NEUTRAL)
+    return _COMMON + (_PAIR if kind == 'pair' else _NEUTRAL) + _LINKS
 
 
 def preview(evidence):
@@ -116,6 +141,44 @@ def _text(provider, response):
     return ''.join(p['text'] for p in candidate['content']['parts'] if not p.get('thought'))
 
 
+def _verified_links(items, prose, evidence):
+    """Discard a bad pointer without discarding its otherwise usable sentence."""
+    if not isinstance(items, list):
+        return []
+    links = []
+    for item in items:
+        if not isinstance(item, dict) or item.keys() != _LINK_FIELDS.keys():
+            continue
+        part, phrase = item['part'], item['phrase']
+        if part not in _PARTS or not isinstance(phrase, str) or not phrase.strip():
+            continue
+        # Prevent partial object names, e.g. File$1 inside File$10.
+        pattern = r'(?<![\w$])' + re.escape(phrase) + r'(?![\w$])'
+        if len(re.findall(pattern, prose[part])) != 1:
+            continue
+        world, number = item['world'], item['frame']
+        if world not in _WORLDS or world not in evidence or type(number) is not int:
+            continue
+        frames = evidence[world]['frames']
+        if not 1 <= number <= len(frames):
+            continue
+        frame = frames[number - 1]
+        relation, row = item['relation'], item['row']
+        if not isinstance(relation, str) or not isinstance(row, list):
+            continue
+        if relation:
+            field = frame['fields'].get(relation)
+            if not field or row not in field.get('tuples', field.get('sampleTuples', [])):
+                continue
+        elif row != [phrase] or not any(phrase in s['members'] for s in frame['sets'].values()):
+            continue
+        # Every value is now a fixed enum, verbatim prose or an exact
+        # identifier, frame number or row from this request's evidence.
+        if item not in links:
+            links.append(item)
+    return links
+
+
 def explain(evidence, model, key):
     if not isinstance(model, str) or model not in MODELS:
         raise ExplanationError('Select one of the listed models.', 400)
@@ -126,14 +189,17 @@ def explain(evidence, model, key):
     try:
         response = _post(*_request(provider, model, key, evidence))
         result = json.loads(_text(provider, response))
-        if (not isinstance(result, dict) or result.keys() != _SCHEMA['properties'].keys()
+        if not isinstance(result, dict):
+            raise ValueError
+        items = result.pop('links', [])
+        if (result.keys() != set(_PARTS)
                 or any(not isinstance(v, str) or not 1 <= len(v.strip()) <= 600 or key in v
                        for v in result.values())):
             raise ValueError
         text = ' '.join(result.values())
         if re.search(r'\b(studentAccepts|referenceAccepts|observedFrame|submittedBody|loopToFrame)\b', text):
             raise ExplanationError('The explanation used technical field names. Try another model.')
-        worlds = [evidence[k] for k in ('original', 'edited', 'instance') if k in evidence]
+        worlds = [evidence[k] for k in _WORLDS if k in evidence]
         atoms = {a for w in worlds for f in w['frames'] for s in f['sets'].values() for a in s['members']}
         if not set(re.findall(r"\b\w+\$\d+\b", text)) <= atoms:
             raise ExplanationError('The explanation mentioned an unknown object. Try another model.')
@@ -144,7 +210,11 @@ def explain(evidence, model, key):
             if (any(re.search(answer, v, re.I) for v in result.values())
                     or not result['check'].strip().endswith('?')):
                 raise ExplanationError('The explanation went beyond a neutral hint. Try another model.')
-        return {'model': model, 'explanation': result}
+        reply = {'model': model, 'explanation': result}
+        links = _verified_links(items, result, evidence)
+        if links:
+            reply['links'] = links
+        return reply
     except ExplanationError:
         raise
     except (TimeoutError, OSError, http.client.HTTPException):

@@ -1,8 +1,11 @@
+import {describeReference,references} from './explanation-links.js';
+
 // Keep credentials outside the dialogue, DOM attributes and browser storage.
 const $=id=>document.getElementById(id);
 const dialog=$('explainDialog'), model=$('explainModel'), key=$('explainKey');
 const send=$('explainSend'), forget=$('explainForget'), output=$('explainResult');
 const keys=new Map();
+const unlink=new WeakMap();
 let selected='gpt-6.2-sol', active;
 
 function element(tag,text,cls=''){
@@ -28,7 +31,10 @@ function close(){
 
 export function clearExplanation(){
   close();
-  for(const note of document.querySelectorAll('.explainNote')) note.remove();
+  for(const note of document.querySelectorAll('.explainNote')){
+    unlink.get(note)?.();
+    note.remove();
+  }
 }
 
 function forgetKeys(){
@@ -98,15 +104,60 @@ function overview(evidence){
   if(sampled)root.append(element('p','Large relations use exact totals and a sample of connections.','small'));
 }
 
-function render(data,choice){
+function copyNote(card){
+  // The dialog and inline copy share one set of validated targets. Keep
+  // the link handler when reopening a previously generated explanation.
+  const copy=card.cloneNode(true);
+  copy.onclick=card.onclick;
+  return copy;
+}
+
+function render(data,choice,links=[]){
+  const {note,evidence,locate}=active;
   const card=element('section','','explainNote');
+  const targets=[];
+  function button(text,ref){
+    const b=element('button',text,ref.relation?'explainEdge':'explainAtom');
+    b.type='button';
+    b.title='Locate in diagram · '+describeReference(ref);
+    b.setAttribute('aria-label',text+' · '+b.title);
+    b.dataset.target=targets.length;
+    targets.push(ref);
+    return b;
+  }
   card.append(element('div',choice.label+' · AI explanation','overline'));
   for(const [field,title] of [['scene','What you see'],['details','What to notice'],['check','Think it through']]){
-    card.append(element('h3',title),element('p',data[field]));
+    const text=data[field],p=element('p','');
+    const {spans,extra}=references(evidence,field,text,links);
+    let start=0;
+    for(const span of spans){
+      p.append(text.slice(start,span.start),button(text.slice(span.start,span.end),span.ref));
+      start=span.end;
+    }
+    p.append(text.slice(start));
+    card.append(element('h3',title),p);
+    if(extra.length){
+      const arrows=element('div','','explainEdges');
+      for(const ref of extra)arrows.append(button(describeReference(ref),ref));
+      card.append(arrows);
+    }
   }
-  card.append(element('p','Check the details against the diagram. AI can make mistakes.','small'));
+  card.append(element('p',targets.length?'Select an underlined name or connection to find it in the diagram. AI can make mistakes.':
+    'Check the details against the diagram. AI can make mistakes.','small'));
+  card.onclick=event=>{
+    const link=event.target.closest('button[data-target]');
+    if(!link)return;
+    const index=Number(link.dataset.target);
+    const origin=note.querySelectorAll('button[data-target]')[index];
+    if(!origin)return;
+    close();
+    const release=locate(targets[index],origin);
+    if(release)unlink.set(note.firstChild,release);
+    else origin.focus();
+  };
   output.replaceChildren(card);
-  active.note.replaceChildren(card.cloneNode(true));
+  unlink.get(note.firstChild)?.();
+  note.replaceChildren(copyNote(card));
 }
 
 send.onclick=async()=>{
@@ -123,7 +174,7 @@ send.onclick=async()=>{
     if(active!==session)return;
     if(res.error){error(res.error);return}
     if(res.model!==selected||!res.explanation) throw Error();
-    render(res.explanation,choice);
+    render(res.explanation,choice,res.links);
     dialog.scrollTop=0;
   } catch {
     if(active===session)error('The request did not finish. Check the local server and your connection.');
@@ -136,17 +187,17 @@ send.onclick=async()=>{
   }
 };
 
-export async function explainExample(id,kind,instance,note){
+export async function explainExample(id,kind,instance,note,locate){
   close();
   // Freeze exactly the example the user previews. A new case, question
   // or edit invalidates the request, including a response already in flight.
-  const session={input:{id,kind,instance:structuredClone(instance)},note,request:new AbortController()};
+  const session={input:{id,kind,instance:structuredClone(instance)},note,locate,request:new AbortController()};
   active=session;
   $('explainTitle').textContent={pair:'Understand the example',question:'Read the question',witness:'Read the counterexample'}[kind];
   $('explainContext').textContent='#'+id+' · Optional AI help';
   $('explainFacts').textContent='Preparing a local preview…';
   $('explainPreview').open=false;
-  if(note.firstChild)output.replaceChildren(note.firstChild.cloneNode(true));
+  if(note.firstChild)output.replaceChildren(copyNote(note.firstChild));
   error();
   dialog.showModal();
   dialog.scrollTop=0;
@@ -155,6 +206,7 @@ export async function explainExample(id,kind,instance,note){
     if(active!==session)return;
     if(preview.error){$('explainFacts').textContent=preview.error;return}
     session.models=preview.models;
+    session.evidence=preview.evidence;
     model.replaceChildren(...preview.models.map(m=>new Option(
       m.label+(m.id==='gpt-6.2-sol'?' · Recommended':''),m.id)));
     model.value=selected;

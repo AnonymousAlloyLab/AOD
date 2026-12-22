@@ -20,6 +20,17 @@
 }
 .explainNote h3 { margin:9px 0 1px; font-size:14px; color:#115949; }
 .explainNote .small { margin-top:10px; }
+.explainNote button {
+  display:inline; font:inherit; font-weight:600; padding:1px 3px;
+  color:#075d8e; border:0; border-radius:4px; background:#e1f1fc;
+  text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere;
+}
+.explainNote button.explainAtom { font:600 .92em/1.6 var(--mono); }
+.explainNote button.explainEdge { background:#eeeaff; color:#4c36a2; }
+.explainNote button:hover:enabled,.explainNote button[aria-current] { background:#4c36a2; color:white; }
+.explainEdges { display:flex; flex-wrap:wrap; gap:5px; margin-top:6px; }
+.explainEdges button { font-size:13px; padding:4px 7px; }
+@media(pointer:coarse) { .explainNote p { line-height:1.9; } .explainNote button { padding-block:4px; } }
 .explainInputs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin-top:16px; }
 .explainInputs label { font-size:13px; font-weight:600; }
 .explainInputs :is(input,select) { display:block; width:100%; margin-top:4px; font-weight:400; height:40px; }

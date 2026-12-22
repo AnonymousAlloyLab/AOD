@@ -18,6 +18,9 @@ WORLD = {"frames": [{"frame": 1, "sets": {"File": {"members": ["File$0", "File$1
 QUESTION = {"kind": "question", "prompt": "Trace each link → another file.", "instance": WORLD}
 HINT = {"scene": "Where do the links lead?", "details": "File$0 links to File$1.",
         "check": "Which file would you reach next?"}
+EDGE = {"part": "details", "phrase": "links to", "world": "instance", "frame": 1,
+        "relation": "File.link", "row": ["File$0", "File$1"]}
+ATOM = dict(EDGE, phrase="File$0", relation="", row=["File$0"])
 
 
 def openai(text):
@@ -66,8 +69,21 @@ class ExplanationTests(unittest.TestCase):
     def check_schema(self, schema):
         self.assertEqual(schema["type"], "object")
         self.assertIs(schema["additionalProperties"], False)
-        self.assertCountEqual(schema["required"], HINT)
-        self.assertEqual(schema["properties"], {k: {"type": "string"} for k in HINT})
+        self.assertCountEqual(schema["required"], [*HINT, "links"])
+        fields = schema["properties"]
+        self.assertCountEqual(fields, schema["required"])
+        for name in HINT:
+            self.assertEqual(fields[name], {"type": "string"})
+        self.assertEqual(fields["links"]["type"], "array")
+        item = fields["links"]["items"]
+        self.assertEqual(item["type"], "object")
+        self.assertIs(item["additionalProperties"], False)
+        self.assertCountEqual(item["required"], EDGE)
+        self.assertCountEqual(item["properties"], EDGE)
+        self.assertCountEqual(item["properties"]["part"]["enum"], HINT)
+        self.assertCountEqual(item["properties"]["world"]["enum"], ["original", "edited", "instance"])
+        self.assertEqual(item["properties"]["frame"]["type"], "integer")
+        self.assertEqual(item["properties"]["row"], {"type": "array", "items": {"type": "string"}})
 
     def test_preview_and_openai_request_match(self):
         data = preview(QUESTION)
@@ -100,6 +116,61 @@ class ExplanationTests(unittest.TestCase):
         config = body["generationConfig"]
         self.assertEqual(config["responseMimeType"], "application/json")
         self.check_schema(config["responseJsonSchema"])
+
+    def test_object_and_arrow_links_stay_separate_from_prose(self):
+        for provider, model, key in [(openai, OPENAI, OPENAI_KEY), (gemini, GEMINI, GEMINI_KEY)]:
+            with self.subTest(model=model):
+                self.reply(provider(json.dumps(dict(HINT, links=[ATOM, EDGE, EDGE]))))
+                self.assertEqual(explain(QUESTION, model, key),
+                                 {"model": model, "explanation": HINT, "links": [ATOM, EDGE]})
+
+    def test_references_belong_to_the_specified_world_and_frame(self):
+        empty = {"frame": 1, "sets": {"File": {"members": []}}, "fields": {"File.link": {"tuples": []}}}
+        edited = {"frames": [empty, dict(WORLD["frames"][0], frame=2)]}
+        pair = {"kind": "pair", "original": {"frames": [empty]}, "edited": edited}
+        arrow, atom = (dict(item, world="edited", frame=2) for item in [EDGE, ATOM])
+        items = [EDGE, ATOM, arrow, atom]
+        for item in (arrow, atom):
+            items.extend([dict(item, world="original", frame=1), dict(item, frame=1),
+                          dict(item, world="original"), dict(item, frame=0)])
+        self.reply(openai(json.dumps(dict(HINT, links=items))))
+        self.assertEqual(explain(pair, OPENAI, OPENAI_KEY)["links"], [arrow, atom])
+
+    def test_sampled_ternary_relation_requires_full_row_in_order(self):
+        row = ["Class$0", "Person$1", "Group$0"]
+        frame = {"frame": 1, "sets": {a.split("$")[0]: {"members": [a]} for a in row},
+                 "fields": {"Class.Groups": {"complete": False, "count": 70, "sampleTuples": [row]}}}
+        instance = dict(QUESTION, kind="witness", instance={"frames": [frame]})
+        hint = dict(HINT, details="Class$0 puts Person$1 in Group$0.")
+        good = dict(EDGE, relation="Class.Groups", row=row, phrase="puts")
+        links = [dict(good, row=row[::-1]), dict(good, row=row[::2]),
+                 dict(good, row=["Class$0", "Person$0", "Group$0"]), dict(good, relation="Groups"), good]
+        self.reply(gemini(json.dumps(dict(hint, links=links))))
+        self.assertEqual(explain(instance, GEMINI, GEMINI_KEY)["links"], [good])
+
+    def test_malformed_or_ambiguous_links_do_not_break_plain_text_or_leak_payloads(self):
+        invalid = [None, 0, {}, [], dict(EDGE, part="scene"), dict(EDGE, phrase="link"),
+                   dict(EDGE, phrase=" "), dict(EDGE, part=[]), dict(EDGE, world={}),
+                   dict(EDGE, world="prompt"), dict(EDGE, frame=True), dict(EDGE, frame=1.0),
+                   dict(EDGE, relation=[]), dict(EDGE, row=[{}]), dict(ATOM, row=["File$1"]),
+                   dict(EDGE, phrase=OPENAI_KEY), dict(EDGE, url=OPENAI_KEY)]
+        expected = {"model": OPENAI, "explanation": HINT}
+        for links in [None, EDGE, OPENAI_KEY, [], invalid]:
+            self.reply(openai(json.dumps(dict(HINT, links=links))))
+            self.assertEqual(explain(QUESTION, OPENAI, OPENAI_KEY), expected)
+        self.reply(openai(json.dumps(dict(HINT, links=invalid + [ATOM]))))
+        self.assertEqual(explain(QUESTION, OPENAI, OPENAI_KEY), dict(expected, links=[ATOM]))
+        repeated = dict(HINT, details=HINT["details"] + " It links to another file.")
+        self.reply(openai(json.dumps(dict(repeated, links=[EDGE]))))
+        self.assertNotIn("links", explain(QUESTION, OPENAI, OPENAI_KEY))
+
+    def test_atom_name_prefix_is_not_a_reference(self):
+        frame = {"frame": 1, "sets": {"File": {"members": ["File$1", "File$10"]}}, "fields": {}}
+        evidence = dict(QUESTION, instance={"frames": [frame]})
+        atom = dict(ATOM, phrase="File$1", row=["File$1"])
+        for details, expected in [("Look at File$10.", []), ("Compare File$1 with File$10.", [atom])]:
+            self.reply(openai(json.dumps(dict(HINT, details=details, links=[atom]))))
+            self.assertEqual(explain(evidence, OPENAI, OPENAI_KEY).get("links", []), expected)
 
     def test_invalid_credentials_or_model_fail_before_transport(self):
         for model, key in [(OPENAI, GEMINI_KEY), (GEMINI, OPENAI_KEY), (OPENAI, None),
