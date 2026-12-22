@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
 <link rel="stylesheet" href="/editor.css">
+<link rel="stylesheet" href="/explain.css">
 <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -67,8 +68,12 @@
     <section id="editPane">
       <div class="row spread wrap gear">
         <p id="instructions"></p>
-        <button class="primary" id="start">Start questions →</button>
+        <div class="row explainActions">
+          <button id="explainPair" class="explainButton" aria-haspopup="dialog">Explain example</button>
+          <button class="primary" id="start">Start questions →</button>
+        </div>
       </div>
+      <div id="pairNote"></div>
       <div class="split">
         <div class="card"><div class="row spread"><h2 id="beforeTitle">Original</h2><b id="beforeLabel"></b></div>
           <p id="beforeHint" class="small"></p><div id="before"></div>
@@ -85,8 +90,12 @@
       <div class="split">
         <div class="stack">
           <div class="card" id="questionCard">
-            <div class="overline" id="round"></div>
+            <div class="row spread wrap">
+              <div class="overline" id="round"></div>
+              <button id="explainQuestion" class="explainButton" aria-haspopup="dialog">Explain question</button>
+            </div>
             <h2>Should this instance be allowed?</h2>
+            <div id="questionNote"></div>
             <p id="practice" class="small" hidden>This is an extra practice example. Check your answer against the reference in Your evidence.</p>
             <div class="row responses"><button id="yes">✓ Accept</button><button id="no">× Reject</button></div>
             <div id="witness"></div>
@@ -103,6 +112,41 @@
 </main>
 </div>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="row spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="detail"></div></dialog>
+<dialog id="explainDialog" aria-labelledby="explainTitle">
+  <div class="row spread explainHead">
+    <div><div class="overline" id="explainContext"></div><h2 id="explainTitle">Read the example</h2></div>
+    <button id="explainClose" aria-label="Close explanation" autofocus>×</button>
+  </div>
+  <div class="explainBody">
+    <div id="explainFacts"></div>
+    <div id="explainResult" role="status"></div>
+    <div id="explainSettings" hidden>
+      <div class="explainInputs">
+        <label>Model<select id="explainModel" autocomplete="off"></select></label>
+        <label><span id="explainKeyLabel">Your API key</span>
+          <input id="explainKey" type="password" placeholder="Paste your key" autocomplete="off"
+                 spellcheck="false" autocapitalize="none" maxlength="512" aria-describedby="keyInfo">
+        </label>
+      </div>
+      <div class="row spread wrap keyRow">
+        <p class="small" id="keyInfo">Keys stay in this tab until reload.</p>
+        <button class="link" id="explainForget">Forget keys</button>
+      </div>
+      <div class="explainConsent">
+        <p class="small" id="explainDisclosure"></p>
+        <details id="explainPreview">
+          <summary>Review what will be shared</summary>
+          <pre id="explainData" tabindex="0"></pre>
+        </details>
+      </div>
+      <p id="explainError" role="alert" hidden></p>
+      <div class="row spread wrap explainBottom">
+        <span class="small">Your provider may charge per request.</span>
+        <button id="explainSend" class="primary" disabled>Explain</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 <template id="guide">
   <h3>Start from one of 61,598 submissions</h3>
   <p>Browse 181 exercises across 17 model families. The labels come from ACGN v3.8. The 42,820 incorrect cases have a concrete disagreement with the reference. The 18,778 correct cases are controls with contrasting examples.</p>
@@ -135,7 +179,10 @@
   <h3>Compare your source edits</h3>
   <p>Open Repairs for any of the 42,820 incorrect submissions. Compare the remaining formulas or enter a repair of your own. AOD derives token edits from the nearest v3.8 references, including helper declarations. Count, locations and exact edits are scored against the first ranked reference. Each score requires agreement across every surviving formula. Other tied references can also be inspected.</p>
   <p>The original 2,236 archived operator repairs have a separate historical score. The derived edits describe a way to reach a reference. They cannot establish what the learner changed.</p>
-  <p>Work stays local. Switching submissions keeps your edits in this tab until reload. Save the dialogue to retain your examples, choices and candidates.</p>
+  <h3>Read an example in plain language</h3>
+  <p>Choose <b>Explain example</b> or <b>Explain question</b> for a local overview. For an optional AI explanation, select a model, enter your own API key and review the data before sending. Questions leave the decision to you. AI explanations can make mistakes and never affect grading.</p>
+  <p>Start with <b>GPT-6.2 Sol</b> for a short explanation of why a rule behaves differently. With a Gemini key, try <b>Gemini Helium</b>. On the same six examples it responded faster and usually wrote more. For a short description with fewer technical details, try <b>GPT-6.1 Terra</b>.</p>
+  <p>Switching submissions keeps your edits in this tab until reload. Save the dialogue to retain your examples, choices and candidates. Keys and explanations are excluded from the download.</p>
 </template>
 </body>
 </html>

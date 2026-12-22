@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Loopback-only server. No network dependencies, user accounts or remote storage."""
+"""Loopback-only AOD. Only an explicit BYOK explanation contacts a provider."""
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qs
 import argparse,csv,json,threading,traceback
 from engine import ROOT,Catalog
 from validate import _FIELD_MULT
+from explanation_data import build_evidence
+from explanations import explain,preview,ExplanationError
 
 FILES={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/editor.css':'editor.css',
        '/recovery':'recovery.html','/recovery.js':'recovery.js','/recovery.css':'recovery.css',
        '/favicon.svg':'favicon.svg','/app.js':'app.js','/editor.js':'editor.js','/dialogue.js':'dialogue.js',
+       '/explain.js':'explain.js','/explain.css':'explain.css',
        '/diagram.js':'diagram.js','/diagram-edit.js':'diagram-edit.js','/diagram-view.js':'diagram-view.js'}
 
 REPORTS = {'original':'oracle-v38/rates.csv','local':'mutations-v38/rates.csv',
@@ -97,6 +100,20 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<n<1_000_000:return self.send({'error':'Request too large or empty'},413)
             obj=json.loads(self.rfile.read(n))
             if not isinstance(obj,dict):raise ValueError('Expected a JSON object')
+            if path.path in ('/api/explain/preview','/api/explain'):
+                generate=path.path=='/api/explain'
+                if path.query or self.headers.get('Origin')!='http://'+self.headers['Host']:
+                    return self.send({'error':'Open AOD on this computer to explain an instance.'},403)
+                expected={'id','kind','instance'} | ({'model'} if generate else set())
+                if obj.keys()!=expected or type(obj['id']) is not int:
+                    return self.send({'error':'Expected a submission and a single example.'},400)
+                evidence=build_evidence(cat.case(obj['id']),obj['kind'],obj['instance'])
+                if not generate:return self.send(preview(evidence))
+                try:
+                    result=explain(evidence,obj['model'],self.headers.get('X-AOD-Key'))
+                except ExplanationError as error:
+                    return self.send({'error':str(error)},error.status)
+                return self.send(result)
             mode=obj.get('mode','aod')
             cat=self.server.catalog_for(mode)
             if path.path=='/api/analyze':

@@ -27,6 +27,25 @@ Open [AOD](http://127.0.0.1:8791/). To change the loopback port, use
 installation or access to the original study directories. The first evaluation
 starts a Java worker and can take a few seconds.
 
+## Explain an example in plain language
+
+Open [the worked example](http://127.0.0.1:8791/#59861) and choose
+**Explain example**. AOD shows a local summary. For an AI explanation,
+select a model, enter your own OpenAI or Gemini API key and review the
+data. **Send to OpenAI** or **Send to Gemini** makes one request that
+your provider may charge for. All other features work offline.
+
+Try **GPT-6.2 Sol** for an explanation of the rule or **Gemini Helium**
+for a faster walkthrough. **Explain question** asks for a hint and leaves
+the decision to you. An explanation can be wrong. It never changes the
+exercise, answers or repair scores.
+
+AOD keeps keys in tab memory until **Forget keys** or reload. The local
+server forwards the selected key to its provider for that request.
+Keep credentials out of the project directory. Saved dialogues exclude
+keys and AI explanations.
+[See an example, model comparison and data-sharing details](docs/explanations.md).
+
 ## View instances and recovery
 
 Select **Diagrams ↓** on any submission to jump to the original and editable
@@ -336,6 +355,7 @@ an existing browser executable. For a fresh test environment, run
 python3 -m unittest discover -s tests
 python3 tools/smoke.py --port 8791
 node tests/browser.cjs
+node tests/explanation-browser.cjs
 node tests/studio-browser.cjs
 node tests/layout-browser.cjs
 node tests/diagram-edit-browser.cjs

@@ -1,0 +1,49 @@
+.explainButton { color:var(--green); font-size:13px; min-height:36px; }
+.explainActions { gap:8px; }
+#explainDialog {
+  border:0; border-radius:14px; width:min(94vw,640px); max-width:94vw;
+  max-height:92dvh; padding:0; color:var(--ink); overscroll-behavior:contain;
+  box-shadow:0 18px 50px #102a3b40; overflow-wrap:anywhere;
+}
+#explainDialog::backdrop { background:#18344280; }
+.explainHead {
+  position:sticky; top:0; z-index:1; background:white; padding:18px 22px 14px;
+  border-bottom:1px solid var(--edge);
+}
+.explainHead h2 { margin-top:3px; font-size:21px; }
+#explainClose { width:36px; height:36px; flex:none; font-size:20px; }
+.explainBody { padding:18px 22px 22px; font-size:14px; }
+#explainFacts .small { margin-top:5px; }
+.explainNote {
+  padding:16px 18px; border-radius:10px; border:1px solid #bcdfd6;
+  background:#f1fbf7; margin:12px 0; font-size:15px; line-height:1.55; overflow-wrap:anywhere;
+}
+.explainNote h3 { margin:9px 0 1px; font-size:14px; color:#115949; }
+.explainNote .small { margin-top:10px; }
+.explainInputs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin-top:16px; }
+.explainInputs label { font-size:13px; font-weight:600; }
+.explainInputs :is(input,select) { display:block; width:100%; margin-top:4px; font-weight:400; height:40px; }
+.keyRow { margin:4px 0 12px; gap:2px; }
+.explainConsent { background:var(--bg); border-radius:9px; padding:12px 14px; }
+#explainPreview { margin-top:7px; }
+#explainPreview summary { font-size:13px; color:var(--green); }
+#explainData { font-size:12px; max-height:32dvh; overflow:auto; line-height:1.55; }
+.explainBottom { margin-top:15px; }
+#explainError { color:#903313; margin-top:12px; }
+@media(max-width:705px){
+  .gear .explainActions { width:100%; }
+  .gear .explainActions button { flex:1; font-size:13px; padding:8px 4px; min-height:42px; }
+}
+@media(max-width:520px){
+  .explainHead { padding:12px 14px; }
+  .explainHead h2 { font-size:18px; }
+  .explainHead .overline { font-size:10px; }
+  .explainBody { padding:12px 14px; }
+  .explainInputs { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .explainInputs :is(input,select) { font-size:16px; }
+  .explainNote { padding:12px; }
+  .keyRow .small { font-size:12px; }
+  .keyRow .link { font-size:12px; }
+  .explainBottom { gap:6px; margin-top:9px; }
+  #explainSend { width:100%; }
+}

@@ -1,5 +1,6 @@
 import {renderInstance,renderPair} from './editor.js';
 import {bestQuestion,changes,narrow,survivors} from './dialogue.js';
+import {explainExample,clearExplanation} from './explain.js';
 
 const $=id=>document.getElementById(id);
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
@@ -162,6 +163,7 @@ function editor(){
 }
 function invalidate(){
   const s=current;
+  clearExplanation();
   s.version++;s.busy=false;s.answers=[];s.analysis=null;s.verdict=null;s.recovery=null;s.review=null;s.question=null;s.rounds=null;
   error(null);editStatus();
 }
@@ -186,6 +188,7 @@ function nav(){
   });
 }
 function showScreen(n){
+  clearExplanation();
   current.screen=n;
   nav();
   $('editPane').hidden=n!==1;
@@ -271,6 +274,7 @@ async function check(){
 }
 function draw(){
   const s=current;
+  clearExplanation();
   const viewing=s.screen===2&&s.question;
   $('questionCard').hidden=!viewing;
   $('resultCard').hidden=!!viewing;
@@ -304,6 +308,8 @@ function result(s){
       'The surviving formulas agree with each other but differ from the reference on the example below.',ok?'notice good':'notice bad');
     if(!ok){
       more('Reference label · '+label(s.verdict.reference));
+      const note=el('div');
+      panel.append(btn('Explain this counterexample',()=>explainExample(s.r.id,'witness',s.verdict.instance,note)),note);
       const world=el('div');panel.append(world);renderInstance(world,s.r.schema,s.verdict.instance);
     }
     panel.append(el('h3','Exercise reference'),el('pre',s.r.oracle.trim()));
@@ -499,7 +505,8 @@ function history(s){
   for(const [i,a] of s.answers.entries()){
     const d=el('details','','answer');
     d.append(el('summary','Q'+(i+1)+' · '+label(a.accept)+' · '+s.rounds[i+1].length+' left'));
-    const v=el('div');d.append(v);
+    const v=el('div'),note=el('div');
+    d.append(btn('Explain this question',()=>explainExample(s.r.id,'question',a.question.instance,note)),note,v);
     d.ontoggle=()=>{if(d.open&&!v.childElementCount)renderInstance(v,s.r.schema,a.question.instance)};
     h.append(d);
   }
@@ -600,6 +607,8 @@ $('modal').onpointerdown=e=>{
 };
 $('modal').onclick=()=>{if(outside)$('modal').close();outside=false};
 $('save').onclick=exportJSON;
+$('explainPair').onclick=()=>explainExample(current.r.id,'pair',current.edited,$('pairNote'));
+$('explainQuestion').onclick=()=>explainExample(current.r.id,'question',current.question.instance,$('questionNote'));
 $('group').onchange=()=>{tasks();search()};
 for(const id of ['predicate','status','basis'])$(id).onchange=()=>search();
 $('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(),170)};

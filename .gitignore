@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 *.log
 node_modules/
+.env
+.env.*
+*.key
+api_keys_for_aod/

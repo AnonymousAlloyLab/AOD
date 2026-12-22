@@ -1,0 +1,117 @@
+# Explaining Alloy examples
+
+In [submission 59861](http://127.0.0.1:8791/#59861), the trash must contain
+a file. There is only one file, and it sits outside the trash. The submitted
+rule counts files **outside** the trash and allows up to one. That is why
+the rule lets this example through even though the trash is empty.
+
+Choose **Explain example** above the diagrams for a local summary. To get
+a walkthrough like the one below, select a model and enter your own API
+key. Expand **Review what will be shared** to inspect the teaching
+instructions and structured data. The send button names the provider.
+Each click can cost money. Close the dialog to read the explanation
+alongside the diagrams. Editing the instance clears the old explanation.
+
+![An explanation of why visiting an empty frame again differs from starting there](screenshots/explanation.png)
+
+On [submission 58227](http://127.0.0.1:8791/#58227), the files appear in
+frame 2. The trace then loops to frame 1. The screenshot shows a response
+from GPT-6.2 Sol after AOD supplied this sequence explicitly.
+
+Choose **Explain question** for a hint on the current follow-up or open
+an earlier question in **Your evidence**. The hint describes the objects
+and asks what to count, trace or compare. You still choose **Accept** or
+**Reject**. A remaining counterexample in **Repairs** has its own
+explanation button.
+
+## Choosing a model
+
+Start with **GPT-6.2 Sol** for a concise explanation of why the submitted
+rule and the exercise disagree. In the pilot it explained why 17 initial
+states could count as one with four-bit integers in
+[submission 26435](http://127.0.0.1:8791/#26435). It also distinguished
+a shared destination from a path that ignores arrow directions in
+[submission 24167](http://127.0.0.1:8791/#24167).
+
+For Gemini users, **Gemini Helium** covered both distinctions and responded
+faster in this sample. Its explanations tended to be longer.
+**GPT-6.1 Terra** gave the shortest walkthroughs. It described the 17
+initial states correctly but omitted the reason the count wrapped.
+
+| Model and official API page | Standard USD per million text tokens, input / output | Median seconds | Median words |
+| --- | ---: | ---: | ---: |
+| [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | $2 / $10 | 2.64 | 66.5 |
+| [Gemini Helium](https://aistudio.google.com/docs/models/gemini-helium) | $1.50 / $7.50 | 1.65 | 83 |
+| [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | $1 / $5 | 2.78 | 52 |
+| [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) | $0.30 / $2.50 | 1.01 | 62.5 |
+| [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) | $0.10 / $0.50 | 2.57 | 64 |
+
+Prices checked on December 22, 2026. Check the provider's current prices,
+billing tier and data terms before sending. Flash-Lite mixed up the original
+and edited counts on #26435 and invented a student name in #6. Luna
+sometimes printed internal field names. AOD now screens for these naming
+errors. It cannot verify every claim or ensure that a hint never implies
+the answer.
+
+The providers describe the models and their limitations in the
+[GPT-6.2 system card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/),
+[Terra addendum](https://deploymentsafety.openai.com/gpt-6-1-terra/),
+[Luna addendum](https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum),
+[Helium card](https://deepmind.google/models/model-cards/gemini-helium/)
+and [Flash-Lite card](https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/).
+The recommendation above comes from trying the models on AOD examples.
+
+### What the pilot measured
+
+The [30 request measurements](explanation-pilot.csv) cover one run per
+model on the bundled pairs for #59861, #24167, #6, #26435 and #58227,
+plus the first follow-up for #59861. Each model saw the same examples and
+teaching instructions. The adapters used low reasoning effort for OpenAI
+and minimal thinking for Gemini, with a 1,400-token output limit.
+Times cover one provider call through parsing, rounded to hundredths of
+a second. Up to four models ran concurrently. Words are whitespace-separated
+across the three output strings. All 30 calls returned structured text.
+
+This small review looked at factual accuracy, plain language and whether
+the follow-up left the decision open. It did not measure learning outcomes
+or establish a general speed or quality ranking. Several models missed
+the earlier visit to frame 2 on #58227. After the pilot, AOD added the
+sequence of frames through the observation time and stricter output checks.
+Separate live checks of Sol and Helium then explained the prior visit.
+Those checks are excluded from the table.
+
+## What leaves the computer
+
+The browser requests a preview from the loopback server. AOD reconstructs
+the evidence from the catalog and the single instance in view. A generation
+request sends that snapshot to the selected provider with the instructions
+and a three-field output schema. No request runs in the background when
+you browse, edit, answer or open the preview.
+
+- For a pair, the provider sees the prompt, submitted predicate body, original
+  instance and known labels, and the current edit. Your label for the edit
+  stays local.
+- For a question or remaining counterexample, only the prompt, schema,
+  bounds and that example are included. The provider receives no reference
+  formula, labels, predictions, previous answers, candidate list or file paths.
+- Instances include set members, typed relation rows, frame order, loop
+  target and evaluation time. Relations with more than 48 rows have exact
+  counts, counts per source and 12 sample rows marked incomplete. This
+  affected 100 of the 61,598 bundled pairs. A missing sample row does not
+  establish that a connection is absent.
+
+Use a trusted local installation. The browser holds a key per provider in
+memory after sending. **Forget keys** clears both. AOD sends the selected
+key to its loopback server in a request header and forwards it only to the
+corresponding HTTPS API. AOD does not write it to disk, include it in
+model input, or export it with a dialogue. No external API address can be
+supplied by a client. Provider retention policies still apply.
+OpenAI requests use the [Responses API](https://developers.openai.com/api/docs/guides/structured-outputs)
+with `store: false`. Gemini uses
+[generateContent](https://aistudio.google.com/docs/structured-output?generate-content=true).
+Closing the dialog cannot recall a request already sent.
+
+Automated tests use mocked provider responses. They require no key and
+make no paid requests. To repeat a live comparison manually, open the
+same submission and contrast, preview its data and choose each model in
+turn. Review the explanation against the facts in the diagrams.
