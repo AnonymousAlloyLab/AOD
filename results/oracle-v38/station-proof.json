@@ -1,0 +1,127 @@
+{
+  "scope": "Supplemental semantic credit for the five listed timeouts only. Alloy verdicts are unchanged.",
+  "limitation": "The Alloy-to-Lean mapping is manual. Lean checks the graph equivalences. Python checks the declarations, oracle, survivor texts and v3.8 reference IDs.",
+  "lean": {
+    "version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "checks": [
+      "'Station.ref2043_iff' does not depend on any axioms",
+      "'Station.ref2046_iff' does not depend on any axioms",
+      "'Station.ref2047_iff' does not depend on any axioms"
+    ]
+  },
+  "sha256": {
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/targets.json.gz": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f",
+    "data/examples.jsonl.gz": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9",
+    "data/schemas.json": "e966ad17cced19a275daf434cffab76dfd60d5425a3e3d69a8620bf356cd8c64",
+    "engine.py": "b2523dc782aff5d3a46025a245a9eb0e60e684bc81430a468fd116d47437432f",
+    "candidates.py": "70257994880eebfec5f488580ff4371cb222ed8b280534f6e0f89e303ed69817",
+    "validate.py": "997424c91b52d7ca9e300a2218471d0cba6dd3b52bb6c3be69e279b6cc97c829",
+    "recovery.py": "0a61cd685c02548f80d5abf021a08f87efdf6033d869bc70168d4ef55b656cc4",
+    "inputs.json": "a8447078620d27bbb86f9db10747b4b0944d75e018901d093c54c08064e82501",
+    "dialogues.jsonl.gz": "e95d381e4647728199e05e1797a09faadb10e246b6e101130c3cf70686795e93",
+    "rates.csv": "289f95105dfea79dec370b7ba47ae646ae17732b42ed1de719b817b80f8619b5",
+    "tools/Station.lean": "589fdb410f649675fe6d85505325d3bf99f4863ac3895b04b5cb0023de050cc9",
+    "tools/station_proof.py": "33257d5d8947d269678dbfbc0dd9084279c7ab041c9e6ec9210c97a59c1460cc",
+    "tools/audit_experiment.py": "97f4183132398dff81168f1cbcc217ceef8e1af86feda9496569c2ecbbfbf6e7",
+    "with-graph-proof.csv": "9579ba0dc6d573dbcdc48e8b1530e9a124cfde4c14cd8f165d4aa1232b04c94a"
+  },
+  "cases": [
+    {
+      "id": 28254,
+      "round": 2,
+      "terminal": "timeout",
+      "sourceSha256": "e21158be25c37c6a0effa574b3691b1a32f145b0a0e3908f11bc74320cae4c58",
+      "rawMenuIndices": [
+        42,
+        43,
+        44
+      ],
+      "referenceIds": [
+        2043,
+        2046,
+        2047
+      ]
+    },
+    {
+      "id": 28284,
+      "round": 4,
+      "terminal": "timeout",
+      "sourceSha256": "46b2095da7b56bd747a64cf51995926bfe1415af12090a92055138877a605177",
+      "rawMenuIndices": [
+        41,
+        42,
+        43
+      ],
+      "referenceIds": [
+        2043,
+        2046,
+        2047
+      ]
+    },
+    {
+      "id": 28378,
+      "round": 3,
+      "terminal": "timeout",
+      "sourceSha256": "46b2095da7b56bd747a64cf51995926bfe1415af12090a92055138877a605177",
+      "rawMenuIndices": [
+        41,
+        42,
+        43
+      ],
+      "referenceIds": [
+        2043,
+        2046,
+        2047
+      ]
+    },
+    {
+      "id": 28421,
+      "round": 3,
+      "terminal": "timeout",
+      "sourceSha256": "46b2095da7b56bd747a64cf51995926bfe1415af12090a92055138877a605177",
+      "rawMenuIndices": [
+        41,
+        42,
+        43
+      ],
+      "referenceIds": [
+        2043,
+        2046,
+        2047
+      ]
+    },
+    {
+      "id": 28445,
+      "round": 3,
+      "terminal": "timeout",
+      "sourceSha256": "46b2095da7b56bd747a64cf51995926bfe1415af12090a92055138877a605177",
+      "rawMenuIndices": [
+        41,
+        42,
+        43
+      ],
+      "referenceIds": [
+        2043,
+        2046,
+        2047
+      ]
+    }
+  ],
+  "bodySha256": {
+    "2043": "b42cab0df23f35d22287614b03fc68878b617f33f9bac78cc1a806b8afa93a4e",
+    "2046": "d5c1ccdca7f45789482af5d10332d695efdcd8429441202dacf88e9bc2bee8d0",
+    "2047": "32b997d55e66c5614a3b5f900967227e5afe9efa3b4a8aecadac3d14fde164e3"
+  },
+  "additionalSemantic": {
+    "Q0": 0,
+    "Q1": 0,
+    "Q2": 1,
+    "Q3": 4,
+    "Q4": 5,
+    "Q5": 5,
+    "Q6": 5,
+    "Q7": 5,
+    "Q8": 5
+  }
+}

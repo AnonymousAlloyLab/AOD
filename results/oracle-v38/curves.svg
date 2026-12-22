@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="976" viewBox="0 0 1180 976" role="img" aria-labelledby="title desc">
+  <title id="title">Alloy repair recovery with oracle answers</title>
+  <desc id="desc">Exact edits from Q0 through Q8, out of 42,820 submissions. 0, 3, 59, 187, 230, 240, 240, 240, 240. Edit locations from Q0 through Q8, out of 42,820 submissions. 0, 8, 109, 250, 295, 304, 304, 308, 308. Edit count from Q0 through Q8, out of 42,820 submissions. 5, 72, 239, 458, 519, 531, 531, 535, 535. Semantic recovery from Q0 through Q8, out of 42,820 submissions. 381, 7,652, 23,675, 32,581, 35,102, 35,502, 35,556, 35,570, 35,571.</desc>
+  <rect width="1180" height="976" fill="white" />
+  <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="42" y="51" fill="#173443" font-size="33" font-weight="bold" text-anchor="start">Alloy repair recovery with oracle answers</text>
+    <text x="1138" y="49" fill="#516773" font-size="17" font-weight="bold" text-anchor="end">ACGN v3.8   /   42,820 incorrect submissions</text>
+    <text x="42" y="86" fill="#516773" font-size="18" font-weight="normal" text-anchor="start">Q0 uses the starting pair. Each later round allows one more follow-up. When questions end, the last result carries forward.</text>
+    <line x1="42" x2="1138" y1="110" y2="110" stroke="#D8E3E7" />
+    <text x="42" y="150" fill="#1D599A" font-size="22" font-weight="bold" text-anchor="start">Exact edits</text>
+    <text x="568" y="150" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q8   0.56%    (+0.56 pp)</text>
+    <text x="87" y="333" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="328" y2="328" stroke="#D8E3E7" />
+    <text x="87" y="297" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="97" x2="553" y1="292" y2="292" stroke="#D8E3E7" />
+    <text x="87" y="261" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="97" x2="553" y1="256" y2="256" stroke="#D8E3E7" />
+    <text x="87" y="225" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="97" x2="553" y1="220" y2="220" stroke="#D8E3E7" />
+    <text x="87" y="189" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="97" x2="553" y1="184" y2="184" stroke="#D8E3E7" />
+    <polyline points="97,328.00 154,327.50 211,318.08 268,296.56 325,289.33 382,287.65 439,287.65 496,287.65 553,287.65" stroke="#1D599A" fill="none" stroke-width="3.5" stroke-linejoin="round" />
+    <text x="97" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <circle cx="97" cy="328.00" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q0 · Exact edits · 0 (0.00%)</title>
+    </circle>
+    <text x="154" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <circle cx="154" cy="327.50" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q1 · Exact edits · 3 (0.01%)</title>
+    </circle>
+    <text x="211" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <circle cx="211" cy="318.08" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q2 · Exact edits · 59 (0.14%)</title>
+    </circle>
+    <text x="268" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <circle cx="268" cy="296.56" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q3 · Exact edits · 187 (0.44%)</title>
+    </circle>
+    <text x="325" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <circle cx="325" cy="289.33" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q4 · Exact edits · 230 (0.54%)</title>
+    </circle>
+    <text x="382" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <circle cx="382" cy="287.65" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q5 · Exact edits · 240 (0.56%)</title>
+    </circle>
+    <text x="439" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <circle cx="439" cy="287.65" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q6 · Exact edits · 240 (0.56%)</title>
+    </circle>
+    <text x="496" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <circle cx="496" cy="287.65" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q7 · Exact edits · 240 (0.56%)</title>
+    </circle>
+    <text x="553" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <circle cx="553" cy="287.65" r="5" fill="#1D599A" stroke="white" stroke-width="1.5">
+      <title>Q8 · Exact edits · 240 (0.56%)</title>
+    </circle>
+    <text x="612" y="150" fill="#71479F" font-size="22" font-weight="bold" text-anchor="start">Edit locations</text>
+    <text x="1138" y="150" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q8   0.72%    (+0.72 pp)</text>
+    <text x="657" y="333" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="328" y2="328" stroke="#D8E3E7" />
+    <text x="657" y="297" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="667" x2="1123" y1="292" y2="292" stroke="#D8E3E7" />
+    <text x="657" y="261" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="667" x2="1123" y1="256" y2="256" stroke="#D8E3E7" />
+    <text x="657" y="225" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="667" x2="1123" y1="220" y2="220" stroke="#D8E3E7" />
+    <text x="657" y="189" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="667" x2="1123" y1="184" y2="184" stroke="#D8E3E7" />
+    <polyline points="667,328.00 724,326.65 781,309.67 838,285.96 895,278.40 952,276.88 1009,276.88 1066,276.21 1123,276.21" stroke="#71479F" fill="none" stroke-width="3.5" stroke-linejoin="round" />
+    <text x="667" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <circle cx="667" cy="328.00" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q0 · Edit locations · 0 (0.00%)</title>
+    </circle>
+    <text x="724" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <circle cx="724" cy="326.65" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q1 · Edit locations · 8 (0.02%)</title>
+    </circle>
+    <text x="781" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <circle cx="781" cy="309.67" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q2 · Edit locations · 109 (0.25%)</title>
+    </circle>
+    <text x="838" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <circle cx="838" cy="285.96" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q3 · Edit locations · 250 (0.58%)</title>
+    </circle>
+    <text x="895" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <circle cx="895" cy="278.40" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q4 · Edit locations · 295 (0.69%)</title>
+    </circle>
+    <text x="952" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <circle cx="952" cy="276.88" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q5 · Edit locations · 304 (0.71%)</title>
+    </circle>
+    <text x="1009" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <circle cx="1009" cy="276.88" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q6 · Edit locations · 304 (0.71%)</title>
+    </circle>
+    <text x="1066" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <circle cx="1066" cy="276.21" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q7 · Edit locations · 308 (0.72%)</title>
+    </circle>
+    <text x="1123" y="353" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <circle cx="1123" cy="276.21" r="5" fill="#71479F" stroke="white" stroke-width="1.5">
+      <title>Q8 · Edit locations · 308 (0.72%)</title>
+    </circle>
+    <text x="42" y="392" fill="#A2510B" font-size="22" font-weight="bold" text-anchor="start">Edit count</text>
+    <text x="568" y="392" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q8   1.25%    (+1.24 pp)</text>
+    <text x="87" y="575" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="570" y2="570" stroke="#D8E3E7" />
+    <text x="87" y="539" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="97" x2="553" y1="534" y2="534" stroke="#D8E3E7" />
+    <text x="87" y="503" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="97" x2="553" y1="498" y2="498" stroke="#D8E3E7" />
+    <text x="87" y="467" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="97" x2="553" y1="462" y2="462" stroke="#D8E3E7" />
+    <text x="87" y="431" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="97" x2="553" y1="426" y2="426" stroke="#D8E3E7" />
+    <polyline points="97,569.16 154,557.89 211,529.81 268,492.99 325,482.73 382,480.71 439,480.71 496,480.04 553,480.04" stroke="#A2510B" fill="none" stroke-width="3.5" stroke-linejoin="round" />
+    <text x="97" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <circle cx="97" cy="569.16" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q0 · Edit count · 5 (0.01%)</title>
+    </circle>
+    <text x="154" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <circle cx="154" cy="557.89" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q1 · Edit count · 72 (0.17%)</title>
+    </circle>
+    <text x="211" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <circle cx="211" cy="529.81" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q2 · Edit count · 239 (0.56%)</title>
+    </circle>
+    <text x="268" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <circle cx="268" cy="492.99" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q3 · Edit count · 458 (1.07%)</title>
+    </circle>
+    <text x="325" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <circle cx="325" cy="482.73" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q4 · Edit count · 519 (1.21%)</title>
+    </circle>
+    <text x="382" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <circle cx="382" cy="480.71" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q5 · Edit count · 531 (1.24%)</title>
+    </circle>
+    <text x="439" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <circle cx="439" cy="480.71" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q6 · Edit count · 531 (1.24%)</title>
+    </circle>
+    <text x="496" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <circle cx="496" cy="480.04" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q7 · Edit count · 535 (1.25%)</title>
+    </circle>
+    <text x="553" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <circle cx="553" cy="480.04" r="5" fill="#A2510B" stroke="white" stroke-width="1.5">
+      <title>Q8 · Edit count · 535 (1.25%)</title>
+    </circle>
+    <text x="612" y="392" fill="#007558" font-size="22" font-weight="bold" text-anchor="start">Semantic recovery</text>
+    <text x="1138" y="392" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q8   83.07%    (+82.18 pp)</text>
+    <text x="657" y="575" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="570" y2="570" stroke="#D8E3E7" />
+    <text x="657" y="539" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">25%</text>
+    <line x1="667" x2="1123" y1="534" y2="534" stroke="#D8E3E7" />
+    <text x="657" y="503" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">50%</text>
+    <line x1="667" x2="1123" y1="498" y2="498" stroke="#D8E3E7" />
+    <text x="657" y="467" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">75%</text>
+    <line x1="667" x2="1123" y1="462" y2="462" stroke="#D8E3E7" />
+    <text x="657" y="431" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">100%</text>
+    <line x1="667" x2="1123" y1="426" y2="426" stroke="#D8E3E7" />
+    <polyline points="667,568.72 724,544.27 781,490.38 838,460.43 895,451.95 952,450.61 1009,450.43 1066,450.38 1123,450.38" stroke="#007558" fill="none" stroke-width="3.5" stroke-linejoin="round" />
+    <text x="667" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <circle cx="667" cy="568.72" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q0 · Semantic recovery · 381 (0.89%)</title>
+    </circle>
+    <text x="724" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <circle cx="724" cy="544.27" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q1 · Semantic recovery · 7,652 (17.87%)</title>
+    </circle>
+    <text x="781" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <circle cx="781" cy="490.38" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q2 · Semantic recovery · 23,675 (55.29%)</title>
+    </circle>
+    <text x="838" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <circle cx="838" cy="460.43" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q3 · Semantic recovery · 32,581 (76.09%)</title>
+    </circle>
+    <text x="895" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <circle cx="895" cy="451.95" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q4 · Semantic recovery · 35,102 (81.98%)</title>
+    </circle>
+    <text x="952" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <circle cx="952" cy="450.61" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q5 · Semantic recovery · 35,502 (82.91%)</title>
+    </circle>
+    <text x="1009" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <circle cx="1009" cy="450.43" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q6 · Semantic recovery · 35,556 (83.04%)</title>
+    </circle>
+    <text x="1066" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <circle cx="1066" cy="450.38" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q7 · Semantic recovery · 35,570 (83.07%)</title>
+    </circle>
+    <text x="1123" y="595" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <circle cx="1123" cy="450.38" r="5" fill="#007558" stroke="white" stroke-width="1.5">
+      <title>Q8 · Semantic recovery · 35,571 (83.07%)</title>
+    </circle>
+    <text x="42" y="634" fill="#516773" font-size="16" font-weight="normal" text-anchor="start">The three edit charts share a scale. Semantic recovery uses a separate scale. Changes from Q0 to Q8 are in percentage points (pp).</text>
+    <line x1="42" x2="1138" y1="656" y2="656" stroke="#D8E3E7" />
+    <text x="42" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="start">Rate and cases</text>
+    <text x="266" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q0</text>
+    <text x="374" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q1</text>
+    <text x="482" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q2</text>
+    <text x="590" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q3</text>
+    <text x="698" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q4</text>
+    <text x="806" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q5</text>
+    <text x="914" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q6</text>
+    <text x="1022" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q7</text>
+    <text x="1130" y="688" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Q8</text>
+    <line x1="42" x2="1138" y1="700" y2="700" stroke="#D8E3E7" />
+    <text x="42" y="732" fill="#1D599A" font-size="16" font-weight="bold" text-anchor="start">Exact edits</text>
+    <text x="266" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.00%</text>
+    <text x="266" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0</text>
+    <text x="374" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.01%</text>
+    <text x="374" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">3</text>
+    <text x="482" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.14%</text>
+    <text x="482" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">59</text>
+    <text x="590" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.44%</text>
+    <text x="590" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">187</text>
+    <text x="698" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.54%</text>
+    <text x="698" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">230</text>
+    <text x="806" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="806" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">240</text>
+    <text x="914" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="914" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">240</text>
+    <text x="1022" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="1022" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">240</text>
+    <text x="1130" y="723" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="1130" y="742" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">240</text>
+    <line x1="42" x2="1138" y1="755" y2="755" stroke="#D8E3E7" />
+    <text x="42" y="787" fill="#71479F" font-size="16" font-weight="bold" text-anchor="start">Edit locations</text>
+    <text x="266" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.00%</text>
+    <text x="266" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0</text>
+    <text x="374" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.02%</text>
+    <text x="374" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">8</text>
+    <text x="482" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.25%</text>
+    <text x="482" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">109</text>
+    <text x="590" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.58%</text>
+    <text x="590" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">250</text>
+    <text x="698" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.69%</text>
+    <text x="698" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">295</text>
+    <text x="806" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.71%</text>
+    <text x="806" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">304</text>
+    <text x="914" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.71%</text>
+    <text x="914" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">304</text>
+    <text x="1022" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.72%</text>
+    <text x="1022" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">308</text>
+    <text x="1130" y="778" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.72%</text>
+    <text x="1130" y="797" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">308</text>
+    <line x1="42" x2="1138" y1="810" y2="810" stroke="#D8E3E7" />
+    <text x="42" y="842" fill="#A2510B" font-size="16" font-weight="bold" text-anchor="start">Edit count</text>
+    <text x="266" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.01%</text>
+    <text x="266" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">5</text>
+    <text x="374" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.17%</text>
+    <text x="374" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">72</text>
+    <text x="482" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="482" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">239</text>
+    <text x="590" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">1.07%</text>
+    <text x="590" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">458</text>
+    <text x="698" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">1.21%</text>
+    <text x="698" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">519</text>
+    <text x="806" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">1.24%</text>
+    <text x="806" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">531</text>
+    <text x="914" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">1.24%</text>
+    <text x="914" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">531</text>
+    <text x="1022" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">1.25%</text>
+    <text x="1022" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">535</text>
+    <text x="1130" y="833" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">1.25%</text>
+    <text x="1130" y="852" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">535</text>
+    <line x1="42" x2="1138" y1="865" y2="865" stroke="#D8E3E7" />
+    <text x="42" y="897" fill="#007558" font-size="16" font-weight="bold" text-anchor="start">Semantic recovery</text>
+    <text x="266" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">0.89%</text>
+    <text x="266" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">381</text>
+    <text x="374" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">17.87%</text>
+    <text x="374" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">7,652</text>
+    <text x="482" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">55.29%</text>
+    <text x="482" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">23,675</text>
+    <text x="590" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">76.09%</text>
+    <text x="590" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">32,581</text>
+    <text x="698" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">81.98%</text>
+    <text x="698" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,102</text>
+    <text x="806" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">82.91%</text>
+    <text x="806" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,502</text>
+    <text x="914" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">83.04%</text>
+    <text x="914" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,556</text>
+    <text x="1022" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">83.07%</text>
+    <text x="1022" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,570</text>
+    <text x="1130" y="888" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">83.07%</text>
+    <text x="1130" y="907" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,571</text>
+    <line x1="42" x2="1138" y1="921" y2="921" stroke="#D8E3E7" />
+    <text x="42" y="952" fill="#516773" font-size="16" font-weight="normal" text-anchor="start">Edits are scored against the primary v3.8 target. Semantic recovery requires all surviving formulas to agree with the oracle within bounds.</text>
+  </g>
+</svg>

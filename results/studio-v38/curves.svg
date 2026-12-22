@@ -1,0 +1,610 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1034" viewBox="0 0 1180 1034" role="img" aria-labelledby="title desc">
+  <title id="title">How the repair menu changes recovery</title>
+  <desc id="desc">Q0 uses the starting pair. Each later round allows one more follow-up. Completed results carry forward. Edit scores use the primary v3.8 target. Semantic recovery requires all survivors to agree with the oracle within bounds. Original AOD, exact edit out of 42,820 submissions from Q0 through Q8. 0, 3, 59, 187, 230, 240, 240, 240, 240. Original AOD, edit locations out of 42,820 submissions from Q0 through Q8. 0, 8, 109, 250, 295, 304, 304, 308, 308. Original AOD, edit count out of 42,820 submissions from Q0 through Q8. 5, 72, 239, 458, 519, 531, 531, 535, 535. Original AOD, bounded semantic recovery out of 42,820 submissions from Q0 through Q8. 381, 7,652, 23,675, 32,581, 35,102, 35,502, 35,556, 35,570, 35,571. Local mutations, exact edit out of 42,820 submissions from Q0 through Q8. 7, 39, 111, 131, 133, 133, 133, 133, 133. Local mutations, edit locations out of 42,820 submissions from Q0 through Q8. 18, 69, 133, 153, 155, 155, 155, 155, 155. Local mutations, edit count out of 42,820 submissions from Q0 through Q8. 50, 176, 248, 281, 284, 284, 284, 284, 284. Local mutations, bounded semantic recovery out of 42,820 submissions from Q0 through Q8. 282, 1,723, 3,373, 4,244, 4,353, 4,358, 4,358, 4,358, 4,358. Expanded mutations, exact edit out of 42,820 submissions from Q0 through Q8. 4, 20, 126, 225, 265, 275, 277, 278, 280. Expanded mutations, edit locations out of 42,820 submissions from Q0 through Q8. 5, 28, 137, 247, 291, 299, 301, 302, 304. Expanded mutations, edit count out of 42,820 submissions from Q0 through Q8. 37, 115, 324, 563, 675, 700, 704, 705, 707. Expanded mutations, bounded semantic recovery out of 42,820 submissions from Q0 through Q8. 277, 1,108, 3,886, 7,850, 9,812, 10,372, 10,482, 10,521, 10,537.</desc>
+  <rect width="1180" height="1034" fill="white" />
+  <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="42" y="50" fill="#173443" font-size="33" font-weight="bold" text-anchor="start">How the repair menu changes recovery</text>
+    <text x="1138" y="48" fill="#516773" font-size="17" font-weight="bold" text-anchor="end">ACGN v3.8   /   42,820 incorrect submissions</text>
+    <text x="42" y="85" fill="#516773" font-size="18" font-weight="normal" text-anchor="start">Q0 uses the starting pair. Each later round allows one more follow-up. Completed results carry forward.</text>
+    <line x1="42" x2="82" y1="123" y2="123" stroke="#995020" stroke-width="3" />
+    <g transform="translate(62 123.00)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+    </g>
+    <text x="95" y="129" fill="#995020" font-size="18" font-weight="bold" text-anchor="start">Original AOD</text>
+    <line x1="240" x2="280" y1="123" y2="123" stroke="#495D9B" stroke-width="3" />
+    <g transform="translate(260 123.00)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+    </g>
+    <text x="293" y="129" fill="#495D9B" font-size="18" font-weight="bold" text-anchor="start">Local mutations</text>
+    <line x1="465" x2="505" y1="123" y2="123" stroke="#007661" stroke-width="3" />
+    <g transform="translate(485 123.00)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+    </g>
+    <text x="518" y="129" fill="#007661" font-size="18" font-weight="bold" text-anchor="start">Expanded mutations</text>
+    <text x="1138" y="129" fill="#516773" font-size="16" font-weight="normal" text-anchor="end">Edit charts share a scale. Semantics uses 0–100%.</text>
+    <line x1="42" x2="1138" y1="151" y2="151" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="190" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Exact edit</text>
+    <text x="86" y="385" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="380" y2="380" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="346" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="97" x2="553" y1="341" y2="341" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="307" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="97" x2="553" y1="302" y2="302" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="268" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="97" x2="553" y1="263" y2="263" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="229" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="97" x2="553" y1="224" y2="224" stroke="#D8E3E7" stroke-width="1" />
+    <text x="97" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="154" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="211" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="268" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="325" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="382" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="439" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="496" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="553" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="97,380.00 154,379.45 211,369.25 268,345.94 325,338.10 382,336.28 439,336.28 496,336.28 553,336.28" fill="none" stroke="#995020" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 380.00)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q0 · 0 of 42,820 (0.00%)</title>
+    </g>
+    <g transform="translate(154 379.45)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q1 · 3 of 42,820 (0.01%)</title>
+    </g>
+    <g transform="translate(211 369.25)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q2 · 59 of 42,820 (0.14%)</title>
+    </g>
+    <g transform="translate(268 345.94)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q3 · 187 of 42,820 (0.44%)</title>
+    </g>
+    <g transform="translate(325 338.10)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q4 · 230 of 42,820 (0.54%)</title>
+    </g>
+    <g transform="translate(382 336.28)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q5 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(439 336.28)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q6 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(496 336.28)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q7 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(553 336.28)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Exact edit · Q8 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <polyline points="97,378.72 154,372.90 211,359.78 268,356.14 325,355.77 382,355.77 439,355.77 496,355.77 553,355.77" fill="none" stroke="#495D9B" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 378.72)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q0 · 7 of 42,820 (0.02%)</title>
+    </g>
+    <g transform="translate(154 372.90)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q1 · 39 of 42,820 (0.09%)</title>
+    </g>
+    <g transform="translate(211 359.78)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q2 · 111 of 42,820 (0.26%)</title>
+    </g>
+    <g transform="translate(268 356.14)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q3 · 131 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(325 355.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q4 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(382 355.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q5 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(439 355.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q6 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(496 355.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q7 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(553 355.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Exact edit · Q8 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <polyline points="97,379.27 154,376.36 211,357.05 268,339.01 325,331.73 382,329.91 439,329.54 496,329.36 553,329.00" fill="none" stroke="#007661" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 379.27)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q0 · 4 of 42,820 (0.01%)</title>
+    </g>
+    <g transform="translate(154 376.36)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q1 · 20 of 42,820 (0.05%)</title>
+    </g>
+    <g transform="translate(211 357.05)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q2 · 126 of 42,820 (0.29%)</title>
+    </g>
+    <g transform="translate(268 339.01)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q3 · 225 of 42,820 (0.53%)</title>
+    </g>
+    <g transform="translate(325 331.73)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q4 · 265 of 42,820 (0.62%)</title>
+    </g>
+    <g transform="translate(382 329.91)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q5 · 275 of 42,820 (0.64%)</title>
+    </g>
+    <g transform="translate(439 329.54)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q6 · 277 of 42,820 (0.65%)</title>
+    </g>
+    <g transform="translate(496 329.36)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q7 · 278 of 42,820 (0.65%)</title>
+    </g>
+    <g transform="translate(553 329.00)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Exact edit · Q8 · 280 of 42,820 (0.65%)</title>
+    </g>
+    <text x="612" y="190" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Edit locations</text>
+    <text x="656" y="385" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="380" y2="380" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="346" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="667" x2="1123" y1="341" y2="341" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="307" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="667" x2="1123" y1="302" y2="302" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="268" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="667" x2="1123" y1="263" y2="263" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="229" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="667" x2="1123" y1="224" y2="224" stroke="#D8E3E7" stroke-width="1" />
+    <text x="667" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="724" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="781" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="838" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="895" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="952" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="1009" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="1066" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="1123" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="667,380.00 724,378.54 781,360.14 838,334.46 895,326.26 952,324.62 1009,324.62 1066,323.90 1123,323.90" fill="none" stroke="#995020" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 380.00)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q0 · 0 of 42,820 (0.00%)</title>
+    </g>
+    <g transform="translate(724 378.54)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q1 · 8 of 42,820 (0.02%)</title>
+    </g>
+    <g transform="translate(781 360.14)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q2 · 109 of 42,820 (0.25%)</title>
+    </g>
+    <g transform="translate(838 334.46)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q3 · 250 of 42,820 (0.58%)</title>
+    </g>
+    <g transform="translate(895 326.26)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q4 · 295 of 42,820 (0.69%)</title>
+    </g>
+    <g transform="translate(952 324.62)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q5 · 304 of 42,820 (0.71%)</title>
+    </g>
+    <g transform="translate(1009 324.62)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q6 · 304 of 42,820 (0.71%)</title>
+    </g>
+    <g transform="translate(1066 323.90)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q7 · 308 of 42,820 (0.72%)</title>
+    </g>
+    <g transform="translate(1123 323.90)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit locations · Q8 · 308 of 42,820 (0.72%)</title>
+    </g>
+    <polyline points="667,376.72 724,367.43 781,355.77 838,352.13 895,351.77 952,351.77 1009,351.77 1066,351.77 1123,351.77" fill="none" stroke="#495D9B" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 376.72)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q0 · 18 of 42,820 (0.04%)</title>
+    </g>
+    <g transform="translate(724 367.43)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q1 · 69 of 42,820 (0.16%)</title>
+    </g>
+    <g transform="translate(781 355.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q2 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(838 352.13)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q3 · 153 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(895 351.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q4 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(952 351.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q5 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(1009 351.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q6 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(1066 351.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q7 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(1123 351.77)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit locations · Q8 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <polyline points="667,379.09 724,374.90 781,355.04 838,335.01 895,326.99 952,325.53 1009,325.17 1066,324.99 1123,324.62" fill="none" stroke="#007661" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 379.09)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q0 · 5 of 42,820 (0.01%)</title>
+    </g>
+    <g transform="translate(724 374.90)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q1 · 28 of 42,820 (0.07%)</title>
+    </g>
+    <g transform="translate(781 355.04)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q2 · 137 of 42,820 (0.32%)</title>
+    </g>
+    <g transform="translate(838 335.01)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q3 · 247 of 42,820 (0.58%)</title>
+    </g>
+    <g transform="translate(895 326.99)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q4 · 291 of 42,820 (0.68%)</title>
+    </g>
+    <g transform="translate(952 325.53)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q5 · 299 of 42,820 (0.70%)</title>
+    </g>
+    <g transform="translate(1009 325.17)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q6 · 301 of 42,820 (0.70%)</title>
+    </g>
+    <g transform="translate(1066 324.99)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q7 · 302 of 42,820 (0.71%)</title>
+    </g>
+    <g transform="translate(1123 324.62)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit locations · Q8 · 304 of 42,820 (0.71%)</title>
+    </g>
+    <text x="42" y="449" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Edit count</text>
+    <text x="86" y="644" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="639" y2="639" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="605" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="97" x2="553" y1="600" y2="600" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="566" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="97" x2="553" y1="561" y2="561" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="527" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="97" x2="553" y1="522" y2="522" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="488" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="97" x2="553" y1="483" y2="483" stroke="#D8E3E7" stroke-width="1" />
+    <text x="97" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="154" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="211" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="268" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="325" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="382" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="439" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="496" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="553" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="97,638.09 154,625.88 211,595.46 268,555.57 325,544.46 382,542.27 439,542.27 496,541.55 553,541.55" fill="none" stroke="#995020" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 638.09)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q0 · 5 of 42,820 (0.01%)</title>
+    </g>
+    <g transform="translate(154 625.88)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q1 · 72 of 42,820 (0.17%)</title>
+    </g>
+    <g transform="translate(211 595.46)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q2 · 239 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(268 555.57)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q3 · 458 of 42,820 (1.07%)</title>
+    </g>
+    <g transform="translate(325 544.46)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q4 · 519 of 42,820 (1.21%)</title>
+    </g>
+    <g transform="translate(382 542.27)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q5 · 531 of 42,820 (1.24%)</title>
+    </g>
+    <g transform="translate(439 542.27)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q6 · 531 of 42,820 (1.24%)</title>
+    </g>
+    <g transform="translate(496 541.55)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q7 · 535 of 42,820 (1.25%)</title>
+    </g>
+    <g transform="translate(553 541.55)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Edit count · Q8 · 535 of 42,820 (1.25%)</title>
+    </g>
+    <polyline points="97,629.89 154,606.94 211,593.82 268,587.81 325,587.27 382,587.27 439,587.27 496,587.27 553,587.27" fill="none" stroke="#495D9B" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 629.89)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q0 · 50 of 42,820 (0.12%)</title>
+    </g>
+    <g transform="translate(154 606.94)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q1 · 176 of 42,820 (0.41%)</title>
+    </g>
+    <g transform="translate(211 593.82)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q2 · 248 of 42,820 (0.58%)</title>
+    </g>
+    <g transform="translate(268 587.81)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q3 · 281 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(325 587.27)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q4 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(382 587.27)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q5 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(439 587.27)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q6 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(496 587.27)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q7 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(553 587.27)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Edit count · Q8 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <polyline points="97,632.26 154,618.05 211,579.98 268,536.45 325,516.04 382,511.49 439,510.76 496,510.58 553,510.21" fill="none" stroke="#007661" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 632.26)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q0 · 37 of 42,820 (0.09%)</title>
+    </g>
+    <g transform="translate(154 618.05)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q1 · 115 of 42,820 (0.27%)</title>
+    </g>
+    <g transform="translate(211 579.98)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q2 · 324 of 42,820 (0.76%)</title>
+    </g>
+    <g transform="translate(268 536.45)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q3 · 563 of 42,820 (1.31%)</title>
+    </g>
+    <g transform="translate(325 516.04)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q4 · 675 of 42,820 (1.58%)</title>
+    </g>
+    <g transform="translate(382 511.49)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q5 · 700 of 42,820 (1.63%)</title>
+    </g>
+    <g transform="translate(439 510.76)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q6 · 704 of 42,820 (1.64%)</title>
+    </g>
+    <g transform="translate(496 510.58)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q7 · 705 of 42,820 (1.65%)</title>
+    </g>
+    <g transform="translate(553 510.21)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Edit count · Q8 · 707 of 42,820 (1.65%)</title>
+    </g>
+    <text x="612" y="449" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Bounded semantic recovery</text>
+    <text x="656" y="644" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="639" y2="639" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="605" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">25%</text>
+    <line x1="667" x2="1123" y1="600" y2="600" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="566" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">50%</text>
+    <line x1="667" x2="1123" y1="561" y2="561" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="527" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">75%</text>
+    <line x1="667" x2="1123" y1="522" y2="522" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="488" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">100%</text>
+    <line x1="667" x2="1123" y1="483" y2="483" stroke="#D8E3E7" stroke-width="1" />
+    <text x="667" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="724" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="781" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="838" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="895" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="952" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="1009" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="1066" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="1123" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="667,637.61 724,611.12 781,552.75 838,520.30 895,511.12 952,509.66 1009,509.46 1066,509.41 1123,509.41" fill="none" stroke="#995020" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 637.61)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q0 · 381 of 42,820 (0.89%)</title>
+    </g>
+    <g transform="translate(724 611.12)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q1 · 7,652 of 42,820 (17.87%)</title>
+    </g>
+    <g transform="translate(781 552.75)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q2 · 23,675 of 42,820 (55.29%)</title>
+    </g>
+    <g transform="translate(838 520.30)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q3 · 32,581 of 42,820 (76.09%)</title>
+    </g>
+    <g transform="translate(895 511.12)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q4 · 35,102 of 42,820 (81.98%)</title>
+    </g>
+    <g transform="translate(952 509.66)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q5 · 35,502 of 42,820 (82.91%)</title>
+    </g>
+    <g transform="translate(1009 509.46)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q6 · 35,556 of 42,820 (83.04%)</title>
+    </g>
+    <g transform="translate(1066 509.41)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q7 · 35,570 of 42,820 (83.07%)</title>
+    </g>
+    <g transform="translate(1123 509.41)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>Original AOD · Bounded semantic recovery · Q8 · 35,571 of 42,820 (83.07%)</title>
+    </g>
+    <polyline points="667,637.97 724,632.72 781,626.71 838,623.54 895,623.14 952,623.12 1009,623.12 1066,623.12 1123,623.12" fill="none" stroke="#495D9B" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 637.97)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q0 · 282 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(724 632.72)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q1 · 1,723 of 42,820 (4.02%)</title>
+    </g>
+    <g transform="translate(781 626.71)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q2 · 3,373 of 42,820 (7.88%)</title>
+    </g>
+    <g transform="translate(838 623.54)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q3 · 4,244 of 42,820 (9.91%)</title>
+    </g>
+    <g transform="translate(895 623.14)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q4 · 4,353 of 42,820 (10.17%)</title>
+    </g>
+    <g transform="translate(952 623.12)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q5 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <g transform="translate(1009 623.12)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q6 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <g transform="translate(1066 623.12)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q7 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <g transform="translate(1123 623.12)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+      <title>Local mutations · Bounded semantic recovery · Q8 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <polyline points="667,637.99 724,634.96 781,624.84 838,610.40 895,603.25 952,601.21 1009,600.81 1066,600.67 1123,600.61" fill="none" stroke="#007661" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 637.99)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q0 · 277 of 42,820 (0.65%)</title>
+    </g>
+    <g transform="translate(724 634.96)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q1 · 1,108 of 42,820 (2.59%)</title>
+    </g>
+    <g transform="translate(781 624.84)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q2 · 3,886 of 42,820 (9.08%)</title>
+    </g>
+    <g transform="translate(838 610.40)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q3 · 7,850 of 42,820 (18.33%)</title>
+    </g>
+    <g transform="translate(895 603.25)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q4 · 9,812 of 42,820 (22.91%)</title>
+    </g>
+    <g transform="translate(952 601.21)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q5 · 10,372 of 42,820 (24.22%)</title>
+    </g>
+    <g transform="translate(1009 600.81)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q6 · 10,482 of 42,820 (24.48%)</title>
+    </g>
+    <g transform="translate(1066 600.67)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q7 · 10,521 of 42,820 (24.57%)</title>
+    </g>
+    <g transform="translate(1123 600.61)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Expanded mutations · Bounded semantic recovery · Q8 · 10,537 of 42,820 (24.61%)</title>
+    </g>
+    <line x1="42" x2="1138" y1="694" y2="694" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="727" fill="#173443" font-size="18" font-weight="bold" text-anchor="start">Recovery at Q8</text>
+    <text x="525" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Exact edit</text>
+    <text x="729" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Locations</text>
+    <text x="933" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Count</text>
+    <text x="1138" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Semantic</text>
+    <line x1="42" x2="1138" y1="742" y2="742" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 768.00)" fill="#995020" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+    </g>
+    <text x="67" y="774" fill="#995020" font-size="17" font-weight="bold" text-anchor="start">Original AOD</text>
+    <text x="525" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="525" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">240 cases</text>
+    <text x="729" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.72%</text>
+    <text x="729" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">308 cases</text>
+    <text x="933" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">1.25%</text>
+    <text x="933" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">535 cases</text>
+    <text x="1138" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">83.07%</text>
+    <text x="1138" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,571 cases</text>
+    <line x1="42" x2="1138" y1="800" y2="800" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 826.00)" fill="#495D9B" stroke="white" stroke-width="1.4">
+      <rect x="-4.9" y="-4.9" width="9.8" height="9.8" />
+    </g>
+    <text x="67" y="832" fill="#495D9B" font-size="17" font-weight="bold" text-anchor="start">Local mutations</text>
+    <text x="525" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.31%</text>
+    <text x="525" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">133 cases</text>
+    <text x="729" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.36%</text>
+    <text x="729" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">155 cases</text>
+    <text x="933" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.66%</text>
+    <text x="933" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">284 cases</text>
+    <text x="1138" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">10.18%</text>
+    <text x="1138" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">4,358 cases</text>
+    <line x1="42" x2="1138" y1="858" y2="858" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 884.00)" fill="#007661" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+    </g>
+    <text x="67" y="890" fill="#007661" font-size="17" font-weight="bold" text-anchor="start">Expanded mutations</text>
+    <text x="525" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.65%</text>
+    <text x="525" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">280 cases</text>
+    <text x="729" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.71%</text>
+    <text x="729" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">304 cases</text>
+    <text x="933" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">1.65%</text>
+    <text x="933" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">707 cases</text>
+    <text x="1138" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">24.61%</text>
+    <text x="1138" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">10,537 cases</text>
+    <line x1="42" x2="1138" y1="916" y2="916" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="940" fill="#173443" font-size="17" font-weight="bold" text-anchor="start">Expanded − local</text>
+    <text x="42" y="959" fill="#516773" font-size="15" font-weight="normal" text-anchor="start">Change in percentage points (pp)</text>
+    <text x="525" y="940" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">+0.34 pp</text>
+    <text x="525" y="959" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">+147 cases</text>
+    <text x="729" y="940" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">+0.35 pp</text>
+    <text x="729" y="959" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">+149 cases</text>
+    <text x="933" y="940" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">+0.99 pp</text>
+    <text x="933" y="959" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">+423 cases</text>
+    <text x="1138" y="940" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">+14.43 pp</text>
+    <text x="1138" y="959" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">+6,179 cases</text>
+    <line x1="42" x2="1138" y1="977" y2="977" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="1009" fill="#516773" font-size="16" font-weight="normal" text-anchor="start">Edit scores use the primary v3.8 target. Semantic recovery requires all survivors to agree with the oracle within bounds.</text>
+  </g>
+</svg>

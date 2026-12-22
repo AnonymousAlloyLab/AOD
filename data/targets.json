@@ -1,0 +1,34 @@
+{
+  "release": "v3.8",
+  "producer": "fa0511cb21a2d136e43d2ee8468a21a1fdbe0e38",
+  "counts": {
+    "ranked": 42820,
+    "eligiblePairs": 1849678,
+    "minimizers": 1106192,
+    "tied": 37354,
+    "unique": 5466,
+    "primaryOracle": 376,
+    "supportChanges": 484,
+    "archived": 2236,
+    "archiveBodyMatchesPrimary": 206,
+    "archiveBodyMatchesSomeMinimum": 1436
+  },
+  "labels": {
+    "BOTH": 21857,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "references": 4323,
+  "tasks": 181,
+  "definition": "Derived normalized source edits. Retain all minima ordered by reference alias then path.",
+  "sourceHashes": {
+    "ranking-scores.jsonl.gz": "106a6b1a8b4dc05af2997cfe5685c98e5757312118567254a7f1bf81b54abceb",
+    "inputs/references.jsonl.gz": "b3582937fad909d73116cb1b85b01e4309abab238b97e86bab777f05708f0a9d",
+    "nearest-distances.csv.gz": "24c669d678257b9630b6cb4ea34254a24a3a734127ba2a07e286dc39619a1aca",
+    "ast-identical-cross-file.csv": "19935c412c017d3e6ddba468edc3c629bc108c231204e80cc9df841f5f97aace",
+    "nearest.csv.gz": "fbf678bfc728a45f42ce8e56f4a1b030dd7531b29d7ba47c68c39f7d2dac6f5a",
+    "references.csv": "6acce6e4303d809fe7b0fe68c32c308cd43b021e4890404b0455a5334a45d187"
+  },
+  "corpusSha256": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+  "targetsSha256": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f"
+}

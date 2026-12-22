@@ -1,0 +1,444 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="976" viewBox="0 0 1180 976" role="img" aria-labelledby="title desc">
+  <title id="title">Alloy repair recovery with oracle answers</title>
+  <desc id="desc">Q0 uses the starting pair. Each later round allows one more follow-up. Completed results carry forward. Edit scores use the primary v3.8 target. Semantic recovery requires all survivors to agree with the oracle within bounds. AOD, exact edit out of 42,820 submissions from Q0 through Q8. 0, 3, 59, 187, 230, 240, 240, 240, 240. AOD, edit locations out of 42,820 submissions from Q0 through Q8. 0, 8, 109, 250, 295, 304, 304, 308, 308. AOD, edit count out of 42,820 submissions from Q0 through Q8. 5, 72, 239, 458, 519, 531, 531, 535, 535. AOD, bounded semantic recovery out of 42,820 submissions from Q0 through Q8. 381, 7,652, 23,675, 32,581, 35,102, 35,502, 35,556, 35,570, 35,571. Mutations only, exact edit out of 42,820 submissions from Q0 through Q8. 7, 39, 111, 131, 133, 133, 133, 133, 133. Mutations only, edit locations out of 42,820 submissions from Q0 through Q8. 18, 69, 133, 153, 155, 155, 155, 155, 155. Mutations only, edit count out of 42,820 submissions from Q0 through Q8. 50, 176, 248, 281, 284, 284, 284, 284, 284. Mutations only, bounded semantic recovery out of 42,820 submissions from Q0 through Q8. 282, 1,723, 3,373, 4,244, 4,353, 4,358, 4,358, 4,358, 4,358.</desc>
+  <rect width="1180" height="976" fill="white" />
+  <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="42" y="50" fill="#173443" font-size="33" font-weight="bold" text-anchor="start">Alloy repair recovery with oracle answers</text>
+    <text x="1138" y="48" fill="#516773" font-size="17" font-weight="bold" text-anchor="end">ACGN v3.8   /   42,820 incorrect submissions</text>
+    <text x="42" y="85" fill="#516773" font-size="18" font-weight="normal" text-anchor="start">Q0 uses the starting pair. Each later round allows one more follow-up. Completed results carry forward.</text>
+    <line x1="42" x2="82" y1="123" y2="123" stroke="#AD490D" stroke-width="3" />
+    <g transform="translate(62 123.00)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+    </g>
+    <text x="95" y="129" fill="#AD490D" font-size="18" font-weight="bold" text-anchor="start">AOD</text>
+    <line x1="180" x2="220" y1="123" y2="123" stroke="#006F69" stroke-width="3" />
+    <g transform="translate(200 123.00)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+    </g>
+    <text x="233" y="129" fill="#006F69" font-size="18" font-weight="bold" text-anchor="start">Mutations only</text>
+    <text x="1138" y="129" fill="#516773" font-size="16" font-weight="normal" text-anchor="end">The three edit charts share a scale. Semantic recovery uses 0–100%.</text>
+    <line x1="42" x2="1138" y1="151" y2="151" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="190" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Exact edit</text>
+    <text x="86" y="385" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="380" y2="380" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="346" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="97" x2="553" y1="341" y2="341" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="307" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="97" x2="553" y1="302" y2="302" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="268" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="97" x2="553" y1="263" y2="263" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="229" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="97" x2="553" y1="224" y2="224" stroke="#D8E3E7" stroke-width="1" />
+    <text x="97" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="154" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="211" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="268" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="325" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="382" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="439" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="496" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="553" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="97,380.00 154,379.45 211,369.25 268,345.94 325,338.10 382,336.28 439,336.28 496,336.28 553,336.28" fill="none" stroke="#AD490D" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 380.00)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q0 · 0 of 42,820 (0.00%)</title>
+    </g>
+    <g transform="translate(154 379.45)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q1 · 3 of 42,820 (0.01%)</title>
+    </g>
+    <g transform="translate(211 369.25)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q2 · 59 of 42,820 (0.14%)</title>
+    </g>
+    <g transform="translate(268 345.94)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q3 · 187 of 42,820 (0.44%)</title>
+    </g>
+    <g transform="translate(325 338.10)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q4 · 230 of 42,820 (0.54%)</title>
+    </g>
+    <g transform="translate(382 336.28)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q5 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(439 336.28)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q6 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(496 336.28)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q7 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(553 336.28)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Exact edit · Q8 · 240 of 42,820 (0.56%)</title>
+    </g>
+    <polyline points="97,378.72 154,372.90 211,359.78 268,356.14 325,355.77 382,355.77 439,355.77 496,355.77 553,355.77" fill="none" stroke="#006F69" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 378.72)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q0 · 7 of 42,820 (0.02%)</title>
+    </g>
+    <g transform="translate(154 372.90)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q1 · 39 of 42,820 (0.09%)</title>
+    </g>
+    <g transform="translate(211 359.78)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q2 · 111 of 42,820 (0.26%)</title>
+    </g>
+    <g transform="translate(268 356.14)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q3 · 131 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(325 355.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q4 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(382 355.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q5 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(439 355.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q6 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(496 355.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q7 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(553 355.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Exact edit · Q8 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <text x="612" y="190" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Edit locations</text>
+    <text x="656" y="385" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="380" y2="380" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="346" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="667" x2="1123" y1="341" y2="341" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="307" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="667" x2="1123" y1="302" y2="302" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="268" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="667" x2="1123" y1="263" y2="263" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="229" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="667" x2="1123" y1="224" y2="224" stroke="#D8E3E7" stroke-width="1" />
+    <text x="667" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="724" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="781" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="838" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="895" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="952" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="1009" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="1066" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="1123" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="667,380.00 724,378.54 781,360.14 838,334.46 895,326.26 952,324.62 1009,324.62 1066,323.90 1123,323.90" fill="none" stroke="#AD490D" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 380.00)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q0 · 0 of 42,820 (0.00%)</title>
+    </g>
+    <g transform="translate(724 378.54)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q1 · 8 of 42,820 (0.02%)</title>
+    </g>
+    <g transform="translate(781 360.14)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q2 · 109 of 42,820 (0.25%)</title>
+    </g>
+    <g transform="translate(838 334.46)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q3 · 250 of 42,820 (0.58%)</title>
+    </g>
+    <g transform="translate(895 326.26)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q4 · 295 of 42,820 (0.69%)</title>
+    </g>
+    <g transform="translate(952 324.62)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q5 · 304 of 42,820 (0.71%)</title>
+    </g>
+    <g transform="translate(1009 324.62)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q6 · 304 of 42,820 (0.71%)</title>
+    </g>
+    <g transform="translate(1066 323.90)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q7 · 308 of 42,820 (0.72%)</title>
+    </g>
+    <g transform="translate(1123 323.90)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit locations · Q8 · 308 of 42,820 (0.72%)</title>
+    </g>
+    <polyline points="667,376.72 724,367.43 781,355.77 838,352.13 895,351.77 952,351.77 1009,351.77 1066,351.77 1123,351.77" fill="none" stroke="#006F69" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 376.72)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q0 · 18 of 42,820 (0.04%)</title>
+    </g>
+    <g transform="translate(724 367.43)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q1 · 69 of 42,820 (0.16%)</title>
+    </g>
+    <g transform="translate(781 355.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q2 · 133 of 42,820 (0.31%)</title>
+    </g>
+    <g transform="translate(838 352.13)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q3 · 153 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(895 351.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q4 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(952 351.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q5 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(1009 351.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q6 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(1066 351.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q7 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <g transform="translate(1123 351.77)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit locations · Q8 · 155 of 42,820 (0.36%)</title>
+    </g>
+    <text x="42" y="449" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Edit count</text>
+    <text x="86" y="644" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="639" y2="639" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="605" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0.5%</text>
+    <line x1="97" x2="553" y1="600" y2="600" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="566" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1%</text>
+    <line x1="97" x2="553" y1="561" y2="561" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="527" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1.5%</text>
+    <line x1="97" x2="553" y1="522" y2="522" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="488" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2%</text>
+    <line x1="97" x2="553" y1="483" y2="483" stroke="#D8E3E7" stroke-width="1" />
+    <text x="97" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="154" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="211" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="268" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="325" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="382" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="439" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="496" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="553" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="97,638.09 154,625.88 211,595.46 268,555.57 325,544.46 382,542.27 439,542.27 496,541.55 553,541.55" fill="none" stroke="#AD490D" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 638.09)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q0 · 5 of 42,820 (0.01%)</title>
+    </g>
+    <g transform="translate(154 625.88)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q1 · 72 of 42,820 (0.17%)</title>
+    </g>
+    <g transform="translate(211 595.46)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q2 · 239 of 42,820 (0.56%)</title>
+    </g>
+    <g transform="translate(268 555.57)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q3 · 458 of 42,820 (1.07%)</title>
+    </g>
+    <g transform="translate(325 544.46)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q4 · 519 of 42,820 (1.21%)</title>
+    </g>
+    <g transform="translate(382 542.27)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q5 · 531 of 42,820 (1.24%)</title>
+    </g>
+    <g transform="translate(439 542.27)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q6 · 531 of 42,820 (1.24%)</title>
+    </g>
+    <g transform="translate(496 541.55)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q7 · 535 of 42,820 (1.25%)</title>
+    </g>
+    <g transform="translate(553 541.55)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Edit count · Q8 · 535 of 42,820 (1.25%)</title>
+    </g>
+    <polyline points="97,629.89 154,606.94 211,593.82 268,587.81 325,587.27 382,587.27 439,587.27 496,587.27 553,587.27" fill="none" stroke="#006F69" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(97 629.89)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q0 · 50 of 42,820 (0.12%)</title>
+    </g>
+    <g transform="translate(154 606.94)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q1 · 176 of 42,820 (0.41%)</title>
+    </g>
+    <g transform="translate(211 593.82)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q2 · 248 of 42,820 (0.58%)</title>
+    </g>
+    <g transform="translate(268 587.81)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q3 · 281 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(325 587.27)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q4 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(382 587.27)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q5 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(439 587.27)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q6 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(496 587.27)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q7 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(553 587.27)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Edit count · Q8 · 284 of 42,820 (0.66%)</title>
+    </g>
+    <text x="612" y="449" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Bounded semantic recovery</text>
+    <text x="656" y="644" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="639" y2="639" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="605" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">25%</text>
+    <line x1="667" x2="1123" y1="600" y2="600" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="566" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">50%</text>
+    <line x1="667" x2="1123" y1="561" y2="561" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="527" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">75%</text>
+    <line x1="667" x2="1123" y1="522" y2="522" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="488" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">100%</text>
+    <line x1="667" x2="1123" y1="483" y2="483" stroke="#D8E3E7" stroke-width="1" />
+    <text x="667" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="724" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="781" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="838" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="895" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="952" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="1009" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="1066" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="1123" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="667,637.61 724,611.12 781,552.75 838,520.30 895,511.12 952,509.66 1009,509.46 1066,509.41 1123,509.41" fill="none" stroke="#AD490D" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 637.61)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q0 · 381 of 42,820 (0.89%)</title>
+    </g>
+    <g transform="translate(724 611.12)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q1 · 7,652 of 42,820 (17.87%)</title>
+    </g>
+    <g transform="translate(781 552.75)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q2 · 23,675 of 42,820 (55.29%)</title>
+    </g>
+    <g transform="translate(838 520.30)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q3 · 32,581 of 42,820 (76.09%)</title>
+    </g>
+    <g transform="translate(895 511.12)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q4 · 35,102 of 42,820 (81.98%)</title>
+    </g>
+    <g transform="translate(952 509.66)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q5 · 35,502 of 42,820 (82.91%)</title>
+    </g>
+    <g transform="translate(1009 509.46)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q6 · 35,556 of 42,820 (83.04%)</title>
+    </g>
+    <g transform="translate(1066 509.41)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q7 · 35,570 of 42,820 (83.07%)</title>
+    </g>
+    <g transform="translate(1123 509.41)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+      <title>AOD · Bounded semantic recovery · Q8 · 35,571 of 42,820 (83.07%)</title>
+    </g>
+    <polyline points="667,637.97 724,632.72 781,626.71 838,623.54 895,623.14 952,623.12 1009,623.12 1066,623.12 1123,623.12" fill="none" stroke="#006F69" stroke-width="3.2" stroke-linejoin="round" />
+    <g transform="translate(667 637.97)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q0 · 282 of 42,820 (0.66%)</title>
+    </g>
+    <g transform="translate(724 632.72)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q1 · 1,723 of 42,820 (4.02%)</title>
+    </g>
+    <g transform="translate(781 626.71)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q2 · 3,373 of 42,820 (7.88%)</title>
+    </g>
+    <g transform="translate(838 623.54)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q3 · 4,244 of 42,820 (9.91%)</title>
+    </g>
+    <g transform="translate(895 623.14)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q4 · 4,353 of 42,820 (10.17%)</title>
+    </g>
+    <g transform="translate(952 623.12)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q5 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <g transform="translate(1009 623.12)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q6 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <g transform="translate(1066 623.12)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q7 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <g transform="translate(1123 623.12)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+      <title>Mutations only · Bounded semantic recovery · Q8 · 4,358 of 42,820 (10.18%)</title>
+    </g>
+    <line x1="42" x2="1138" y1="694" y2="694" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="727" fill="#173443" font-size="18" font-weight="bold" text-anchor="start">Recovery at Q8</text>
+    <text x="525" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Exact edit</text>
+    <text x="729" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Locations</text>
+    <text x="933" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Count</text>
+    <text x="1138" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Semantic</text>
+    <line x1="42" x2="1138" y1="742" y2="742" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 768.00)" fill="#AD490D" stroke="white" stroke-width="1.4">
+      <circle r="5.4" />
+    </g>
+    <text x="67" y="774" fill="#AD490D" font-size="17" font-weight="bold" text-anchor="start">AOD</text>
+    <text x="525" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.56%</text>
+    <text x="525" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">240 cases</text>
+    <text x="729" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.72%</text>
+    <text x="729" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">308 cases</text>
+    <text x="933" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">1.25%</text>
+    <text x="933" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">535 cases</text>
+    <text x="1138" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">83.07%</text>
+    <text x="1138" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">35,571 cases</text>
+    <line x1="42" x2="1138" y1="800" y2="800" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 826.00)" fill="#006F69" stroke="white" stroke-width="1.4">
+      <path d="M0 -6.3 L6.3 0 0 6.3 -6.3 0Z" />
+    </g>
+    <text x="67" y="832" fill="#006F69" font-size="17" font-weight="bold" text-anchor="start">Mutations only</text>
+    <text x="525" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.31%</text>
+    <text x="525" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">133 cases</text>
+    <text x="729" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.36%</text>
+    <text x="729" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">155 cases</text>
+    <text x="933" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.66%</text>
+    <text x="933" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">284 cases</text>
+    <text x="1138" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">10.18%</text>
+    <text x="1138" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">4,358 cases</text>
+    <line x1="42" x2="1138" y1="858" y2="858" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="882" fill="#173443" font-size="17" font-weight="bold" text-anchor="start">Mutations only − AOD</text>
+    <text x="42" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="start">Change in percentage points (pp)</text>
+    <text x="525" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">−0.25 pp</text>
+    <text x="525" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">−107 cases</text>
+    <text x="729" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">−0.36 pp</text>
+    <text x="729" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">−153 cases</text>
+    <text x="933" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">−0.59 pp</text>
+    <text x="933" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">−251 cases</text>
+    <text x="1138" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">−72.89 pp</text>
+    <text x="1138" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">−31,213 cases</text>
+    <line x1="42" x2="1138" y1="919" y2="919" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="951" fill="#516773" font-size="16" font-weight="normal" text-anchor="start">Edit scores use the primary v3.8 target. Semantic recovery requires all survivors to agree with the oracle within bounds.</text>
+  </g>
+</svg>

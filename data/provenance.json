@@ -1,0 +1,112 @@
+{
+  "acgnCommit": "9e7c51c82438450cb5eb4c6c4f56b9cccd424d4d",
+  "acgnRelease": "v3.8",
+  "ast": {
+    "located": 480319,
+    "nonemptyTracesByCurrentStatus": {
+      "BOTH": 21744,
+      "CORRECT": 3925,
+      "OVERCONSTRAINED": 8160,
+      "UNDERCONSTRAINED": 12648
+    },
+    "note": "Hints, including insertion anchors, target a historical nearest reference. Ranges are half-open UTF-16 module offsets for full nodes. The module is prefix + body + suffix. Terms are clipped at 150 characters. Missing operators are empty strings. Empty traces do not establish correctness.",
+    "operations": 513624,
+    "truncatedTerms": 3165
+  },
+  "classificationBasis": {
+    "DEFAULT": 61164,
+    "LATER_SAT": 60,
+    "ORIGINAL_SAT": 2,
+    "WIDER_SAT": 370,
+    "WIDTH_SAT": 2
+  },
+  "classificationNote": "v3.8 overrides historical classifications. AlloyStudio already corrected two of the 434 moved files. LATER_SAT uses a later state.",
+  "exercises": 181,
+  "families": 17,
+  "historicalStudioStatus": {
+    "BOTH": 21715,
+    "CORRECT": 19210,
+    "OVERCONSTRAINED": 8095,
+    "UNDERCONSTRAINED": 12578
+  },
+  "historicalStudioStatusChanges": {
+    "CORRECT -> BOTH": 142,
+    "CORRECT -> OVERCONSTRAINED": 135,
+    "CORRECT -> UNDERCONSTRAINED": 155
+  },
+  "idOrder": "1-based ACGN v3.8 source-catalog.tsv row number excluding header",
+  "inputs": {
+    "catalog": {
+      "path": "docs/experimental-results/v3.8/native/cohort/source-catalog.tsv",
+      "project": "acgn",
+      "sha256": "890c3fbff3cf0daa5a6b6c5099f43ef0c8fea290af9026824e2d68ee4fafd35d"
+    },
+    "directional": {
+      "path": "docs/predicate-rules/directional-checks.jsonl.gz",
+      "project": "acgn",
+      "sha256": "9d6e492bafb0d685e7527c033d6e824b4afd899078f914bbc9993012b30a4a23"
+    },
+    "moves": {
+      "path": "docs/predicate-rules/reclassified.csv",
+      "project": "acgn",
+      "sha256": "707cc94f2053f401226a4c72deb4b82777dff16828c6819555e09058c86fe43e"
+    },
+    "pairs": {
+      "path": "docs/experimental-results/v3.8/headline/paired-comparisons.jsonl.gz",
+      "project": "acgn",
+      "sha256": "1ff581d065b9fc9c1d82adc8cdbffbb4ca972ba852ada8151046f807074b8ca4"
+    },
+    "payloads": {
+      "path": "build/benchmarks/alloy4fun-v2/payloads.jsonl",
+      "project": "studio",
+      "sha256": "f4f8956d30ae466ac7509748ebe1b74e01ecd50daad86c52ec9ef667e6abc6eb"
+    },
+    "prompts": {
+      "path": "exercises/catalogue.json",
+      "project": "studio",
+      "sha256": "d01226faae2c3a31e38f242cd5525ce96a97e896e0a74fa4be46f3d5be56a363"
+    },
+    "responses": {
+      "path": "build/benchmarks/alloy4fun-v2/ast-full/responses.jsonl.gz",
+      "project": "studio",
+      "sha256": "d9c26c3db9857f822942e9bba8623a2dcb74a0f5621fb78874c007579da865d5"
+    }
+  },
+  "movedFromOriginalCorrect": {
+    "BOTH": 142,
+    "OVERCONSTRAINED": 135,
+    "UNDERCONSTRAINED": 157
+  },
+  "movedPaths": 434,
+  "originalCommands": {
+    "bitwidth": 4,
+    "labels": [
+      "correct",
+      "over",
+      "under"
+    ],
+    "scope": 3,
+    "temporalSteps": [
+      1,
+      10
+    ],
+    "traceModes": {
+      "static": 56886,
+      "temporal": 4712
+    }
+  },
+  "outputs": {
+    "corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "directional.jsonl.gz": "9d6e492bafb0d685e7527c033d6e824b4afd899078f914bbc9993012b30a4a23"
+  },
+  "prompt": "AlloyStudio reviewed descriptions. All 181 associated oracle bodies match the paired source payloads, including whitespace.",
+  "rows": 61598,
+  "status": {
+    "BOTH": 21857,
+    "CORRECT": 18778,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "studioCheckout": "286e4ecbf8ed22d991068f7ca2e5f1e3258f7818",
+  "verifiedSourceHashes": 61598
+}

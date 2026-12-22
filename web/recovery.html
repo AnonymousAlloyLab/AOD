@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery by question · AOD</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/recovery.css">
+<script type="module" src="/recovery.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="row brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163442"/><g fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m14 9-8 9 8 9" stroke="white"/><path d="M20 9h9v9m0-9L16 22" stroke="#62dfb3"/></g></svg><b>AOD</b><span>Output-directed debugging</span></div>
+  <a href="/" id="back">← Explore instances</a>
+</header>
+<main class="report">
+  <div class="row spread wrap">
+    <div><p class="overline">ACGN v3.8 · Oracle experiment</p><h1>Recovery by question</h1></div>
+    <select id="cohort" aria-label="Scored submissions">
+      <option value="full">All 42,820 incorrect submissions</option>
+      <option value="archive">2,236 archived repairs</option>
+    </select>
+  </div>
+  <p id="scoring"></p>
+  <div class="row spread wrap chartNav">
+    <div id="legend" class="row wrap"></div>
+    <div id="rounds" role="group" aria-label="Follow-up budget"></div>
+  </div>
+  <p id="reportStatus" role="status">Loading recorded results…</p>
+  <div id="charts"></div>
+  <section class="card paired" hidden>
+    <div class="row spread wrap"><h2 id="pairTitle"></h2><a id="csv" download>↓ Download comparison CSV</a></div>
+    <p class="small">Gained and lost count individual submissions that changed outcome between the two mutation menus.</p>
+    <div class="scrollTable"><table>
+      <thead><tr><th>Measure</th><th>Both</th><th>Gained</th><th>Lost</th><th>Change</th></tr></thead>
+      <tbody id="transitions"></tbody>
+    </table></div>
+  </section>
+  <section class="notes">
+    <h2>How to read the curves</h2>
+    <p>Q0 uses the supplied pair. Q1–Q8 allow up to eight informative questions answered by the reference predicate. Each menu asks its own questions. When a dialogue ends, its result carries forward. Empty pools receive zero credit.</p>
+    <p>Original AOD includes frequent same-task formulas. Local mutations change one or two operator sites. Expanded mutations retain those proposals and add source edits inspired by AlloyStudio. Both mutation menus exclude peer formulas.</p>
+    <p>Source recovery requires every survivor to match the target on the specified measure. Bounded semantics requires agreement with the oracle at the recorded scope, integer width and temporal settings. Unresolved checks receive no semantic credit.</p>
+  </section>
+</main>
+</body>
+</html>

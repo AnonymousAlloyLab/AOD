@@ -1,0 +1,12 @@
+{
+  "submissions": 42820,
+  "generated": 1052957,
+  "evaluated": 1052957,
+  "oracleLabels": 1138597,
+  "excludedUnknown": 2483,
+  "withUnknown": 914,
+  "apiSampleMatches": 183,
+  "dialoguesSha256": "e95d381e4647728199e05e1797a09faadb10e246b6e101130c3cf70686795e93",
+  "checkerSha256": "5d6b77500c498fb9bf3a84591b56ead7aac166638c4ed38651869e847a2fe7f1",
+  "evidence": "Regenerated the ordered banks from the corpus, excluded both starting examples and checked each bank digest. Live sample traces match the frozen file."
+}

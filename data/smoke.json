@@ -1,0 +1,46 @@
+{
+  "tasks": 181,
+  "control_families": 17,
+  "revised_settings": 10,
+  "revised_ids": [
+    3291,
+    3329,
+    7176,
+    28254,
+    44018,
+    52513,
+    52655,
+    55749,
+    58227,
+    61312
+  ],
+  "cases": 208,
+  "passed": 208,
+  "questions": 5046,
+  "with_split": 201,
+  "zero_survivors": 0,
+  "without_split": 7,
+  "no_survivors": [],
+  "one_survivor": [],
+  "no_initial_split": [
+    7390,
+    7470,
+    12308,
+    22608,
+    26629,
+    53613,
+    59725
+  ],
+  "solver_fallback": {
+    "7390": "different",
+    "7470": "split",
+    "12308": "split",
+    "22608": "equivalent",
+    "26629": "equivalent",
+    "53613": "equivalent",
+    "59725": "equivalent"
+  },
+  "scoredTargets": 191,
+  "unscoredControls": 17,
+  "failures": {}
+}

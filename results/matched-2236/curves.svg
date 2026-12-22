@@ -1,0 +1,598 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="976" viewBox="0 0 1180 976" role="img" aria-labelledby="title desc">
+  <title id="title">Repair recovery on the same submissions</title>
+  <desc id="desc">All four measures require the archived repair in the candidate menu. Semantic recovery also requires agreement within bounds. Original experiment, exact edit out of 2,236 cases from Q0 through Q8. 40, 116, 341, 482, 648, 769, 787, 798, 799. Original experiment, edit locations out of 2,236 cases from Q0 through Q8. 83, 165, 393, 513, 661, 782, 804, 813, 814. Original experiment, edit count out of 2,236 cases from Q0 through Q8. 101, 181, 435, 573, 744, 875, 901, 909, 910. Original experiment, bounded semantic recovery out of 2,236 cases from Q0 through Q8. 109, 253, 655, 1046, 1585, 2045, 2153, 2179, 2188. AOD, exact edit out of 2,236 cases from Q0 through Q8. 0, 0, 2, 8, 14, 14, 14, 14, 14. AOD, edit locations out of 2,236 cases from Q0 through Q8. 0, 1, 7, 12, 18, 18, 18, 18, 18. AOD, edit count out of 2,236 cases from Q0 through Q8. 0, 1, 7, 12, 18, 18, 18, 18, 18. AOD, bounded semantic recovery out of 2,236 cases from Q0 through Q8. 13, 407, 1522, 1904, 2010, 2025, 2026, 2026, 2026. AOD without peer formulas, exact edit out of 2,236 cases from Q0 through Q8. 43, 153, 647, 1233, 1411, 1425, 1426, 1426, 1426. AOD without peer formulas, edit locations out of 2,236 cases from Q0 through Q8. 92, 191, 723, 1284, 1430, 1439, 1439, 1439, 1439. AOD without peer formulas, edit count out of 2,236 cases from Q0 through Q8. 105, 244, 877, 1384, 1511, 1518, 1518, 1518, 1518. AOD without peer formulas, bounded semantic recovery out of 2,236 cases from Q0 through Q8. 48, 185, 925, 1702, 1903, 1918, 1919, 1919, 1919.</desc>
+  <rect width="1180" height="976" fill="white" />
+  <g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+    <text x="42" y="50" fill="#173443" font-size="33" font-weight="bold" text-anchor="start">Repair recovery on the same submissions</text>
+    <text x="1138" y="48" fill="#516773" font-size="17" font-weight="bold" text-anchor="end">2,236 paired cases   /   Archived operator edits</text>
+    <text x="42" y="85" fill="#516773" font-size="18" font-weight="normal" text-anchor="start">Q0 uses each experiment’s starting pair. Later rounds allow up to eight follow-ups. Completed results carry forward.</text>
+    <line x1="42" x2="82" y1="123" y2="123" stroke="#205994" stroke-width="3" />
+    <g transform="translate(62 123.00)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+    </g>
+    <text x="95" y="129" fill="#205994" font-size="18" font-weight="bold" text-anchor="start">Original experiment</text>
+    <line x1="335" x2="375" y1="123" y2="123" stroke="#AF4A0A" stroke-width="3" />
+    <g transform="translate(355 123.00)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+    </g>
+    <text x="388" y="129" fill="#AF4A0A" font-size="18" font-weight="bold" text-anchor="start">AOD</text>
+    <line x1="485" x2="525" y1="123" y2="123" stroke="#007664" stroke-width="3" />
+    <g transform="translate(505 123.00)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+    </g>
+    <text x="538" y="129" fill="#007664" font-size="18" font-weight="bold" text-anchor="start">AOD without peer formulas</text>
+    <line x1="42" x2="1138" y1="151" y2="151" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="190" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Exact edit</text>
+    <text x="86" y="385" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="380" y2="380" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="346" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">20%</text>
+    <line x1="97" x2="553" y1="341" y2="341" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="307" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">40%</text>
+    <line x1="97" x2="553" y1="302" y2="302" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="268" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">60%</text>
+    <line x1="97" x2="553" y1="263" y2="263" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="229" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">80%</text>
+    <line x1="97" x2="553" y1="224" y2="224" stroke="#D8E3E7" stroke-width="1" />
+    <text x="97" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="154" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="211" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="268" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="325" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="382" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="439" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="496" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="553" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="97,376.51 154,369.88 211,350.26 268,337.97 325,323.49 382,312.94 439,311.37 496,310.41 553,310.32" stroke="#205994" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(97 376.51)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q0 · 40 of 2,236 (1.79%)</title>
+    </g>
+    <g transform="translate(154 369.88)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q1 · 116 of 2,236 (5.19%)</title>
+    </g>
+    <g transform="translate(211 350.26)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q2 · 341 of 2,236 (15.25%)</title>
+    </g>
+    <g transform="translate(268 337.97)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q3 · 482 of 2,236 (21.56%)</title>
+    </g>
+    <g transform="translate(325 323.49)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q4 · 648 of 2,236 (28.98%)</title>
+    </g>
+    <g transform="translate(382 312.94)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q5 · 769 of 2,236 (34.39%)</title>
+    </g>
+    <g transform="translate(439 311.37)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q6 · 787 of 2,236 (35.20%)</title>
+    </g>
+    <g transform="translate(496 310.41)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q7 · 798 of 2,236 (35.69%)</title>
+    </g>
+    <g transform="translate(553 310.32)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q8 · 799 of 2,236 (35.73%)</title>
+    </g>
+    <polyline points="97,380.00 154,380.00 211,379.83 268,379.30 325,378.78 382,378.78 439,378.78 496,378.78 553,378.78" stroke="#AF4A0A" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(97 380.00)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q0 · 0 of 2,236 (0.00%)</title>
+    </g>
+    <g transform="translate(154 380.00)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q1 · 0 of 2,236 (0.00%)</title>
+    </g>
+    <g transform="translate(211 379.83)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q2 · 2 of 2,236 (0.09%)</title>
+    </g>
+    <g transform="translate(268 379.30)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q3 · 8 of 2,236 (0.36%)</title>
+    </g>
+    <g transform="translate(325 378.78)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q4 · 14 of 2,236 (0.63%)</title>
+    </g>
+    <g transform="translate(382 378.78)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q5 · 14 of 2,236 (0.63%)</title>
+    </g>
+    <g transform="translate(439 378.78)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q6 · 14 of 2,236 (0.63%)</title>
+    </g>
+    <g transform="translate(496 378.78)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q7 · 14 of 2,236 (0.63%)</title>
+    </g>
+    <g transform="translate(553 378.78)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q8 · 14 of 2,236 (0.63%)</title>
+    </g>
+    <polyline points="97,376.25 154,366.66 211,323.58 268,272.47 325,256.95 382,255.73 439,255.64 496,255.64 553,255.64" stroke="#007664" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(97 376.25)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q0 · 43 of 2,236 (1.92%)</title>
+    </g>
+    <g transform="translate(154 366.66)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q1 · 153 of 2,236 (6.84%)</title>
+    </g>
+    <g transform="translate(211 323.58)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q2 · 647 of 2,236 (28.94%)</title>
+    </g>
+    <g transform="translate(268 272.47)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q3 · 1,233 of 2,236 (55.14%)</title>
+    </g>
+    <g transform="translate(325 256.95)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q4 · 1,411 of 2,236 (63.10%)</title>
+    </g>
+    <g transform="translate(382 255.73)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q5 · 1,425 of 2,236 (63.73%)</title>
+    </g>
+    <g transform="translate(439 255.64)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q6 · 1,426 of 2,236 (63.77%)</title>
+    </g>
+    <g transform="translate(496 255.64)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q7 · 1,426 of 2,236 (63.77%)</title>
+    </g>
+    <g transform="translate(553 255.64)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q8 · 1,426 of 2,236 (63.77%)</title>
+    </g>
+    <text x="612" y="190" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Edit locations</text>
+    <text x="656" y="385" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="380" y2="380" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="346" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">20%</text>
+    <line x1="667" x2="1123" y1="341" y2="341" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="307" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">40%</text>
+    <line x1="667" x2="1123" y1="302" y2="302" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="268" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">60%</text>
+    <line x1="667" x2="1123" y1="263" y2="263" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="229" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">80%</text>
+    <line x1="667" x2="1123" y1="224" y2="224" stroke="#D8E3E7" stroke-width="1" />
+    <text x="667" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="724" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="781" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="838" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="895" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="952" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="1009" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="1066" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="1123" y="406" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="667,372.76 724,365.61 781,345.73 838,335.26 895,322.35 952,311.80 1009,309.88 1066,309.10 1123,309.01" stroke="#205994" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(667 372.76)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q0 · 83 of 2,236 (3.71%)</title>
+    </g>
+    <g transform="translate(724 365.61)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q1 · 165 of 2,236 (7.38%)</title>
+    </g>
+    <g transform="translate(781 345.73)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q2 · 393 of 2,236 (17.58%)</title>
+    </g>
+    <g transform="translate(838 335.26)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q3 · 513 of 2,236 (22.94%)</title>
+    </g>
+    <g transform="translate(895 322.35)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q4 · 661 of 2,236 (29.56%)</title>
+    </g>
+    <g transform="translate(952 311.80)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q5 · 782 of 2,236 (34.97%)</title>
+    </g>
+    <g transform="translate(1009 309.88)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q6 · 804 of 2,236 (35.96%)</title>
+    </g>
+    <g transform="translate(1066 309.10)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q7 · 813 of 2,236 (36.36%)</title>
+    </g>
+    <g transform="translate(1123 309.01)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q8 · 814 of 2,236 (36.40%)</title>
+    </g>
+    <polyline points="667,380.00 724,379.91 781,379.39 838,378.95 895,378.43 952,378.43 1009,378.43 1066,378.43 1123,378.43" stroke="#AF4A0A" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(667 380.00)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q0 · 0 of 2,236 (0.00%)</title>
+    </g>
+    <g transform="translate(724 379.91)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q1 · 1 of 2,236 (0.04%)</title>
+    </g>
+    <g transform="translate(781 379.39)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q2 · 7 of 2,236 (0.31%)</title>
+    </g>
+    <g transform="translate(838 378.95)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q3 · 12 of 2,236 (0.54%)</title>
+    </g>
+    <g transform="translate(895 378.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q4 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(952 378.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q5 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(1009 378.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q6 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(1066 378.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q7 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(1123 378.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q8 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <polyline points="667,371.98 724,363.34 781,316.95 838,268.02 895,255.29 952,254.51 1009,254.51 1066,254.51 1123,254.51" stroke="#007664" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(667 371.98)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q0 · 92 of 2,236 (4.11%)</title>
+    </g>
+    <g transform="translate(724 363.34)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q1 · 191 of 2,236 (8.54%)</title>
+    </g>
+    <g transform="translate(781 316.95)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q2 · 723 of 2,236 (32.33%)</title>
+    </g>
+    <g transform="translate(838 268.02)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q3 · 1,284 of 2,236 (57.42%)</title>
+    </g>
+    <g transform="translate(895 255.29)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q4 · 1,430 of 2,236 (63.95%)</title>
+    </g>
+    <g transform="translate(952 254.51)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q5 · 1,439 of 2,236 (64.36%)</title>
+    </g>
+    <g transform="translate(1009 254.51)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q6 · 1,439 of 2,236 (64.36%)</title>
+    </g>
+    <g transform="translate(1066 254.51)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q7 · 1,439 of 2,236 (64.36%)</title>
+    </g>
+    <g transform="translate(1123 254.51)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q8 · 1,439 of 2,236 (64.36%)</title>
+    </g>
+    <text x="42" y="449" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Edit count</text>
+    <text x="86" y="644" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="97" x2="553" y1="639" y2="639" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="605" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">20%</text>
+    <line x1="97" x2="553" y1="600" y2="600" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="566" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">40%</text>
+    <line x1="97" x2="553" y1="561" y2="561" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="527" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">60%</text>
+    <line x1="97" x2="553" y1="522" y2="522" stroke="#D8E3E7" stroke-width="1" />
+    <text x="86" y="488" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">80%</text>
+    <line x1="97" x2="553" y1="483" y2="483" stroke="#D8E3E7" stroke-width="1" />
+    <text x="97" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="154" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="211" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="268" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="325" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="382" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="439" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="496" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="553" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="97,630.19 154,623.22 211,601.06 268,589.03 325,574.12 382,562.69 439,560.42 496,559.73 553,559.64" stroke="#205994" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(97 630.19)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q0 · 101 of 2,236 (4.52%)</title>
+    </g>
+    <g transform="translate(154 623.22)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q1 · 181 of 2,236 (8.09%)</title>
+    </g>
+    <g transform="translate(211 601.06)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q2 · 435 of 2,236 (19.45%)</title>
+    </g>
+    <g transform="translate(268 589.03)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q3 · 573 of 2,236 (25.63%)</title>
+    </g>
+    <g transform="translate(325 574.12)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q4 · 744 of 2,236 (33.27%)</title>
+    </g>
+    <g transform="translate(382 562.69)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q5 · 875 of 2,236 (39.13%)</title>
+    </g>
+    <g transform="translate(439 560.42)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q6 · 901 of 2,236 (40.30%)</title>
+    </g>
+    <g transform="translate(496 559.73)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q7 · 909 of 2,236 (40.65%)</title>
+    </g>
+    <g transform="translate(553 559.64)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q8 · 910 of 2,236 (40.70%)</title>
+    </g>
+    <polyline points="97,639.00 154,638.91 211,638.39 268,637.95 325,637.43 382,637.43 439,637.43 496,637.43 553,637.43" stroke="#AF4A0A" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(97 639.00)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q0 · 0 of 2,236 (0.00%)</title>
+    </g>
+    <g transform="translate(154 638.91)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q1 · 1 of 2,236 (0.04%)</title>
+    </g>
+    <g transform="translate(211 638.39)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q2 · 7 of 2,236 (0.31%)</title>
+    </g>
+    <g transform="translate(268 637.95)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q3 · 12 of 2,236 (0.54%)</title>
+    </g>
+    <g transform="translate(325 637.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q4 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(382 637.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q5 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(439 637.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q6 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(496 637.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q7 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <g transform="translate(553 637.43)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q8 · 18 of 2,236 (0.81%)</title>
+    </g>
+    <polyline points="97,629.84 154,617.72 211,562.52 268,518.30 325,507.23 382,506.62 439,506.62 496,506.62 553,506.62" stroke="#007664" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(97 629.84)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q0 · 105 of 2,236 (4.70%)</title>
+    </g>
+    <g transform="translate(154 617.72)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q1 · 244 of 2,236 (10.91%)</title>
+    </g>
+    <g transform="translate(211 562.52)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q2 · 877 of 2,236 (39.22%)</title>
+    </g>
+    <g transform="translate(268 518.30)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q3 · 1,384 of 2,236 (61.90%)</title>
+    </g>
+    <g transform="translate(325 507.23)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q4 · 1,511 of 2,236 (67.58%)</title>
+    </g>
+    <g transform="translate(382 506.62)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q5 · 1,518 of 2,236 (67.89%)</title>
+    </g>
+    <g transform="translate(439 506.62)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q6 · 1,518 of 2,236 (67.89%)</title>
+    </g>
+    <g transform="translate(496 506.62)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q7 · 1,518 of 2,236 (67.89%)</title>
+    </g>
+    <g transform="translate(553 506.62)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q8 · 1,518 of 2,236 (67.89%)</title>
+    </g>
+    <text x="612" y="449" fill="#173443" font-size="22" font-weight="bold" text-anchor="start">Bounded semantic recovery</text>
+    <text x="656" y="644" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">0%</text>
+    <line x1="667" x2="1123" y1="639" y2="639" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="605" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">25%</text>
+    <line x1="667" x2="1123" y1="600" y2="600" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="566" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">50%</text>
+    <line x1="667" x2="1123" y1="561" y2="561" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="527" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">75%</text>
+    <line x1="667" x2="1123" y1="522" y2="522" stroke="#D8E3E7" stroke-width="1" />
+    <text x="656" y="488" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">100%</text>
+    <line x1="667" x2="1123" y1="483" y2="483" stroke="#D8E3E7" stroke-width="1" />
+    <text x="667" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q0</text>
+    <text x="724" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q1</text>
+    <text x="781" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q2</text>
+    <text x="838" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q3</text>
+    <text x="895" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q4</text>
+    <text x="952" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q5</text>
+    <text x="1009" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q6</text>
+    <text x="1066" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q7</text>
+    <text x="1123" y="665" fill="#516773" font-size="15" font-weight="normal" text-anchor="middle">Q8</text>
+    <polyline points="667,631.40 724,621.35 781,593.30 838,566.02 895,528.42 952,496.33 1009,488.79 1066,486.98 1123,486.35" stroke="#205994" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(667 631.40)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q0 · 109 of 2,236 (4.87%)</title>
+    </g>
+    <g transform="translate(724 621.35)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q1 · 253 of 2,236 (11.31%)</title>
+    </g>
+    <g transform="translate(781 593.30)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q2 · 655 of 2,236 (29.29%)</title>
+    </g>
+    <g transform="translate(838 566.02)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q3 · 1,046 of 2,236 (46.78%)</title>
+    </g>
+    <g transform="translate(895 528.42)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q4 · 1,585 of 2,236 (70.89%)</title>
+    </g>
+    <g transform="translate(952 496.33)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q5 · 2,045 of 2,236 (91.46%)</title>
+    </g>
+    <g transform="translate(1009 488.79)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q6 · 2,153 of 2,236 (96.29%)</title>
+    </g>
+    <g transform="translate(1066 486.98)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q7 · 2,179 of 2,236 (97.45%)</title>
+    </g>
+    <g transform="translate(1123 486.35)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+      <title>Original experiment · Q8 · 2,188 of 2,236 (97.85%)</title>
+    </g>
+    <polyline points="667,638.09 724,610.60 781,532.81 838,506.16 895,498.77 952,497.72 1009,497.65 1066,497.65 1123,497.65" stroke="#AF4A0A" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(667 638.09)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q0 · 13 of 2,236 (0.58%)</title>
+    </g>
+    <g transform="translate(724 610.60)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q1 · 407 of 2,236 (18.20%)</title>
+    </g>
+    <g transform="translate(781 532.81)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q2 · 1,522 of 2,236 (68.07%)</title>
+    </g>
+    <g transform="translate(838 506.16)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q3 · 1,904 of 2,236 (85.15%)</title>
+    </g>
+    <g transform="translate(895 498.77)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q4 · 2,010 of 2,236 (89.89%)</title>
+    </g>
+    <g transform="translate(952 497.72)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q5 · 2,025 of 2,236 (90.56%)</title>
+    </g>
+    <g transform="translate(1009 497.65)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q6 · 2,026 of 2,236 (90.61%)</title>
+    </g>
+    <g transform="translate(1066 497.65)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q7 · 2,026 of 2,236 (90.61%)</title>
+    </g>
+    <g transform="translate(1123 497.65)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+      <title>AOD · Q8 · 2,026 of 2,236 (90.61%)</title>
+    </g>
+    <polyline points="667,635.65 724,626.09 781,574.47 838,520.26 895,506.23 952,505.19 1009,505.12 1066,505.12 1123,505.12" stroke="#007664" fill="none" stroke-width="3" stroke-linejoin="round" />
+    <g transform="translate(667 635.65)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q0 · 48 of 2,236 (2.15%)</title>
+    </g>
+    <g transform="translate(724 626.09)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q1 · 185 of 2,236 (8.27%)</title>
+    </g>
+    <g transform="translate(781 574.47)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q2 · 925 of 2,236 (41.37%)</title>
+    </g>
+    <g transform="translate(838 520.26)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q3 · 1,702 of 2,236 (76.12%)</title>
+    </g>
+    <g transform="translate(895 506.23)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q4 · 1,903 of 2,236 (85.11%)</title>
+    </g>
+    <g transform="translate(952 505.19)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q5 · 1,918 of 2,236 (85.78%)</title>
+    </g>
+    <g transform="translate(1009 505.12)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q6 · 1,919 of 2,236 (85.82%)</title>
+    </g>
+    <g transform="translate(1066 505.12)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q7 · 1,919 of 2,236 (85.82%)</title>
+    </g>
+    <g transform="translate(1123 505.12)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+      <title>AOD without peer formulas · Q8 · 1,919 of 2,236 (85.82%)</title>
+    </g>
+    <line x1="42" x2="1138" y1="694" y2="694" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="727" fill="#173443" font-size="18" font-weight="bold" text-anchor="start">Recovery at Q8</text>
+    <text x="525" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Exact edit</text>
+    <text x="729" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Locations</text>
+    <text x="933" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Count</text>
+    <text x="1138" y="727" fill="#173443" font-size="17" font-weight="bold" text-anchor="end">Semantic</text>
+    <line x1="42" x2="1138" y1="742" y2="742" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 768.00)" fill="#205994" stroke="white" stroke-width="1.3">
+      <circle r="5" />
+    </g>
+    <text x="67" y="774" fill="#205994" font-size="17" font-weight="bold" text-anchor="start">Original experiment</text>
+    <text x="525" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">35.73%</text>
+    <text x="525" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">799 cases</text>
+    <text x="729" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">36.40%</text>
+    <text x="729" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">814 cases</text>
+    <text x="933" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">40.70%</text>
+    <text x="933" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">910 cases</text>
+    <text x="1137" y="766" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">97.85%</text>
+    <text x="1137" y="785" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2,188 cases</text>
+    <line x1="42" x2="1138" y1="800" y2="800" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 826.00)" fill="#AF4A0A" stroke="white" stroke-width="1.3">
+      <path d="M0 -6 L6 0 0 6 -6 0Z" />
+    </g>
+    <text x="67" y="832" fill="#AF4A0A" font-size="17" font-weight="bold" text-anchor="start">AOD</text>
+    <text x="525" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.63%</text>
+    <text x="525" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">14 cases</text>
+    <text x="729" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.81%</text>
+    <text x="729" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">18 cases</text>
+    <text x="933" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">0.81%</text>
+    <text x="933" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">18 cases</text>
+    <text x="1137" y="824" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">90.61%</text>
+    <text x="1137" y="843" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">2,026 cases</text>
+    <line x1="42" x2="1138" y1="858" y2="858" stroke="#D8E3E7" stroke-width="1" />
+    <g transform="translate(49 884.00)" fill="#007664" stroke="white" stroke-width="1.3">
+      <rect x="-4.5" y="-4.5" width="9" height="9" />
+    </g>
+    <text x="67" y="890" fill="#007664" font-size="17" font-weight="bold" text-anchor="start">AOD without peer formulas</text>
+    <text x="525" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">63.77%</text>
+    <text x="525" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1,426 cases</text>
+    <text x="729" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">64.36%</text>
+    <text x="729" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1,439 cases</text>
+    <text x="933" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">67.89%</text>
+    <text x="933" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1,518 cases</text>
+    <text x="1137" y="882" fill="#173443" font-size="18" font-weight="bold" text-anchor="end">85.82%</text>
+    <text x="1137" y="901" fill="#516773" font-size="15" font-weight="normal" text-anchor="end">1,919 cases</text>
+    <line x1="42" x2="1138" y1="919" y2="919" stroke="#D8E3E7" stroke-width="1" />
+    <text x="42" y="951" fill="#516773" font-size="16" font-weight="normal" text-anchor="start">All four measures require the archived repair in the candidate menu. Semantic recovery also requires agreement within bounds.</text>
+  </g>
+</svg>

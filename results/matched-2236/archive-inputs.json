@@ -1,0 +1,39 @@
+{
+  "archive": {
+    "unknown/build.py": "f0b49a27d425fea2f6bcab747ae5fcaab940da33fb11297bbd6cd4602d808b8f",
+    "multi/menu.py": "36307b1c34af711d0ff80b6aa5f54aa2fdbcb2ccb10257a42dd8ac537ffa8de2",
+    "full2095/grammar.py": "f7d5cf2700a9655e82e8103af30132b9ae3fe42edb80450d4f8e60cc355eeb9f",
+    "full2095/prepare.py": "a1731e7f5048c8fee751143008c32bb14f90a0329b08f9d22b18fdf51a667031",
+    "full2095/twin.py": "6c5d7d81369b1f108987d843b0da4a0982bd3af647377e518a3198eaf4f7f2bd",
+    "full2095/results.py": "7ed5b1a58b92aef5bfbf5d25dbf9c2847351a8fdfb70ff4e808313bdcdf5414e",
+    "unknown/data/evidence.zip": "84de00937f0d00a54fdaaad208214c443ba81caad6b70bdfc781db0e9b072cef",
+    "unknown/data/submissions.csv": "53e04bd5fa1b5d44e9b5d35ec186beb94f080809da8fcfcb827bf89b9ff20ea0",
+    "edit_locations/data/submissions.csv": "49c3d1d1a4b1b54d8a1e6454bd475703107e0d57a175cef6c6fc9c0beef2d055",
+    "study/data/crosswalk.csv.gz": "0401cfc1157d7dec62882007cd9f5e810a1d45326907be5da5100bd6b50ec6c4"
+  },
+  "aod": {
+    "tools/import_archive_pools.py": "30a98f839e7048445bc07bfb6a61271a3d8479f5b4ef18e71c37b55f273668ed",
+    "engine.py": "b2523dc782aff5d3a46025a245a9eb0e60e684bc81430a468fd116d47437432f",
+    "study.py": "9d2f04996f1a212dde0452a5b078a3a7359cc4fb3b1e3057a0d14c5c8a6d89c6",
+    "recovery.py": "0a61cd685c02548f80d5abf021a08f87efdf6033d869bc70168d4ef55b656cc4",
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/study.json.gz": "cfc04f6c98c5c0f6c73261c106467427d8f5e6556723530e19c9b079736456ee",
+    "data/targets.json.gz": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f",
+    "data/examples.jsonl.gz": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9"
+  },
+  "submissions": 2236,
+  "groups": 1028,
+  "sources": 1022,
+  "totals": {
+    "coveredGroups": 991,
+    "groupAnswers": 3528,
+    "covered": 2188,
+    "primaryAvailable": 212,
+    "initialPairSame": 8,
+    "envSame": 1279,
+    "oracleSame": 2141
+  },
+  "sha256": "4b4f9ecc2a15a71eb14bdeba906ad81db6971cba39e60b37af53ad790ddaeb95",
+  "evidence": "Reconstructed the historical typed operator menus, starting votes, audited splits and terminal verdicts. Verified every per-submission metric against edit_locations. No new Alloy solves.",
+  "initialPairSame": "Same ordered concrete endpoints with tuple order normalized. Atom identities, frame order and loop indices retained."
+}

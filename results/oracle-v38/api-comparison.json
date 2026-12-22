@@ -1,0 +1,1659 @@
+{
+  "cases": 183,
+  "tasks": 181,
+  "pairVotes": 26664,
+  "bankVotes": 79666,
+  "bankLabels": 4421,
+  "solverLabels": 16,
+  "discrepancies": 0,
+  "sample": "First incorrect submission per task plus 6, 25030, 52568 and 59861.",
+  "casesById": {
+    "1": {
+      "task": "classroom_fol/inv12",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 375,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "11881a332954ab69a897fc6ffd7db4cf99e89033b80c92e86273cb218f078597"
+    },
+    "2": {
+      "task": "classroom_fol/inv9",
+      "preFilter": 81,
+      "pairVotes": 162,
+      "bankVotes": 504,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "d296dc5011923bb3d5779d7de5e8bee9a2736a245ba86d667315753e2b371a4a"
+    },
+    "3": {
+      "task": "classroom_fol/inv14",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 125,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "5be4e3784e5bae71371fa9640cbfe77053544bfc42c7104bedb221f702e6d340"
+    },
+    "5": {
+      "task": "classroom_fol/inv11",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 575,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "74ce734f26b5bc8e3f1a3b38fc9fa1f2ed312660d62798f0e6f2f6e13637db62"
+    },
+    "6": {
+      "task": "classroom_fol/inv14",
+      "preFilter": 75,
+      "pairVotes": 150,
+      "bankVotes": 400,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "186cdd8268e96ca475d3b67c8b1b899c21814bb5e0026e69d47b4da47f6add90"
+    },
+    "7": {
+      "task": "classroom_fol/inv5",
+      "preFilter": 67,
+      "pairVotes": 134,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "c391794feca5544c650d50f55ed94b5da9c0af992b44e280f5917fe129d8e9cd"
+    },
+    "13": {
+      "task": "classroom_fol/inv15",
+      "preFilter": 81,
+      "pairVotes": 162,
+      "bankVotes": 350,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "95f98d4829531a511adaf4035707b4c19403c210ed2f54818976ff495a126166"
+    },
+    "18": {
+      "task": "classroom_fol/inv4",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 552,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "107b5a9626f646986b7957411a7b4e7d0233c51d47352bab7039490aba542340"
+    },
+    "24": {
+      "task": "classroom_fol/inv10",
+      "preFilter": 68,
+      "pairVotes": 136,
+      "bankVotes": 528,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "b271e028e277d8ac5191d2625d43e20289c49cb14abd9c6606526b61b523464c"
+    },
+    "25": {
+      "task": "classroom_fol/inv13",
+      "preFilter": 67,
+      "pairVotes": 134,
+      "bankVotes": 546,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "d58401c28d5f8ec3fbabf21fa4a5c2d97a0dd897d4402620c3e954b96b7e342e"
+    },
+    "39": {
+      "task": "classroom_fol/inv7",
+      "preFilter": 67,
+      "pairVotes": 134,
+      "bankVotes": 576,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "c5bff4e8c623fbf3a95d6de87ee7920b694a70a78bde2a82e13f882deff7f5da"
+    },
+    "48": {
+      "task": "classroom_fol/inv6",
+      "preFilter": 67,
+      "pairVotes": 134,
+      "bankVotes": 504,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "3a5e46270f2f02cb965258b44a05a5366ebe99573e110eb01ffb5203447d2304"
+    },
+    "67": {
+      "task": "classroom_fol/inv3",
+      "preFilter": 53,
+      "pairVotes": 106,
+      "bankVotes": 360,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "0702bfe4090208f988c7ea10b97a5fa665d036a6b19666fbeb3b70aea44c5f70"
+    },
+    "72": {
+      "task": "classroom_fol/inv2",
+      "preFilter": 68,
+      "pairVotes": 136,
+      "bankVotes": 650,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "0e1105030f9fcb9e8be8665801ff59abc99efbff7b4ec45f2c84b403d6e70b07"
+    },
+    "104": {
+      "task": "classroom_fol/inv8",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 456,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "ae6fcc5f9d5a32dafddfb6eea20339084aadbb52e0da74c65332e315ea839838"
+    },
+    "515": {
+      "task": "classroom_fol/inv1",
+      "preFilter": 66,
+      "pairVotes": 132,
+      "bankVotes": 500,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "c7f810bc56aed2dfaddc5411c19b0298d774da8a21a9fbbc091a896890711dbd"
+    },
+    "4004": {
+      "task": "classroom_rl/inv15",
+      "preFilter": 83,
+      "pairVotes": 166,
+      "bankVotes": 400,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "fc1d57a618b7999c0ff95af57d46f949e7d59db7cc2ecab8410896e304227699"
+    },
+    "4005": {
+      "task": "classroom_rl/inv14",
+      "preFilter": 75,
+      "pairVotes": 150,
+      "bankVotes": 338,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "b9c7ffc80c6d18adebe501438351b25370e9f2e9bc12ad769bcb411859604756"
+    },
+    "4006": {
+      "task": "classroom_rl/inv4",
+      "preFilter": 65,
+      "pairVotes": 130,
+      "bankVotes": 552,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "8499432c374409443eead1de8eef67f79c01d514f041c2b558619721e09d141b"
+    },
+    "4008": {
+      "task": "classroom_rl/inv13",
+      "preFilter": 68,
+      "pairVotes": 136,
+      "bankVotes": 494,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "2079687adc9510117ba9e4c1b50dcdd232c1e6db65e5c7bd8b08c848a57ec597"
+    },
+    "4009": {
+      "task": "classroom_rl/inv12",
+      "preFilter": 54,
+      "pairVotes": 108,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "3b1a2c8259a813b37ed3587c04bd12594276696bb8d958991d1016a669c0a19b"
+    },
+    "4013": {
+      "task": "classroom_rl/inv5",
+      "preFilter": 77,
+      "pairVotes": 154,
+      "bankVotes": 408,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "143badd2a4a306a90fd2fc99d1ce63e94a3bca5bbe241c1df52000ac1db73c0f"
+    },
+    "4014": {
+      "task": "classroom_rl/inv11",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 525,
+      "bankLabels": 25,
+      "solverLabels": 1,
+      "evidenceSha256": "0da46247499b50c96cc000985c5ef70508876d1d416c55f1a4676c88cf69372a"
+    },
+    "4015": {
+      "task": "classroom_rl/inv9",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 520,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "5a61eb3861b4f227d42c0dfedd60ad016ca983c00ed4a3dbd37fd40e7efa49d0"
+    },
+    "4016": {
+      "task": "classroom_rl/inv10",
+      "preFilter": 59,
+      "pairVotes": 118,
+      "bankVotes": 288,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "dc71383f81a182e720048ae902891e8e9c9d4812007d5284239d7858c396cec2"
+    },
+    "4017": {
+      "task": "classroom_rl/inv6",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "7fbb51fd75ead21e3f1e810ab11ded84a9cb08c19cb75f20c1a8da2d21e9a480"
+    },
+    "4019": {
+      "task": "classroom_rl/inv3",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "e263798514f21595f3ae7dd7a0705c1327252951272bd2343115c9d16aaf4331"
+    },
+    "4020": {
+      "task": "classroom_rl/inv7",
+      "preFilter": 77,
+      "pairVotes": 154,
+      "bankVotes": 528,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "08f004662eb9c2aa1ed8cbe0321d2043a790b887fe89265c88341f46ab9821ae"
+    },
+    "4032": {
+      "task": "classroom_rl/inv8",
+      "preFilter": 57,
+      "pairVotes": 114,
+      "bankVotes": 192,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "104fa748d565cf39a0f42606be4b49782438562955f161cfb93a801cbe9a57e4"
+    },
+    "4041": {
+      "task": "classroom_rl/inv2",
+      "preFilter": 50,
+      "pairVotes": 100,
+      "bankVotes": 350,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "216196bcc3a499dd7d1292e7176a4e3d31edebb79dd92a3def90f39b1f163269"
+    },
+    "4259": {
+      "task": "classroom_rl/inv1",
+      "preFilter": 49,
+      "pairVotes": 98,
+      "bankVotes": 336,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "38361ee9369a2d19d1a16531792e21eb078c02f525a568841918253abbfed005"
+    },
+    "7387": {
+      "task": "coursesNew/inv9",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 225,
+      "bankLabels": 25,
+      "solverLabels": 1,
+      "evidenceSha256": "07ee77cb2b0629226e7665cd20f518a5fef0dbbf5b208ef505ed7292beae4f28"
+    },
+    "7388": {
+      "task": "coursesNew/inv8",
+      "preFilter": 89,
+      "pairVotes": 178,
+      "bankVotes": 400,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "7af463b7be201bca69e4a838ce858c3fc159deb53ba1fed898da5b8206539cbb"
+    },
+    "7390": {
+      "task": "coursesNew/inv6",
+      "preFilter": 78,
+      "pairVotes": 156,
+      "bankVotes": 240,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "5d461b1a9d527305d83d4bf88db0c914ce350c9753164627850bb1dbcd5ebf92"
+    },
+    "7392": {
+      "task": "coursesNew/inv5",
+      "preFilter": 75,
+      "pairVotes": 150,
+      "bankVotes": 450,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "a904adaeb4c54203431d25558457da099840aff99c79f206991d9eca0136c8e3"
+    },
+    "7394": {
+      "task": "coursesNew/inv7",
+      "preFilter": 77,
+      "pairVotes": 154,
+      "bankVotes": 216,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "78cc7bdeaddf5c1dfe6b4e0c0e488e34e28d850ac0b05f99e521b631c70140e0"
+    },
+    "7397": {
+      "task": "coursesNew/inv14",
+      "preFilter": 77,
+      "pairVotes": 154,
+      "bankVotes": 120,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "86750ee4beab053f4238704cfe9ddfbbac05e212924308a09954a3f75bd48664"
+    },
+    "7399": {
+      "task": "coursesNew/inv13",
+      "preFilter": 77,
+      "pairVotes": 154,
+      "bankVotes": 120,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "f8f5216545d0b048d525509f184f04f81567800d2dcb79cbf51d34b94545bd5a"
+    },
+    "7400": {
+      "task": "coursesNew/inv11",
+      "preFilter": 69,
+      "pairVotes": 138,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "8f876d44e24a7745a5b622503b453da7f00d595eff91aca61a025ba4702ecd95"
+    },
+    "7413": {
+      "task": "coursesNew/inv4",
+      "preFilter": 82,
+      "pairVotes": 164,
+      "bankVotes": 456,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "49ebade03273b1246679790f372dab82ce6e496ea0691d0d140e8a56eb05c7a0"
+    },
+    "7417": {
+      "task": "coursesNew/inv10",
+      "preFilter": 85,
+      "pairVotes": 170,
+      "bankVotes": 520,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "a9e5cdb2c24329eb7d8bd5824ed901003eace723c51158b34307ba320cef41ef"
+    },
+    "7427": {
+      "task": "coursesNew/inv1",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 575,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "0204b8a652f2e26156def552dd463882671372e7b7e09ce12f817e98521d6840"
+    },
+    "7443": {
+      "task": "coursesNew/inv12",
+      "preFilter": 81,
+      "pairVotes": 162,
+      "bankVotes": 525,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "a75c4d292db8297e7b9a2f6b8174a80b01948d6926c97bb860eec56e3df5892e"
+    },
+    "7469": {
+      "task": "coursesNew/inv3",
+      "preFilter": 82,
+      "pairVotes": 164,
+      "bankVotes": 858,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "8adc36e1892325ef27f045a1a3fe11e845f4ffeeef624ca2cdb9a0b03d9b2851"
+    },
+    "7470": {
+      "task": "coursesNew/inv15",
+      "preFilter": 91,
+      "pairVotes": 182,
+      "bankVotes": 48,
+      "bankLabels": 24,
+      "solverLabels": 1,
+      "evidenceSha256": "d7fe24624cbeeb97b7d3f801585a7d5d7e9f5c513595843105b942e0c1810eb7"
+    },
+    "7473": {
+      "task": "coursesNew/inv2",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 696,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "f2697717b4af549a8ab368877a3f2c18e6c96a8a442af47523a12d4baec93df9"
+    },
+    "12308": {
+      "task": "coursesOld/inv14",
+      "preFilter": 83,
+      "pairVotes": 166,
+      "bankVotes": 52,
+      "bankLabels": 26,
+      "solverLabels": 1,
+      "evidenceSha256": "4c9523823c6e40ccf9f139d853a6b64059d1bb4169b27e27986a2d3d8b9e65c2"
+    },
+    "12311": {
+      "task": "coursesOld/inv6",
+      "preFilter": 83,
+      "pairVotes": 166,
+      "bankVotes": 264,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "882ed30abf97d5fb096021ad5561506c50b9ff0eecd5549431e484f118fbe538"
+    },
+    "12312": {
+      "task": "coursesOld/inv9",
+      "preFilter": 85,
+      "pairVotes": 170,
+      "bankVotes": 175,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "7151c8b09dfb65cd48f48de2013d71c74f0c3445250e6fb8bb5da9979bf02998"
+    },
+    "12314": {
+      "task": "coursesOld/inv8",
+      "preFilter": 72,
+      "pairVotes": 144,
+      "bankVotes": 50,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "d6b485a73f68ab735caa8b72747d49e77cf7923df8f996b2b9e07319ea0e69bc"
+    },
+    "12316": {
+      "task": "coursesOld/inv13",
+      "preFilter": 82,
+      "pairVotes": 164,
+      "bankVotes": 375,
+      "bankLabels": 25,
+      "solverLabels": 1,
+      "evidenceSha256": "5506517d61ee87513579edea29d6220d19d66869fd02cffd8b0a460be79ab2ed"
+    },
+    "12318": {
+      "task": "coursesOld/inv3",
+      "preFilter": 82,
+      "pairVotes": 164,
+      "bankVotes": 700,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "67f6bc069ba8d75892455fb00432eedaaf3e4897875d92107239f8b0badda2ec"
+    },
+    "12321": {
+      "task": "coursesOld/inv5",
+      "preFilter": 85,
+      "pairVotes": 170,
+      "bankVotes": 390,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "32cd2445c5ee40ce442807a3b48e4117f5eacb5407fc2695f19c0ec5ad704a9f"
+    },
+    "12322": {
+      "task": "coursesOld/inv7",
+      "preFilter": 81,
+      "pairVotes": 162,
+      "bankVotes": 208,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "0786ff9e90690956e2d0e608ef707cb4cc551ae5afe125edb052f46a45bf0662"
+    },
+    "12323": {
+      "task": "coursesOld/inv1",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "af67c85197a88184a20a010ae1d5f0b6fba6eddefc210a09d30e8be26f1a9cfb"
+    },
+    "12335": {
+      "task": "coursesOld/inv4",
+      "preFilter": 89,
+      "pairVotes": 178,
+      "bankVotes": 550,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "4fa12982ba4492cc7066ebf5406e869aeef5314094bc14b5998fec8942e2b844"
+    },
+    "12351": {
+      "task": "coursesOld/inv2",
+      "preFilter": 80,
+      "pairVotes": 160,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "ff22188e40d4ac0faf6cc5095186f3c2e09ae31db19510019f55d4b3e0d8cc1d"
+    },
+    "12369": {
+      "task": "coursesOld/inv10",
+      "preFilter": 70,
+      "pairVotes": 140,
+      "bankVotes": 504,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "cd27385f74fb8abd9276a958da3c5d2f10bd81732c9b1bb7038c9bc11af36390"
+    },
+    "12373": {
+      "task": "coursesOld/inv15",
+      "preFilter": 76,
+      "pairVotes": 152,
+      "bankVotes": 125,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "78e3ec3be5f482ef1f38a75d7b9487f7fe651d99190cc911fdbd56dcd6ed3263"
+    },
+    "12376": {
+      "task": "coursesOld/inv12",
+      "preFilter": 76,
+      "pairVotes": 152,
+      "bankVotes": 208,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "5ceed69a902e88f834276cdc6dc8a235f30d1d636480de6fee2c729cba9ae997"
+    },
+    "12389": {
+      "task": "coursesOld/inv11",
+      "preFilter": 69,
+      "pairVotes": 138,
+      "bankVotes": 250,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "59674e7255e5071f78659b8008d970c15ae77cc0d01f558b5e7abc626c7074ec"
+    },
+    "21796": {
+      "task": "cv_v1/inv4",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 150,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "93a77bb8a9ebee85da62349e60ed31d6b5f32e7d13f9236e8b3b4578377ac27e"
+    },
+    "21798": {
+      "task": "cv_v1/inv3",
+      "preFilter": 83,
+      "pairVotes": 166,
+      "bankVotes": 288,
+      "bankLabels": 24,
+      "solverLabels": 1,
+      "evidenceSha256": "8db852d8031035c0588e062daa669fd612d07d8a0601d10a6bc1f6d7d17d548a"
+    },
+    "21801": {
+      "task": "cv_v1/inv2",
+      "preFilter": 76,
+      "pairVotes": 152,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "af06efc24ec84f6ba6123d7564c45d92dda1a2e685b32a14c39b98a368d0c8dc"
+    },
+    "21819": {
+      "task": "cv_v1/inv1",
+      "preFilter": 74,
+      "pairVotes": 148,
+      "bankVotes": 360,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "00557d93f4030db9fd885f8555b72464aaeaf5596be4f4e5680d7a4325e5c471"
+    },
+    "22604": {
+      "task": "cv_v2/inv4",
+      "preFilter": 74,
+      "pairVotes": 148,
+      "bankVotes": 325,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "4527814ce66ebd0934892f81fee59dc8b1af6ca43d546cdced386046ec33f46e"
+    },
+    "22605": {
+      "task": "cv_v2/inv1",
+      "preFilter": 59,
+      "pairVotes": 118,
+      "bankVotes": 200,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "f925d37756090a6a540e8371c95d5d5f30cb3ca9ef836f85dfe4da52f643f81a"
+    },
+    "22608": {
+      "task": "cv_v2/inv3",
+      "preFilter": 73,
+      "pairVotes": 146,
+      "bankVotes": 96,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "2edeb2beeea9937d8930c3352faf14c64ee11821f26704d8f880fa7d0e4ff210"
+    },
+    "22616": {
+      "task": "cv_v2/inv2",
+      "preFilter": 79,
+      "pairVotes": 158,
+      "bankVotes": 400,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "58ce501f259139622c9f1aaed4d7d12c8a8faeb4734af38699f6a745c710eeb4"
+    },
+    "22877": {
+      "task": "graphs/inv2",
+      "preFilter": 47,
+      "pairVotes": 94,
+      "bankVotes": 231,
+      "bankLabels": 21,
+      "solverLabels": 0,
+      "evidenceSha256": "eb83883e6c2d8b9e9d5dde0b3c047f8d0fd593f4b83c7f55767fa8b0131da7ff"
+    },
+    "22878": {
+      "task": "graphs/inv6",
+      "preFilter": 37,
+      "pairVotes": 74,
+      "bankVotes": 336,
+      "bankLabels": 16,
+      "solverLabels": 0,
+      "evidenceSha256": "953abd662a1f1517f5f07101aff2d5df8076ffd82934d99d5d806ffa0b15643c"
+    },
+    "22879": {
+      "task": "graphs/inv3",
+      "preFilter": 48,
+      "pairVotes": 96,
+      "bankVotes": 432,
+      "bankLabels": 18,
+      "solverLabels": 0,
+      "evidenceSha256": "a72a7cbd891f5ae83fa4140b9f6883ad6845c309d74023f7fe20d4345d84b182"
+    },
+    "22881": {
+      "task": "graphs/inv4",
+      "preFilter": 52,
+      "pairVotes": 104,
+      "bankVotes": 525,
+      "bankLabels": 21,
+      "solverLabels": 0,
+      "evidenceSha256": "c3e85a8f2dacb46240ce593d2acd8b83c048f8730291436f101640d2c8b8823e"
+    },
+    "22882": {
+      "task": "graphs/inv7",
+      "preFilter": 53,
+      "pairVotes": 106,
+      "bankVotes": 390,
+      "bankLabels": 15,
+      "solverLabels": 0,
+      "evidenceSha256": "00718f7d577945f6b4e4ceb0b9640b7d7edb3bd9289a776aef471d1d844822c4"
+    },
+    "22883": {
+      "task": "graphs/inv1",
+      "preFilter": 49,
+      "pairVotes": 98,
+      "bankVotes": 567,
+      "bankLabels": 21,
+      "solverLabels": 0,
+      "evidenceSha256": "6142aff151bb775ebb63bb0d1f26c1df4b8e70f4a6cd63b18956792f8349fa85"
+    },
+    "22896": {
+      "task": "graphs/inv8",
+      "preFilter": 59,
+      "pairVotes": 118,
+      "bankVotes": 418,
+      "bankLabels": 19,
+      "solverLabels": 0,
+      "evidenceSha256": "ea86a2d04223506183c0b8fc0fa4d30b86336f4a2f203da62f94220d2e9f0825"
+    },
+    "22956": {
+      "task": "graphs/inv5",
+      "preFilter": 46,
+      "pairVotes": 92,
+      "bankVotes": 459,
+      "bankLabels": 17,
+      "solverLabels": 0,
+      "evidenceSha256": "f00777f2cd7f01f11be2f5cf8dadc149f2a3d76f7fdaee3101957f9323326f2d"
+    },
+    "25029": {
+      "task": "lts/inv6",
+      "preFilter": 57,
+      "pairVotes": 114,
+      "bankVotes": 336,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "d7312d8aedf36aef24203adcdb8b251b15467b83543049185861b2caf5a725a9"
+    },
+    "25030": {
+      "task": "lts/inv4",
+      "preFilter": 56,
+      "pairVotes": 112,
+      "bankVotes": 336,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "454d0cc1872e573ee730e3feee3bee99174312d745faf1c7f6524e3df3dfcbf4"
+    },
+    "25031": {
+      "task": "lts/inv7",
+      "preFilter": 55,
+      "pairVotes": 110,
+      "bankVotes": 144,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "464e423f6945dbb490ef00825b0759c3d23fc667887133a1c9dda7730c551626"
+    },
+    "25032": {
+      "task": "lts/inv1",
+      "preFilter": 45,
+      "pairVotes": 90,
+      "bankVotes": 168,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "aae5610ba07f58f7f9f8d763d09b8ea5620a0c931c8ce6d0435d83c4f2bd8c14"
+    },
+    "25034": {
+      "task": "lts/inv3",
+      "preFilter": 45,
+      "pairVotes": 90,
+      "bankVotes": 275,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "0d2f0e7419b8df3a4522154506e6cdd7954e4b364606fa715767d3f35b1027b2"
+    },
+    "25035": {
+      "task": "lts/inv5",
+      "preFilter": 57,
+      "pairVotes": 114,
+      "bankVotes": 168,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "2daadd24ea709940f5a5d4604ad6eeeeaec498786a077bf9a91636e2b154589d"
+    },
+    "25067": {
+      "task": "lts/inv2",
+      "preFilter": 29,
+      "pairVotes": 58,
+      "bankVotes": 100,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "c04fe2518c086343703d3af3a585c9e6df85107e53d5b92d6e259b1553baaeb5"
+    },
+    "26545": {
+      "task": "productionLineNew/inv9",
+      "preFilter": 104,
+      "pairVotes": 208,
+      "bankVotes": 494,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "fb6bdc0c19d4fcf5217905592c5e50cbdc8678ad2eecf8e5e1914fcf9e658db0"
+    },
+    "26547": {
+      "task": "productionLineNew/inv2",
+      "preFilter": 104,
+      "pairVotes": 208,
+      "bankVotes": 350,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "2fee4d0ffbd08e40ce7023c48a7f1e691e0396560493422e4707613cdcae7f9c"
+    },
+    "26549": {
+      "task": "productionLineNew/inv7",
+      "preFilter": 105,
+      "pairVotes": 210,
+      "bankVotes": 300,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "65bacfb9f381fa22e36ab96def427df2351455f975bf84fcd67c6e65bd77bc90"
+    },
+    "26552": {
+      "task": "productionLineNew/inv3",
+      "preFilter": 109,
+      "pairVotes": 218,
+      "bankVotes": 384,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "aaae6c96dfff302725fbc45b28bd96d45ccf33ee7a35279f327eafca058bea27"
+    },
+    "26553": {
+      "task": "productionLineNew/inv5",
+      "preFilter": 97,
+      "pairVotes": 194,
+      "bankVotes": 552,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "b298340785a592d0cc259fcfc45f1f89efba12cef3a55c7b48158fcaffe51dec"
+    },
+    "26562": {
+      "task": "productionLineNew/inv8",
+      "preFilter": 97,
+      "pairVotes": 194,
+      "bankVotes": 504,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "5483ebed330affa3ee8798d1abb4f641bb9871bdb6153d1c87da0acd38d4c511"
+    },
+    "26564": {
+      "task": "productionLineNew/inv10",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 375,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "e57941077d2795c0341d54a00a797d7062ab1e0bb3093e3f66d25ca6a532a2ba"
+    },
+    "26565": {
+      "task": "productionLineNew/inv6",
+      "preFilter": 102,
+      "pairVotes": 204,
+      "bankVotes": 312,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "97ad5fbab42da8e45b34e77342d9bcbf1d0ab8d2ec38781f08575cfac8442242"
+    },
+    "26566": {
+      "task": "productionLineNew/inv4",
+      "preFilter": 108,
+      "pairVotes": 216,
+      "bankVotes": 850,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "5609e10acdbdb392836be37d08b338bb2bb09f4db48ab9f77d0839a8b51457fc"
+    },
+    "26629": {
+      "task": "productionLineNew/inv1",
+      "preFilter": 97,
+      "pairVotes": 194,
+      "bankVotes": 360,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "789a3e1a70a1e30327a2f875054b9bae641b3b3be8715e9fc18df008edbb005b"
+    },
+    "28771": {
+      "task": "productionLine_v1/inv1",
+      "preFilter": 51,
+      "pairVotes": 102,
+      "bankVotes": 192,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "1de5bed5e9b666d7c7d2c27f719ea724c7977af7a69e4719801103a8c3fd5e13"
+    },
+    "28772": {
+      "task": "productionLine_v1/inv4",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 208,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "92f697986f9d759feedab3ffdbf55f9343c51dedd5508cfe030336fcd2123f1a"
+    },
+    "28776": {
+      "task": "productionLine_v1/inv3",
+      "preFilter": 59,
+      "pairVotes": 118,
+      "bankVotes": 504,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "a5764ea5b8ec40219afc7e1b544a7b9038d6d3a25548ce7aeed997018ba34455"
+    },
+    "28777": {
+      "task": "productionLine_v1/inv2",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 375,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "c524ac32fbc9b99d84489314a8b328a177f55fda8039903a5683abfbf63f6b58"
+    },
+    "29276": {
+      "task": "productionLine_v2/inv10",
+      "preFilter": 100,
+      "pairVotes": 200,
+      "bankVotes": 375,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "c3371756bd07a86c0ca06ed03830a1f4f44f27f38c51ebd6a7526eb9c31fe691"
+    },
+    "29277": {
+      "task": "productionLine_v2/inv9",
+      "preFilter": 111,
+      "pairVotes": 222,
+      "bankVotes": 750,
+      "bankLabels": 25,
+      "solverLabels": 1,
+      "evidenceSha256": "31c85d0c742e70a452b66a808a6fbd141a6dedd7fe603031fd50e26225624a0c"
+    },
+    "29279": {
+      "task": "productionLine_v2/inv4",
+      "preFilter": 97,
+      "pairVotes": 194,
+      "bankVotes": 450,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "26a08f93be8fb524410d3ab73bc566a2cfeb1f4e4464427f715608a34fa34b6d"
+    },
+    "29285": {
+      "task": "productionLine_v2/inv7",
+      "preFilter": 106,
+      "pairVotes": 212,
+      "bankVotes": 546,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "3bdef4c5acd0a6def0dfdb6ddbf6d3a3c5bfa0e15ae1f8dc80b0f00ae6883d50"
+    },
+    "29289": {
+      "task": "productionLine_v2/inv3",
+      "preFilter": 97,
+      "pairVotes": 194,
+      "bankVotes": 500,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "e848648cb5b5d71d627b5047e44f23ba424dc69f46c762a55c9a0e4f67d5d637"
+    },
+    "29290": {
+      "task": "productionLine_v2/inv2",
+      "preFilter": 94,
+      "pairVotes": 188,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "50d625d9ccf11f2d117ae7f9b3b676fe80829791130c973c983a5bcb9b60b686"
+    },
+    "29292": {
+      "task": "productionLine_v2/inv8",
+      "preFilter": 96,
+      "pairVotes": 192,
+      "bankVotes": 288,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "e42f730712b18eed8f8a3a4437e777de07a6727c892cefd4707a6875cc1839dd"
+    },
+    "29300": {
+      "task": "productionLine_v2/inv6",
+      "preFilter": 105,
+      "pairVotes": 210,
+      "bankVotes": 350,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "b7dd9687bb9f9f8780e6f1483409c67b45c9159d265dc568e2f02a67dd878f91"
+    },
+    "29302": {
+      "task": "productionLine_v2/inv1",
+      "preFilter": 88,
+      "pairVotes": 176,
+      "bankVotes": 475,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "90431f3d002731461bfeddf316c95719b52285f16e75967cadf519017678ffe0"
+    },
+    "29317": {
+      "task": "productionLine_v2/inv5",
+      "preFilter": 101,
+      "pairVotes": 202,
+      "bankVotes": 250,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "90936abe27d71a233cadb004b1a9611de62c821d19cc9850a18077a782b50264"
+    },
+    "32645": {
+      "task": "socialMedia/inv1",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 546,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "fc8f02831be50b25eba7b533a130724d03d3bdbb15f243ca2d5c6a57fc80fefa"
+    },
+    "32646": {
+      "task": "socialMedia/inv4",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 416,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "6557f8ea7580b12f42757b28dc3742ffd809c42ea10f827b0366b9751edf2341"
+    },
+    "32647": {
+      "task": "socialMedia/inv5",
+      "preFilter": 82,
+      "pairVotes": 164,
+      "bankVotes": 225,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "d69b80767fd25c91b052d178c1df6bc0d15cb3b87f38c1b5e1987f39b0d2aa2b"
+    },
+    "32650": {
+      "task": "socialMedia/inv7",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 676,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "a68622e97e18a85b25447d83f3713388f6e63ba2454cba7ccf72349673f9efe2"
+    },
+    "32652": {
+      "task": "socialMedia/inv3",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 416,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "10c83baaf788a2485d203ffc37ece69032d61b37992d2694630c021afb1cd36c"
+    },
+    "32662": {
+      "task": "socialMedia/inv8",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 390,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "bfbaa4c075dbaafc805212e857bc9cb609e4fa79ec7621caf9cc4d1db1608751"
+    },
+    "32671": {
+      "task": "socialMedia/inv6",
+      "preFilter": 87,
+      "pairVotes": 174,
+      "bankVotes": 754,
+      "bankLabels": 26,
+      "solverLabels": 2,
+      "evidenceSha256": "8e28746e89d60b64e0814d1ed350e0fe8a48592c357bec2f30b7c91cbb6dd459"
+    },
+    "32672": {
+      "task": "socialMedia/inv2",
+      "preFilter": 95,
+      "pairVotes": 190,
+      "bankVotes": 858,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "a3899a38b4523febda3d94af97eb3fef6e6e2e3f8d3a683bc5f0ea256702891f"
+    },
+    "46645": {
+      "task": "trainStationNew/inv6",
+      "preFilter": 70,
+      "pairVotes": 140,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "0609d05350341898c86d34dccb40e0fbf5456680fbaaa83e16f11dafae27a654"
+    },
+    "46646": {
+      "task": "trainStationNew/inv5",
+      "preFilter": 90,
+      "pairVotes": 180,
+      "bankVotes": 432,
+      "bankLabels": 24,
+      "solverLabels": 1,
+      "evidenceSha256": "8ece6d91e1fc3a0ba3dc5707ca483bbc67d4f95c79bfa7795a1c2ffe5f13abbb"
+    },
+    "46647": {
+      "task": "trainStationNew/inv1",
+      "preFilter": 80,
+      "pairVotes": 160,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "f2d6752b552a24cbf3ee4d8c6bfc3c6a236de2be7bd5b35ad7abaa40d7b9eabd"
+    },
+    "46648": {
+      "task": "trainStationNew/inv9",
+      "preFilter": 81,
+      "pairVotes": 162,
+      "bankVotes": 442,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "8c35a730fde05b5b5bad6c871a05acb6afa22b9f1230d401c3dc3eee5f102809"
+    },
+    "46649": {
+      "task": "trainStationNew/inv3",
+      "preFilter": 87,
+      "pairVotes": 174,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "8722897e62031df7a5e537fac0e960172bd398ae179efaf87a4bbbfafc137dbd"
+    },
+    "46651": {
+      "task": "trainStationNew/inv7",
+      "preFilter": 77,
+      "pairVotes": 154,
+      "bankVotes": 780,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "17cd38ed849c905bace84924a963a02ae38d9fb0cdd82ac9a77dad2667f41094"
+    },
+    "46667": {
+      "task": "trainStationNew/inv8",
+      "preFilter": 85,
+      "pairVotes": 170,
+      "bankVotes": 825,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "8d973bb3874d838dbc796388797cda46af9ced7934e1ae6b64a362c51438cd1c"
+    },
+    "46674": {
+      "task": "trainStationNew/inv10",
+      "preFilter": 84,
+      "pairVotes": 168,
+      "bankVotes": 528,
+      "bankLabels": 24,
+      "solverLabels": 1,
+      "evidenceSha256": "6041e07983834305d372ba08517a33349152788f8f7005445725fc7a91f9a37e"
+    },
+    "46682": {
+      "task": "trainStationNew/inv4",
+      "preFilter": 85,
+      "pairVotes": 170,
+      "bankVotes": 672,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "f8aef895cc561273f03027832d3433212e50b1e5a2d961e8c295d3c1cfb8fb87"
+    },
+    "46732": {
+      "task": "trainStationNew/inv2",
+      "preFilter": 74,
+      "pairVotes": 148,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "e08ed9dbf6491f59b739e6e962caa244a6b1cb014af4f4f3d151b0ed12770d95"
+    },
+    "52562": {
+      "task": "trainStationOld/inv5",
+      "preFilter": 85,
+      "pairVotes": 170,
+      "bankVotes": 825,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "c86da9a4c277a7a1c390bb1428ea79b08a858692fa518e8f2ec1578548cf1071"
+    },
+    "52563": {
+      "task": "trainStationOld/inv9",
+      "preFilter": 90,
+      "pairVotes": 180,
+      "bankVotes": 286,
+      "bankLabels": 26,
+      "solverLabels": 0,
+      "evidenceSha256": "9a1b3817db17559336aa927ad848ae408bf9c2fbac5d43de80272a468d6ecd02"
+    },
+    "52564": {
+      "task": "trainStationOld/inv6",
+      "preFilter": 94,
+      "pairVotes": 188,
+      "bankVotes": 768,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "36ee81fbaace1be9cd285057a98d2227788d9a04c41ba307fc4023543a213c8a"
+    },
+    "52566": {
+      "task": "trainStationOld/inv3",
+      "preFilter": 92,
+      "pairVotes": 184,
+      "bankVotes": 975,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "d6a97ffdb2291a411fe3b8d547ba1f7778f2896c7e830ccbbd89534e46248d32"
+    },
+    "52568": {
+      "task": "trainStationOld/inv7",
+      "preFilter": 89,
+      "pairVotes": 178,
+      "bankVotes": 850,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "17813f0c056a413a5983725fc06d8af42a19b38256d0d63c5d532003c0e3454b"
+    },
+    "52570": {
+      "task": "trainStationOld/inv8",
+      "preFilter": 90,
+      "pairVotes": 180,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 1,
+      "evidenceSha256": "e5c0dc5d48300028578fc1f4523533af4df67bfa364b699e5e891cf44123cfc9"
+    },
+    "52572": {
+      "task": "trainStationOld/inv1",
+      "preFilter": 81,
+      "pairVotes": 162,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "9a63e26a04fadbd46aec075740494c11fd226edcd6f8e60e242bb1aca20d4de1"
+    },
+    "52573": {
+      "task": "trainStationOld/inv15",
+      "preFilter": 94,
+      "pairVotes": 188,
+      "bankVotes": 336,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "60b6c2e91eb40b6e95e54676a3fe8b4614dd3cc8e6191a330b1d74e5fcd5bc74"
+    },
+    "52577": {
+      "task": "trainStationOld/inv13",
+      "preFilter": 84,
+      "pairVotes": 168,
+      "bankVotes": 576,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "813ba91d2ec37a4e39440a2414e23a4536dd9185b3a1e9027420f93b97bf9059"
+    },
+    "52582": {
+      "task": "trainStationOld/inv2",
+      "preFilter": 94,
+      "pairVotes": 188,
+      "bankVotes": 744,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "5c6305718249227bb5dc751bb9f377e1cfb8b725a7f04e29da8827cf3255c225"
+    },
+    "52583": {
+      "task": "trainStationOld/inv4",
+      "preFilter": 88,
+      "pairVotes": 176,
+      "bankVotes": 984,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "c5426180ed61dd0807e13a82385be147ce92309bac9dce9c1b9329be84eca93d"
+    },
+    "52599": {
+      "task": "trainStationOld/inv16",
+      "preFilter": 74,
+      "pairVotes": 148,
+      "bankVotes": 600,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "2abca383c677186c2adc5ec0f2b2038a99112c3cdb1a3c2194a9df532de4a366"
+    },
+    "52623": {
+      "task": "trainStationOld/inv14",
+      "preFilter": 89,
+      "pairVotes": 178,
+      "bankVotes": 576,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "06f352b94439b639d4469d89c5c580ff05a57ca4ad79b9052fee94457e4d5ae8"
+    },
+    "52684": {
+      "task": "trainStationOld/inv17",
+      "preFilter": 83,
+      "pairVotes": 166,
+      "bankVotes": 384,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "6ee7223c8d1c6ee7f7f59e3afcafdd14133192465d892732e92fd46dabf92b9f"
+    },
+    "53046": {
+      "task": "trainStationOld/inv11",
+      "preFilter": 86,
+      "pairVotes": 172,
+      "bankVotes": 408,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "e4f795b6204c0e6e3bb4801c870bbe26e813940663f0962eebc6b5f8d043ebb0"
+    },
+    "53062": {
+      "task": "trainStationOld/inv10",
+      "preFilter": 74,
+      "pairVotes": 148,
+      "bankVotes": 288,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "3c1670dc6303864e97e69028a75b89a8096f6b233b26fb6db5bc26b7b9806c21"
+    },
+    "53438": {
+      "task": "trash_fol/inv6",
+      "preFilter": 51,
+      "pairVotes": 102,
+      "bankVotes": 625,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "d19547f717204226b49198548191819a4ef52fb2a1b40ce35ea06f2b2a2027e1"
+    },
+    "53439": {
+      "task": "trash_fol/inv5",
+      "preFilter": 68,
+      "pairVotes": 136,
+      "bankVotes": 594,
+      "bankLabels": 22,
+      "solverLabels": 0,
+      "evidenceSha256": "6f40ed6754abb279f55977e0a280c6300f88ef1ba29882d17e5458d289a37a26"
+    },
+    "53440": {
+      "task": "trash_fol/inv1",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 600,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "5aefb650ba7404d3fde422e3e25ac4f96b34d58bba168103b7096f33c2a78c17"
+    },
+    "53442": {
+      "task": "trash_fol/inv4",
+      "preFilter": 35,
+      "pairVotes": 70,
+      "bankVotes": 312,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "d00bc42a9bc28dcfc83fcb23f19657a104455189ffd7a3c566124241d202f7ad"
+    },
+    "53443": {
+      "task": "trash_fol/inv9",
+      "preFilter": 53,
+      "pairVotes": 106,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "be4035bf643578afda356b8024caa6493e904182a2aac58cf0c93556c2b15d7a"
+    },
+    "53447": {
+      "task": "trash_fol/inv10",
+      "preFilter": 51,
+      "pairVotes": 102,
+      "bankVotes": 437,
+      "bankLabels": 19,
+      "solverLabels": 0,
+      "evidenceSha256": "c59778d4d770d451934a98aecc5f1ffa066d55076a8744eaaadf51bd0d1e95d7"
+    },
+    "53452": {
+      "task": "trash_fol/inv7",
+      "preFilter": 53,
+      "pairVotes": 106,
+      "bankVotes": 418,
+      "bankLabels": 22,
+      "solverLabels": 0,
+      "evidenceSha256": "ff6620fa9efc8176ecd42efc9141bd09287557e8da493794881df976c064913c"
+    },
+    "53458": {
+      "task": "trash_fol/inv2",
+      "preFilter": 52,
+      "pairVotes": 104,
+      "bankVotes": 437,
+      "bankLabels": 23,
+      "solverLabels": 0,
+      "evidenceSha256": "9773e841a09351874c252fe42d88ed6c7a0be915b81071837761428dd02d0184"
+    },
+    "53613": {
+      "task": "trash_fol/inv8",
+      "preFilter": 54,
+      "pairVotes": 108,
+      "bankVotes": 342,
+      "bankLabels": 18,
+      "solverLabels": 0,
+      "evidenceSha256": "3b0993554fa103bcade32fdd3be9ba3996fff74e2b7e9fbaa5294445ed8d61cb"
+    },
+    "53709": {
+      "task": "trash_fol/inv3",
+      "preFilter": 50,
+      "pairVotes": 100,
+      "bankVotes": 594,
+      "bankLabels": 22,
+      "solverLabels": 0,
+      "evidenceSha256": "89988fd2ce28a778eefc9bbf1a11b1032058b9e9302f16d48485f9177a918352"
+    },
+    "55803": {
+      "task": "trash_ltl/inv12",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 300,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "5616d9dfdbc745f30f5e8ea3db1e0ded82919fe41d9f25410590c91fd016252d"
+    },
+    "55804": {
+      "task": "trash_ltl/inv6",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "d05f750ebf7c357f36ca41a0cf966e1bbcc1846a657f8a0e8491468fbafdd54d"
+    },
+    "55807": {
+      "task": "trash_ltl/inv8",
+      "preFilter": 59,
+      "pairVotes": 118,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "f9db5589c5e67ceecc7c0c31b14a03ce6f3460c7e09010c0c4da8288a7c6211d"
+    },
+    "55808": {
+      "task": "trash_ltl/inv9",
+      "preFilter": 57,
+      "pairVotes": 114,
+      "bankVotes": 425,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "0bd0b4d82dd8ee9a8e446a04e44a47b375efb871f82bb032f7d03b1b8e61e9b0"
+    },
+    "55809": {
+      "task": "trash_ltl/inv16",
+      "preFilter": 57,
+      "pairVotes": 114,
+      "bankVotes": 408,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "559fc33352843a25846c127a3bab0e55c7f20e079b3c0098fbe241ff90228a68"
+    },
+    "55812": {
+      "task": "trash_ltl/inv19",
+      "preFilter": 70,
+      "pairVotes": 140,
+      "bankVotes": 168,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "818b689e49442f3c16b95dbed37662a73feea6417a49d80472ff033c2478ffa1"
+    },
+    "55813": {
+      "task": "trash_ltl/inv18",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 325,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "e942805556c55c7ab6bc8e1020ef166d8f3dfb8cb26eb6d4a499d1b3bc8a3c49"
+    },
+    "55816": {
+      "task": "trash_ltl/inv4",
+      "preFilter": 56,
+      "pairVotes": 112,
+      "bankVotes": 696,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "f803b96a6ce7981db27dd1fb0be5d387993d1eb7d7f05ab024f54dfe5571cc28"
+    },
+    "55819": {
+      "task": "trash_ltl/inv20",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 625,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "a4e68176afd04088e35665452d056d5d8df6b72c610bc6caa7a86fb52f485431"
+    },
+    "55820": {
+      "task": "trash_ltl/inv2",
+      "preFilter": 32,
+      "pairVotes": 64,
+      "bankVotes": 312,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "b36e6e6c1cefc26b339cad0f522e1cd22fc915f1cc8d59337d6915f10deadcab"
+    },
+    "55823": {
+      "task": "trash_ltl/inv11",
+      "preFilter": 67,
+      "pairVotes": 134,
+      "bankVotes": 575,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "4182d09646d4139c2108f580d13b9d441831a642ad90d27a33c0663aa646a28c"
+    },
+    "55825": {
+      "task": "trash_ltl/inv17",
+      "preFilter": 70,
+      "pairVotes": 140,
+      "bankVotes": 400,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "7c105b97b28dc01df1806966a1ce1dda1d726ebbe67b0dc87563d92b073d47b5"
+    },
+    "55827": {
+      "task": "trash_ltl/inv14",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "40bf6ef02261e34481d450473d7c0b5400eff09c8807f1624795add1598000f7"
+    },
+    "55834": {
+      "task": "trash_ltl/inv5",
+      "preFilter": 70,
+      "pairVotes": 140,
+      "bankVotes": 408,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "cfff2b66a44acfa2508eb8dffd27b1f81094a263c4a57d782d8ebafd4c87eaa5"
+    },
+    "55862": {
+      "task": "trash_ltl/inv10",
+      "preFilter": 71,
+      "pairVotes": 142,
+      "bankVotes": 456,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "259c9fccb2b353942a8772203e5d17b57c679603cb698efe7e47ed8a0dfb8ffa"
+    },
+    "55907": {
+      "task": "trash_ltl/inv15",
+      "preFilter": 70,
+      "pairVotes": 140,
+      "bankVotes": 312,
+      "bankLabels": 24,
+      "solverLabels": 2,
+      "evidenceSha256": "f295161f403a54104ac943d13f4b6d2a88c9bb20efab27b2f86b079ad13b1d76"
+    },
+    "56011": {
+      "task": "trash_ltl/inv13",
+      "preFilter": 69,
+      "pairVotes": 138,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "a8d980ae53a28b42889358138d4854197b9f659aae756c56fcca35e89414831f"
+    },
+    "56109": {
+      "task": "trash_ltl/inv7",
+      "preFilter": 56,
+      "pairVotes": 112,
+      "bankVotes": 624,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "0cb9232b22259c86e41a75312293ecd1a59d1a6a0d0dd41062683b5f69d59efc"
+    },
+    "56476": {
+      "task": "trash_ltl/inv1",
+      "preFilter": 69,
+      "pairVotes": 138,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 2,
+      "evidenceSha256": "28442bd76226ab46a7b50fe99f6d422e88cb65864752be792c9870af5e3ea7b0"
+    },
+    "56976": {
+      "task": "trash_ltl/inv3",
+      "preFilter": 56,
+      "pairVotes": 112,
+      "bankVotes": 192,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "c9a1a882b35af38259aed541985ffb3ce4550ce23f1d44577e6edaee0bbe600b"
+    },
+    "59533": {
+      "task": "trash_rl/inv2",
+      "preFilter": 45,
+      "pairVotes": 90,
+      "bankVotes": 528,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "cf3bf19e110f946e5144b336fdc7a79c42363452d6bf613a79ff5245c46267ce"
+    },
+    "59534": {
+      "task": "trash_rl/inv3",
+      "preFilter": 56,
+      "pairVotes": 112,
+      "bankVotes": 575,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "4d767b1f0543e0e1a669aacb682124b8a1ad275bf4da92bd452ff66c042b618c"
+    },
+    "59535": {
+      "task": "trash_rl/inv7",
+      "preFilter": 60,
+      "pairVotes": 120,
+      "bankVotes": 192,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "ab669f4cb456fce9a263fa2ed7d1c0ee08181c1be817c86158f4664cb047e9fe"
+    },
+    "59537": {
+      "task": "trash_rl/inv6",
+      "preFilter": 45,
+      "pairVotes": 90,
+      "bankVotes": 432,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "58a7d3baa8fd4e46f43b077961b63f834c025be85b556f44eac6ff24774f5fd4"
+    },
+    "59538": {
+      "task": "trash_rl/inv5",
+      "preFilter": 48,
+      "pairVotes": 96,
+      "bankVotes": 408,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "a36dc66715b3cd7838bfda855f6f538fab1efef6313ca0561d63a082ce4044d7"
+    },
+    "59539": {
+      "task": "trash_rl/inv9",
+      "preFilter": 46,
+      "pairVotes": 92,
+      "bankVotes": 300,
+      "bankLabels": 25,
+      "solverLabels": 0,
+      "evidenceSha256": "7862318c964dba50ff7c13d8f9ea75bf23753dc8cbfdbe01bf075242b3f76fc2"
+    },
+    "59542": {
+      "task": "trash_rl/inv4",
+      "preFilter": 37,
+      "pairVotes": 74,
+      "bankVotes": 360,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "8adcaff5dff323e065581c849741861da31b3234fbef3aeebd70d7074aea8989"
+    },
+    "59547": {
+      "task": "trash_rl/inv10",
+      "preFilter": 57,
+      "pairVotes": 114,
+      "bankVotes": 480,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "db31467697958a088b5e888db22a0d6070a2e81b7a0803f6dc80a314fe5f0a1e"
+    },
+    "59640": {
+      "task": "trash_rl/inv1",
+      "preFilter": 30,
+      "pairVotes": 60,
+      "bankVotes": 360,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "8e71ac06a5e95d7f4da4b7e3097e655b83191db68b2817249b1732ec5ffdd62e"
+    },
+    "59725": {
+      "task": "trash_rl/inv8",
+      "preFilter": 37,
+      "pairVotes": 74,
+      "bankVotes": 408,
+      "bankLabels": 24,
+      "solverLabels": 0,
+      "evidenceSha256": "a81ed2af238b3011fa83afe59420fc655a4d0a4763e8979c915f5368c6758b37"
+    },
+    "59861": {
+      "task": "trash_rl/inv3",
+      "preFilter": 15,
+      "pairVotes": 30,
+      "bankVotes": 40,
+      "bankLabels": 8,
+      "solverLabels": 0,
+      "evidenceSha256": "916cd3340d9235475cff3ed071b6395a75ecb7f9f9cf2456e0d145190424828c"
+    }
+  }
+}

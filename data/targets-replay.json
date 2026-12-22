@@ -1,0 +1,595 @@
+{
+  "allByContext": {
+    "ok": 5616,
+    "timeout": 15
+  },
+  "allByPair": {
+    "ok": 1106135,
+    "timeout": 57
+  },
+  "allContexts": 5631,
+  "diagnostics": [
+    {
+      "bitwidth": 4,
+      "pairs": 2,
+      "predicate": "inv9",
+      "primaryCases": [
+        12099,
+        12213
+      ],
+      "referenceIds": [
+        899
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 17,
+      "sourceSha256": "4ab6071a28e9aed7c9a2aaf9733cfb8cc0b948b38c1894ed2821b95abb9704ce",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 2,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        900
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 17,
+      "sourceSha256": "7039176ea0d33b17cd3f7ffea3d4184f2877f4fbb81fcab8e21805251cdec978",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 1,
+      "predicate": "inv8",
+      "primaryCases": [],
+      "referenceIds": [
+        2014
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 17,
+      "sourceSha256": "0fe012b711138eb46e3c3eed1cebdd044b2a3fa7ccb16c5c659d840118c94fe3",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 1,
+      "predicate": "inv8",
+      "primaryCases": [],
+      "referenceIds": [
+        2018
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 17,
+      "sourceSha256": "bb290b601ea0c6021c777690f85b9496d670a08cd40d6dc12abae74290c8cb92",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 1,
+      "predicate": "inv8",
+      "primaryCases": [],
+      "referenceIds": [
+        2026
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 17,
+      "sourceSha256": "50c5e8c98bb013601dfeb69a94b453ea653ef25accd6a1db7b01eb8300c91a71",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [
+        28254,
+        28284,
+        28378,
+        28421,
+        28445
+      ],
+      "referenceIds": [
+        2039
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "2ebfbe5f8bb9e3c04a7584728385a0581700d4304d47ce490862a8f0c96e0628",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2040
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "961926fbcd862e4bbe724af4a0d459a269a1f20880b0e576ad2ac204f8d9d70c",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2041
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "44ceb458b3f3fbe91c713a5fd08870405ffaa4fcde1ecaa2a9b14584810bc22b",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2042
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "43372c6aee1056f0a483bb64b64ee90570ad46cbd22ad57dacdf7d130aa7224f",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2043
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "cead2d8c34b908f44041dcb01b102659a5d72a6d92e2bfe292a4538c82b160b7",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2044
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "9a66e42349f64f2158c1c9a541fefd443d90013833f0edd923d319860238eac7",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2045
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "831aea5062800506f00e37d5af7d8b9449198cf69ad594c67567ce014660f8ac",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2046
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "29058feb7e63514595e04dc222b0a370c6958e8a6b42ec4910fff46c128bbdaf",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2047
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "17fa95e5e986146c3edbdca3749eda664a93983aea6e1e030eae86b5c14f5e42",
+      "time": 0
+    },
+    {
+      "bitwidth": 4,
+      "pairs": 5,
+      "predicate": "inv9",
+      "primaryCases": [],
+      "referenceIds": [
+        2048
+      ],
+      "result": {
+        "status": "timeout"
+      },
+      "scope": 19,
+      "sourceSha256": "ed62e0cfc58f3704d84d87c68c9be8cc61d43ca7a76076f14d22d7b181a6cb2a",
+      "time": 0
+    }
+  ],
+  "endpoints": 85640,
+  "initialSolver": "sat4j",
+  "labels": {
+    "BOTH": 21857,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "minimumPairs": 1106192,
+  "otherTimeoutSeconds": 4,
+  "primaryByContext": {
+    "ok": 439,
+    "timeout": 2
+  },
+  "primaryBySubmission": {
+    "ok": 42813,
+    "timeout": 7
+  },
+  "primaryContexts": 441,
+  "primaryTimeoutSeconds": 30,
+  "retries": [
+    {
+      "attempts": [
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            899
+          ],
+          "scope": 17,
+          "seconds": 60,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            900
+          ],
+          "scope": 17,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2014
+          ],
+          "scope": 17,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2018
+          ],
+          "scope": 17,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2026
+          ],
+          "scope": 17,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2039
+          ],
+          "scope": 19,
+          "seconds": 60,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2040
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2041
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2042
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2043
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2044
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2045
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2046
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2047
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2048
+          ],
+          "scope": 19,
+          "seconds": 9,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            3512
+          ],
+          "scope": 17,
+          "seconds": 9,
+          "status": "ok",
+          "time": 0
+        }
+      ],
+      "solver": "glucose"
+    },
+    {
+      "attempts": [
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            899
+          ],
+          "scope": 17,
+          "seconds": 40,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            900
+          ],
+          "scope": 17,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2014
+          ],
+          "scope": 17,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2018
+          ],
+          "scope": 17,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2026
+          ],
+          "scope": 17,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2039
+          ],
+          "scope": 19,
+          "seconds": 40,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2040
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2041
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2042
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2043
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2044
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2045
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2046
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2047
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        },
+        {
+          "bitwidth": 4,
+          "referenceIds": [
+            2048
+          ],
+          "scope": 19,
+          "seconds": 10,
+          "status": "timeout",
+          "time": 0
+        }
+      ],
+      "solver": "minisat"
+    }
+  ],
+  "sha256": {
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/examples.jsonl.gz": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9",
+    "data/targets.json.gz": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f"
+  },
+  "submissions": 42820,
+  "typecheckedContexts": 5631
+}

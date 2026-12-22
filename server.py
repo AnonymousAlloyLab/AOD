@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Loopback-only server. No network dependencies, user accounts or remote storage."""
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit,parse_qs
+import argparse,csv,json,threading,traceback
+from engine import ROOT,Catalog
+from validate import _FIELD_MULT
+
+FILES={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/editor.css':'editor.css',
+       '/recovery':'recovery.html','/recovery.js':'recovery.js','/recovery.css':'recovery.css',
+       '/app.js':'app.js','/editor.js':'editor.js','/dialogue.js':'dialogue.js',
+       '/diagram.js':'diagram.js','/diagram-edit.js':'diagram-edit.js','/diagram-view.js':'diagram-view.js'}
+
+REPORTS = {'original':'oracle-v38/rates.csv','local':'mutations-v38/rates.csv',
+           'expanded':'studio-v38/rates.csv','changes':'studio-v38/comparison.csv',
+           'historical':'matched-2236/rates.csv','archive':'studio-v38/archive-comparison.csv'}
+
+
+def reports():
+    data = {}
+    for key,name in REPORTS.items():
+        path = ROOT/'results'/name
+        if path.is_file():
+            with path.open(newline='') as src:
+                data[key] = list(csv.DictReader(src))
+    return data
+
+
+def editor_case(case):
+    """Expose declaration limits without changing the shared catalog schema."""
+    schema = case['schema']
+    fields = []
+    for field in schema['fields']:
+        mult = _FIELD_MULT.get(field['name'], 'set')
+        if field['name'] == 'File.link' and (schema['group'] == 'trash_ltl' or field['variable']):
+            mult = 'lone'
+        fields.append(dict(field, mult=mult))
+    return dict(case, schema=dict(schema, fields=fields))
+
+
+class AODServer(ThreadingHTTPServer):
+    def __init__(self,addr):
+        super().__init__(addr,Handler)
+        self.catalog=Catalog()
+        self.catalogs={'aod':self.catalog}
+        self.catalog_lock=threading.Lock()
+
+    def catalog_for(self,mode):
+        # Candidate indices are local to each menu. Never change the shared
+        # default catalog while another request is scoring or checking edits.
+        if mode=='aod':return self.catalog
+        if mode not in ('mutations','studio'):raise ValueError('Unknown repair menu')
+        with self.catalog_lock:
+            if mode not in self.catalogs:
+                from studio_catalog import make_catalog
+                self.catalogs[mode]=make_catalog(self.catalog,mode)
+            return self.catalogs[mode]
+
+class Handler(BaseHTTPRequestHandler):
+    def send(self,body,status=200,kind='application/json'):
+        if not isinstance(body,bytes):body=json.dumps(body,ensure_ascii=False,separators=(',',':')).encode()
+        self.send_response(status)
+        self.send_header('Content-Type',kind+'; charset=utf-8')
+        self.send_header('Content-Length',str(len(body)))
+        self.send_header('Cache-Control','no-store')
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def process(self):
+        cat=self.server.catalog
+        port=self.server.server_port
+        if self.headers.get('Host') not in (f'127.0.0.1:{port}',f'localhost:{port}'):
+            return self.send({'error':'Loopback only'},403)
+        path=urlsplit(self.path)
+        if self.command=='GET':
+            params={k:v[-1] for k,v in parse_qs(path.query).items()}
+            if path.path in FILES:
+                f=ROOT/'web'/FILES[path.path]
+                return self.send(f.read_bytes(),kind={'.html':'text/html','.css':'text/css','.js':'text/javascript'}[f.suffix])
+            if path.path=='/api/reports':
+                return self.send(reports())
+            if path.path=='/api/download' and params.get('report') in REPORTS:
+                report=ROOT/'results'/REPORTS[params['report']]
+                if report.is_file():
+                    return self.send(report.read_bytes(),kind='text/csv')
+            if path.path=='/api/meta':return self.send(cat.meta)
+            if path.path=='/api/case':return self.send(editor_case(cat.case(int(params['id']))))
+            if path.path=='/api/search':
+                return self.send(cat.search(page=max(0,int(params.get('page',0))),**{k:params.get(k,'') for k in
+                        ('q','group','predicate','status','basis')}))
+        if self.command=='POST':
+            if self.headers.get('Origin') not in (None,'http://'+self.headers['Host']) or self.headers.get_content_type()!='application/json':
+                return self.send({'error':'Same-origin JSON required'},403)
+            n=int(self.headers.get('Content-Length',0))
+            if not 0<n<1_000_000:return self.send({'error':'Request too large or empty'},413)
+            obj=json.loads(self.rfile.read(n))
+            if not isinstance(obj,dict):raise ValueError('Expected a JSON object')
+            mode=obj.get('mode','aod')
+            cat=self.server.catalog_for(mode)
+            if path.path=='/api/analyze':
+                result=cat.analyze(obj['id'],json.dumps(obj['edited'],sort_keys=True))
+                return self.send({**result,'mode':mode})
+            if path.path=='/api/review':
+                return self.send(cat.review(obj['id'],obj['instances']))
+            if path.path=='/api/recovery':
+                return self.send(cat.recovery(obj['id'],obj['rounds'],obj.get('proposal')))
+            if path.path=='/api/target':
+                return self.send(cat.targets.detail(cat.case(obj['id']),obj['ref']))
+            if path.path=='/api/check':
+                return self.send(cat.check(obj['id'],obj['indices']))
+        self.send({'error':'Unknown endpoint'},404)
+
+    def do_GET(self):
+        try:self.process()
+        except (BrokenPipeError,ConnectionResetError):return
+        except TimeoutError as e:self.send({'error':str(e)},503)
+        except (ValueError,TypeError,KeyError,IndexError) as e:self.send({'error':str(e)},400)
+        except Exception:
+            traceback.print_exc()
+            self.send({'error':'Could not complete the request. Check the local server log.'},500)
+    do_POST=do_GET
+    def log_message(self,*args):pass
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--port',type=int,default=8791)
+    args=parser.parse_args()
+    with AODServer(('127.0.0.1',args.port)) as server:
+        print(f'Loaded {len(server.catalog.index):,} submissions. Open http://127.0.0.1:{server.server_port}/',flush=True)
+        try:server.serve_forever()
+        except KeyboardInterrupt:pass

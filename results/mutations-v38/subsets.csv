@@ -1,0 +1,5 @@
+menu,cohort,total,primary_available,primary_edits_le_two,exact,exact_pct,locations,locations_pct,count,count_pct,semantic,semantic_pct
+aod,archived,2236,1253,237,3,0.134168,21,0.939177,21,0.939177,2231,99.776386
+aod,remaining,40584,12313,596,237,0.583974,287,0.707175,514,1.266509,33340,82.150601
+mutations,archived,2236,203,237,100,4.472272,101,4.516995,114,5.098390,1992,89.087657
+mutations,remaining,40584,39,596,33,0.081313,54,0.133057,170,0.418884,2366,5.829884

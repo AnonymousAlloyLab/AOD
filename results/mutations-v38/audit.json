@@ -1,0 +1,187 @@
+{
+  "submissions": 42820,
+  "labels": {
+    "BOTH": 21857,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "terminal": {
+    "different": 27012,
+    "equivalent": 4358,
+    "empty": 11449,
+    "split": 1
+  },
+  "questions": {
+    "total": 49032,
+    "bank": 44570,
+    "solver": 4462
+  },
+  "rounds": [
+    {
+      "round": "Q0",
+      "total": 42820,
+      "answered": 42820,
+      "unresolved": 0,
+      "exact": 7,
+      "locations": 18,
+      "count": 50,
+      "semantic": 282,
+      "exact_pct": "0.016348",
+      "locations_pct": "0.042036",
+      "count_pct": "0.116768",
+      "semantic_pct": "0.658571"
+    },
+    {
+      "round": "Q1",
+      "total": 42820,
+      "answered": 26241,
+      "unresolved": 0,
+      "exact": 39,
+      "locations": 69,
+      "count": 176,
+      "semantic": 1723,
+      "exact_pct": "0.091079",
+      "locations_pct": "0.161140",
+      "count_pct": "0.411023",
+      "semantic_pct": "4.023821"
+    },
+    {
+      "round": "Q2",
+      "total": 42820,
+      "answered": 16491,
+      "unresolved": 0,
+      "exact": 111,
+      "locations": 133,
+      "count": 248,
+      "semantic": 3373,
+      "exact_pct": "0.259225",
+      "locations_pct": "0.310603",
+      "count_pct": "0.579169",
+      "semantic_pct": "7.877160"
+    },
+    {
+      "round": "Q3",
+      "total": 42820,
+      "answered": 5414,
+      "unresolved": 0,
+      "exact": 131,
+      "locations": 153,
+      "count": 281,
+      "semantic": 4244,
+      "exact_pct": "0.305932",
+      "locations_pct": "0.357310",
+      "count_pct": "0.656235",
+      "semantic_pct": "9.911256"
+    },
+    {
+      "round": "Q4",
+      "total": 42820,
+      "answered": 797,
+      "unresolved": 0,
+      "exact": 133,
+      "locations": 155,
+      "count": 284,
+      "semantic": 4353,
+      "exact_pct": "0.310603",
+      "locations_pct": "0.361980",
+      "count_pct": "0.663241",
+      "semantic_pct": "10.165810"
+    },
+    {
+      "round": "Q5",
+      "total": 42820,
+      "answered": 78,
+      "unresolved": 0,
+      "exact": 133,
+      "locations": 155,
+      "count": 284,
+      "semantic": 4358,
+      "exact_pct": "0.310603",
+      "locations_pct": "0.361980",
+      "count_pct": "0.663241",
+      "semantic_pct": "10.177487"
+    },
+    {
+      "round": "Q6",
+      "total": 42820,
+      "answered": 8,
+      "unresolved": 0,
+      "exact": 133,
+      "locations": 155,
+      "count": 284,
+      "semantic": 4358,
+      "exact_pct": "0.310603",
+      "locations_pct": "0.361980",
+      "count_pct": "0.663241",
+      "semantic_pct": "10.177487"
+    },
+    {
+      "round": "Q7",
+      "total": 42820,
+      "answered": 2,
+      "unresolved": 0,
+      "exact": 133,
+      "locations": 155,
+      "count": 284,
+      "semantic": 4358,
+      "exact_pct": "0.310603",
+      "locations_pct": "0.361980",
+      "count_pct": "0.663241",
+      "semantic_pct": "10.177487"
+    },
+    {
+      "round": "Q8",
+      "total": 42820,
+      "answered": 1,
+      "unresolved": 0,
+      "exact": 133,
+      "locations": 155,
+      "count": 284,
+      "semantic": 4358,
+      "exact_pct": "0.310603",
+      "locations_pct": "0.361980",
+      "count_pct": "0.663241",
+      "semantic_pct": "10.177487"
+    }
+  ],
+  "sharedWithAOD": {
+    "submissions": 42820,
+    "usable": 1019623,
+    "pairLabels": 85640,
+    "pairVotes": 2039246,
+    "bankLabels": 1052957,
+    "bankVotes": 3411097
+  },
+  "previousMutationRun": {
+    "submissions": 2236,
+    "identicalTraces": 2236,
+    "identicalScores": 2236,
+    "differences": {
+      "traces": {},
+      "scores": {}
+    }
+  },
+  "pairedComparisons": 36,
+  "sha256": {
+    "inputs.json": "98684d5c54da309b96d6411f5a3357231f8c987f20e8eed7183053a7b9e02ac0",
+    "dialogues.jsonl.gz": "c881ab66d0f2ede782290d4eec55b865916bec3dbf8c6819bf38b1a71f80b678",
+    "submissions.csv.gz": "4da746532822a3b67ea76688fa8181d563fc988be9ab8d20852d23d46ce46630",
+    "rates.csv": "64fcbf907f7ee113e55f665a98df59c5440ae82931abe6ba763951c1df0bae31",
+    "comparison.csv": "2652f3c08af7b1b96a0be6efb6504f0d4c0ff4636ef091e7c251882739a1a94a",
+    "oracle-v38/inputs.json": "a8447078620d27bbb86f9db10747b4b0944d75e018901d093c54c08064e82501",
+    "oracle-v38/dialogues.jsonl.gz": "e95d381e4647728199e05e1797a09faadb10e246b6e101130c3cf70686795e93",
+    "oracle-v38/banks.json": "e80ec3fb1039f51a232ec53b33a17aefae88a2851445bcb3a4ece4c6b15a57c6",
+    "oracle-v38/audit.json": "8173d61aedb1d362367ea36c4c033cdcc8b91898928e756ae176b27e7f11e592",
+    "oracle-v38/submissions.csv.gz": "7d75dd20bf10758932fa43ddde0865335706d3ef56569570f1995a41096817e6",
+    "matched-2236/runs.json": "841a377561aa170ae594c69207f8471785b6825a28c7cd43bd1a34ad978fda53",
+    "matched-2236/mutations.jsonl.gz": "23b94904f68d8a5f0544bb91da51fbb256a5aac196ce0b6dd9c7d0a71497e5c4",
+    "matched-2236/submissions.csv.gz": "97ed63228367b801bbf45bc33b7dbbd2e1f2b6da67465425de1cae09431dfc5b",
+    "tools/audit_mutations.py": "3d16aa77ecd85d4cacae28614c9c43992e01628e9bcbead81f1b5604f1d852c8",
+    "tools/audit_experiment.py": "97f4183132398dff81168f1cbcc217ceef8e1af86feda9496569c2ecbbfbf6e7",
+    "tools/compare_matched.py": "ead8b382eff836ab7a6a7d17b1c749337512cabb5d6cab2bc3bf7118f76a0c90",
+    "tools/report_oracle.py": "44fa0477ca764b1a4b8d5d55cdeda6bea4ffe9c748f4f10c393419abb8716594",
+    "tools/run_matched.py": "4fb8f72d36090a69d16478b329c8a586fbc22edf11100de8ad0d32e59cc458d8",
+    "tools/run_mutations.py": "ebc68638362be5b330c24eeab11b57d7e0f4160f034a86bc236f44898f543c3e"
+  },
+  "evidence": "Replayed stored votes and verdicts. Checked the baseline candidate masks, pair votes, ordered bank digests, labels and shared votes. Recomputed primary scores independently, without a new solver run."
+}

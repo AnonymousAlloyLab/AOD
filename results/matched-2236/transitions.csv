@@ -1,0 +1,5 @@
+metric,both,lost,gained,neither,lost_target_missing,lost_target_present,lost_restored_without_peers
+exact,1,798,13,1424,55,743,690
+locations,5,809,13,1409,59,750,691
+count,5,905,13,1313,73,832,746
+semantic,2014,174,12,36,174,0,0

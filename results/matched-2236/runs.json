@@ -1,0 +1,30 @@
+{
+  "base": "c0a440eb63b615960956c3f3dc629d084f084b81",
+  "oracleInputs": "a8447078620d27bbb86f9db10747b4b0944d75e018901d093c54c08064e82501",
+  "runner": "4fb8f72d36090a69d16478b329c8a586fbc22edf11100de8ad0d32e59cc458d8",
+  "arms": [
+    "no-peers",
+    "mutations"
+  ],
+  "evaluate": 30,
+  "solve": 15,
+  "retry": 90,
+  "runs": {
+    "no-peers": {
+      "sha256": "b948de0a04044188d0b5fe8b78869169352519bbb2d18f7033807664c436e613",
+      "terminal": {
+        "equivalent": 1995,
+        "empty": 18,
+        "different": 223
+      }
+    },
+    "mutations": {
+      "sha256": "23b94904f68d8a5f0544bb91da51fbb256a5aac196ce0b6dd9c7d0a71497e5c4",
+      "terminal": {
+        "equivalent": 1992,
+        "empty": 97,
+        "different": 147
+      }
+    }
+  }
+}

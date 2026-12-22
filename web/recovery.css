@@ -1,0 +1,43 @@
+.report{width:min(1100px,100%);margin:0 auto;padding:30px 26px 48px;font-variant-numeric:tabular-nums}
+.report h1{margin:5px 0 9px;font-size:clamp(25px,3vw,34px)}
+.report p:not(.overline){color:var(--sub);font-size:14px}
+.report select{max-width:100%;font-weight:600}
+.report a,.bar a{color:var(--green);font-size:14px;font-weight:650;text-decoration:none}
+.report a:hover,.bar a:hover{text-decoration:underline}
+.chartNav{margin-block:18px}
+#legend{gap:8px 19px}
+#legend b{font-size:13px;display:inline-flex;align-items:center;gap:5px}
+#legend svg{width:28px;height:14px}
+#rounds{display:flex;background:white;border:1px solid var(--edge);padding:3px;border-radius:10px;max-width:100%}
+#rounds button{padding:7px 10px;font-size:13px;border:0;border-radius:7px}
+#rounds button[aria-pressed=true]{background:var(--ink);color:white}
+#charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#charts .card{padding:16px 18px 13px}
+#charts h2{font-size:18px}
+#charts .chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+#charts .chart text{font:13px Arial,sans-serif;fill:var(--sub)}
+#charts .chart .selected{fill:var(--ink);font-weight:700}
+.report .values{display:grid;gap:6px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;padding-top:9px;border-top:1px solid var(--edge)}
+.values b,.values span,.values small{display:block}
+.values span{font-size:12px;font-weight:650}
+.values b{font-size:21px;letter-spacing:-.025em}
+.values small{font-size:12px}
+.paired{margin-block:16px}
+.paired p{margin-top:6px}
+.scrollTable{overflow:auto}
+.report table{margin-top:8px;width:100%;border-collapse:collapse;font-size:14px}
+.report th,.report td{text-align:right;padding:8px 5px;white-space:nowrap}
+.report th{color:var(--sub);font-size:13px}
+.report tr{border-bottom:1px solid var(--edge)}
+.report th:first-child,.report td:first-child{text-align:left;padding-left:0}
+.report tbody tr:last-child{border:0}
+.report .notes{margin-top:20px}
+.report .notes p{margin-top:6px}
+.report .positive{color:#08715b}
+.report .negative{color:#9e471a}
+#reportStatus{margin-bottom:10px}
+@media(max-width:850px){#charts{grid-template-columns:1fr}.report{max-width:620px;padding:20px 14px}.report select{margin-bottom:10px}.chartNav{gap:13px}.report #rounds{width:100%}#rounds button{flex:1;padding:7px 3px}}
+@media(max-width:460px){#charts .card{padding:13px 11px}#legend{gap:6px 11px}#legend b{font-size:12px}#legend svg{width:20px}.values b{font-size:18px}.values span{font-size:11px}#charts .chart text{font-size:16px}.report th,.report td{font-size:12px}}
+.report .original{color:#985016}
+.report .local{color:#4d5faf}
+.report .expanded{color:#007660}

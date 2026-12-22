@@ -1,0 +1,97 @@
+// Run with PORT and CHROMIUM as in tests/browser.cjs. Screenshots stay local.
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const {mkdir} = require('node:fs/promises');
+const {resolve} = require('node:path');
+
+const base = 'http://127.0.0.1:'+Number(process.env.PORT || 8791)+'/#';
+const output = resolve(__dirname,'../.cache/visual-review');
+const sizes = [[320,640],[390,844],[768,1024],[1360,880],[1920,1080]];
+
+async function exercise(browser,width,height) {
+  const touch = width<=768;
+  const page = await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,
+    deviceScaleFactor:touch ? 2 : 1});
+  const errors = [];
+  page.on('pageerror',e=>errors.push(e.message));
+  const before = page.locator('#before');
+  for (const id of [24167,6,26435,11281]) {
+    const name = width+'x'+height+'-'+id;
+    const snap = async state => {
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      await page.screenshot({path:resolve(output,name+'-'+state+'.png'),scale:'css'});
+      const pageWidth = await page.evaluate(()=>document.documentElement.scrollWidth);
+      assert(pageWidth<=width,name+' '+state+' overflow: '+pageWidth+'px');
+    };
+    await page.goto(base+id);
+    await page.waitForSelector('#crumb :text("#'+id+'")');
+    await page.click('#jumpInstance');
+    await snap('pair');
+    const [bar,card] = await before.evaluate(el=>[
+      document.querySelector('.bar').getBoundingClientRect().bottom,
+      el.closest('.card').getBoundingClientRect().top
+    ]);
+    assert(card>=bar-1 && card<height,name+' expected card top '+card+' between '+bar+' and '+height);
+
+    if (width<=705 && (id===24167 || id===6)) {
+      const atom = id===24167 ? 'Node$0' : 'Person$0';
+      const selector = '.ie-node[data-atom="'+atom+'"]';
+      await before.locator(selector).tap();
+      for (const [from,to] of [['before','after'],['after','before']]) {
+        await page.locator('#'+from+' .ie-peer').tap();
+        await snap(to);
+        // Reading geometry must not scroll the selected atom into view for us.
+        const visible = await page.locator('#'+to+' '+selector+'.ie-linked-selected').evaluate(el=>{
+          const box = el.getBoundingClientRect();
+          const canvas = el.closest('.ie-canvas').getBoundingClientRect();
+          const bar = document.querySelector('.bar').getBoundingClientRect();
+          return box.top>=Math.max(canvas.top,bar.bottom)-1 && box.bottom<=Math.min(canvas.bottom,innerHeight)+1 &&
+            box.left>=Math.max(canvas.left,0)-1 && box.right<=Math.min(canvas.right,innerWidth)+1;
+        });
+        assert(visible,name+' selection hidden in '+to);
+      }
+    }
+
+    if ((id===26435 && width<=705) || (id===11281 && width>=1360)) {
+      await before.locator('.ie-expand').click();
+      const wide = before.locator('dialog[open]');
+      await wide.locator('.ie-source').selectOption({label:'All sources'});
+      await wide.locator('.ie-fit').click();
+      await snap('fit');
+      const dimensions = await wide.locator('.ie-canvas').evaluate(c=>
+        [c.scrollWidth-c.clientWidth,c.scrollHeight-c.clientHeight]);
+      assert(dimensions.every(n=>n<=1),name+' Fit overflow in x,y: '+dimensions);
+      await wide.locator('.ie-actual').click();
+      await snap('actual');
+      const scale = await wide.locator('svg.ie-graph').evaluate(svg=>svg.getScreenCTM().a);
+      assert(Math.abs(scale-1)<.001,name+' expected 100%, got '+scale);
+      const inView = el => {
+        const box=el.getBoundingClientRect(), frame=el.closest('.ie-canvas').getBoundingClientRect();
+        return box.top>=frame.top-1 && box.bottom<=frame.bottom+1 &&
+          box.left>=frame.left-1 && box.right<=frame.right+1;
+      };
+      assert(await wide.locator('.ie-node[data-root=true]').first().evaluate(inView),name+' missed root after reset');
+      await wide.locator('.ie-fit').click();
+      const atom = await wide.locator('.ie-find option').last().getAttribute('value');
+      await wide.locator('.ie-find').selectOption(atom);
+      const found=wide.locator('.ie-node.ie-linked-selected');
+      assert.equal(await found.getAttribute('data-atom'),atom);
+      assert(await found.evaluate(inView),name+' did not reach '+atom);
+      await snap('find');
+      await wide.locator('.ie-close').click();
+    }
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
+(async()=>{
+  await mkdir(output,{recursive:true});
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM});
+  try {
+    for (const size of sizes) await exercise(browser,...size);
+    console.log('Responsive diagram checks passed. Screenshots in '+output);
+  } finally {
+    await browser.close();
+  }
+})().catch(error=>{console.error(error);process.exitCode=1});

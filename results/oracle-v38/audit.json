@@ -1,0 +1,165 @@
+{
+  "submissions": 42820,
+  "labels": {
+    "BOTH": 21857,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "terminal": {
+    "equivalent": 35571,
+    "different": 7227,
+    "empty": 16,
+    "timeout": 5,
+    "split": 1
+  },
+  "questions": {
+    "total": 95152,
+    "bank": 89390,
+    "solver": 5762
+  },
+  "rounds": [
+    {
+      "round": "Q0",
+      "total": 42820,
+      "exact": 0,
+      "locations": 0,
+      "count": 5,
+      "semantic": 381
+    },
+    {
+      "round": "Q1",
+      "total": 42820,
+      "exact": 3,
+      "locations": 8,
+      "count": 72,
+      "semantic": 7652
+    },
+    {
+      "round": "Q2",
+      "total": 42820,
+      "exact": 59,
+      "locations": 109,
+      "count": 239,
+      "semantic": 23675
+    },
+    {
+      "round": "Q3",
+      "total": 42820,
+      "exact": 187,
+      "locations": 250,
+      "count": 458,
+      "semantic": 32581
+    },
+    {
+      "round": "Q4",
+      "total": 42820,
+      "exact": 230,
+      "locations": 295,
+      "count": 519,
+      "semantic": 35102
+    },
+    {
+      "round": "Q5",
+      "total": 42820,
+      "exact": 240,
+      "locations": 304,
+      "count": 531,
+      "semantic": 35502
+    },
+    {
+      "round": "Q6",
+      "total": 42820,
+      "exact": 240,
+      "locations": 304,
+      "count": 531,
+      "semantic": 35556
+    },
+    {
+      "round": "Q7",
+      "total": 42820,
+      "exact": 240,
+      "locations": 308,
+      "count": 535,
+      "semantic": 35570
+    },
+    {
+      "round": "Q8",
+      "total": 42820,
+      "exact": 240,
+      "locations": 308,
+      "count": 535,
+      "semantic": 35571
+    }
+  ],
+  "sha256": {
+    "dialogues.jsonl.gz": "e95d381e4647728199e05e1797a09faadb10e246b6e101130c3cf70686795e93",
+    "rates.csv": "289f95105dfea79dec370b7ba47ae646ae17732b42ed1de719b817b80f8619b5",
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/examples.jsonl.gz": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9",
+    "data/schemas.json": "e966ad17cced19a275daf434cffab76dfd60d5425a3e3d69a8620bf356cd8c64",
+    "data/targets.json.gz": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f",
+    "data/targets.json": "a28f4660277d620d1969d444e95ad5a75aef4fd999ade23e937a840e06681138",
+    "engine.py": "b2523dc782aff5d3a46025a245a9eb0e60e684bc81430a468fd116d47437432f",
+    "study.py": "9d2f04996f1a212dde0452a5b078a3a7359cc4fb3b1e3057a0d14c5c8a6d89c6",
+    "candidates.py": "70257994880eebfec5f488580ff4371cb222ed8b280534f6e0f89e303ed69817",
+    "validate.py": "997424c91b52d7ca9e300a2218471d0cba6dd3b52bb6c3be69e279b6cc97c829",
+    "tools/audit_experiment.py": "97f4183132398dff81168f1cbcc217ceef8e1af86feda9496569c2ecbbfbf6e7"
+  },
+  "semanticByPrimary": [
+    {
+      "round": "Q0",
+      "exact": 0,
+      "ambiguous": 150,
+      "absent": 231
+    },
+    {
+      "round": "Q1",
+      "exact": 3,
+      "ambiguous": 3330,
+      "absent": 4319
+    },
+    {
+      "round": "Q2",
+      "exact": 59,
+      "ambiguous": 9691,
+      "absent": 13925
+    },
+    {
+      "round": "Q3",
+      "exact": 187,
+      "ambiguous": 12705,
+      "absent": 19689
+    },
+    {
+      "round": "Q4",
+      "exact": 230,
+      "ambiguous": 13225,
+      "absent": 21647
+    },
+    {
+      "round": "Q5",
+      "exact": 240,
+      "ambiguous": 13309,
+      "absent": 21953
+    },
+    {
+      "round": "Q6",
+      "exact": 240,
+      "ambiguous": 13319,
+      "absent": 21997
+    },
+    {
+      "round": "Q7",
+      "exact": 240,
+      "ambiguous": 13326,
+      "absent": 22004
+    },
+    {
+      "round": "Q8",
+      "exact": 240,
+      "ambiguous": 13326,
+      "absent": 22005
+    }
+  ],
+  "evidence": "Replayed stored votes, oracle answers, solver statuses and script scores. No independent Alloy solve or question bank regeneration."
+}

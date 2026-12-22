@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "scripts": 42820,
+    "emptyBodies": 119,
+    "changedSupport": 484,
+    "primaryInRawMenu": 13566,
+    "anyMinimumInRawMenu": 27744,
+    "unscoredControls": 18778
+  },
+  "labels": {
+    "BOTH": 21857,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "tokenEdits": {
+    "replace": 311840,
+    "delete": 221225,
+    "insert": 223330
+  },
+  "sha256": {
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/targets.json.gz": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f",
+    "study.py": "9d2f04996f1a212dde0452a5b078a3a7359cc4fb3b1e3057a0d14c5c8a6d89c6",
+    "candidates.py": "70257994880eebfec5f488580ff4371cb222ed8b280534f6e0f89e303ed69817",
+    "recovery.py": "0a61cd685c02548f80d5abf021a08f87efdf6033d869bc70168d4ef55b656cc4",
+    "engine.py": "b2523dc782aff5d3a46025a245a9eb0e60e684bc81430a468fd116d47437432f"
+  },
+  "meaning": "Self-tests replay the derived targets. Menu coverage precedes typechecking and answers."
+}

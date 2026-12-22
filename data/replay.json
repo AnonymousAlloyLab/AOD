@@ -1,0 +1,19 @@
+{
+  "rows": 61598,
+  "labels": {
+    "BOTH": 21857,
+    "CORRECT": 18778,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "contrasts": 18778,
+  "counterexamples": 42820,
+  "endpoints": 123196,
+  "errors": 0,
+  "sha256": {
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/examples.jsonl.gz": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9",
+    "data/schemas.json": "e966ad17cced19a275daf434cffab76dfd60d5425a3e3d69a8620bf356cd8c64",
+    "data/directional.jsonl.gz": "9d6e492bafb0d685e7527c033d6e824b4afd899078f914bbc9993012b30a4a23"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "additionalOutputs": 61598,
+  "byLabel": {
+    "BOTH": 21857,
+    "CORRECT": 18778,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "errors": 0,
+  "meaning": "One distinct legal sample per supplied pair, evaluated with Alloy. Candidate separability is not measured.",
+  "examplesSha256": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9"
+}

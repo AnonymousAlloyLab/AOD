@@ -1,0 +1,33 @@
+{
+  "hashes": {
+    "data/corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
+    "data/examples.jsonl.gz": "1c49b40194d230ae0ea82afc9690ed2b7aa5660719dbb8f80b8ad72e4e63d8a9",
+    "data/schemas.json": "e966ad17cced19a275daf434cffab76dfd60d5425a3e3d69a8620bf356cd8c64",
+    "data/targets.json.gz": "4c9d8de485207e1f9fb935527e1838a087125e663511b94f3cc62e606fe5bf4f",
+    "data/replay.json": "248a07e6b9767f7def195b38cd4a71128afb5f19995914814cf2a245f66e0882",
+    "data/study.json.gz": "cfc04f6c98c5c0f6c73261c106467427d8f5e6556723530e19c9b079736456ee",
+    "engine.py": "b2523dc782aff5d3a46025a245a9eb0e60e684bc81430a468fd116d47437432f",
+    "validate.py": "997424c91b52d7ca9e300a2218471d0cba6dd3b52bb6c3be69e279b6cc97c829",
+    "candidates.py": "70257994880eebfec5f488580ff4371cb222ed8b280534f6e0f89e303ed69817",
+    "recovery.py": "0a61cd685c02548f80d5abf021a08f87efdf6033d869bc70168d4ef55b656cc4",
+    "study.py": "9d2f04996f1a212dde0452a5b078a3a7359cc4fb3b1e3057a0d14c5c8a6d89c6",
+    "web/dialogue.js": "694d58957d5775e337b988ec2440ca314e97f588e45c93847b142ff5a89e4277",
+    "tools/oracle.py": "35a8264c25b6e2eafe17223045176e7741ecc3ae5bb9c803649cd3bdeee861e5",
+    "lib/alloy.jar": "8a8746b89d95f28762903c9acbd2bee8aca5014fe49a522b7184ba32ffcc5b58",
+    "lib/json-java.jar": "7dd2de1533e766e2b6c07d8194da85145ad313a167a4760050f5c9b6839604fe",
+    "lib/slf4j-api-2.0.20.jar": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+    "lib/slf4j-simple-2.0.20.jar": "8e701404786a4f87219d39d4853c86dfe4e86ae99376a39749df6c08e75022e0",
+    "src/Concrete.java": "8d4a409b3e0d6ef0fa31d408a5710d8222ef7606214b12f4c5640fe9e41a695e",
+    "src/Evaluate.java": "9112afbddb4b91dda359853aaf067d97e7dde7b0db0c38578ba5a7e5cef7eb54",
+    "src/Experiment.java": "7bcb05d7e9c4854b6b8a136766d2f55d2033b863845944216b1487dd5d598659",
+    "src/Seed.java": "85419637e90752ada11c6b73444db6a1762a151446076c0abec600eba32d21de",
+    "src/VerifyTargets.java": "50bb861e75d008f6d5e93f8407a92b720b91688059b74d04f40bf9dc20686c0c",
+    "src/World.java": "51be5bc0225dfbbcd61a97b3f90240fff81fff989c54debcf793a23786114a26"
+  },
+  "solve": 15,
+  "evaluate": 30,
+  "base": "b4c6d360383be26ce7dacc5c005020bdd52e6efa",
+  "policy": "AOD menu, supplied pair, stable most balanced bank split then Alloy, eight questions",
+  "python": "3.10.11",
+  "dialoguesSha256": "e95d381e4647728199e05e1797a09faadb10e246b6e101130c3cf70686795e93"
+}

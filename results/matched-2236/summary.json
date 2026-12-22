@@ -1,0 +1,86 @@
+{
+  "submissions": 2236,
+  "tasks": 130,
+  "groups": 1028,
+  "menus": {
+    "original": {
+      "terminal": {
+        "equivalent": 2188,
+        "missed": 48
+      },
+      "archive_available": 2188,
+      "primary_available": 212,
+      "questions": 7479,
+      "median_menu": 163.0,
+      "median_initial": 27.0,
+      "median_final": 2.0,
+      "median_final_forms": 2.0
+    },
+    "aod": {
+      "terminal": {
+        "equivalent": 2231,
+        "different": 5
+      },
+      "archive_available": 2026,
+      "primary_available": 1253,
+      "questions": 4792,
+      "median_menu": 81.0,
+      "median_initial": 19.0,
+      "median_final": 10.0,
+      "median_final_forms": 7.0
+    },
+    "no-peers": {
+      "terminal": {
+        "equivalent": 1995,
+        "empty": 18,
+        "different": 223
+      },
+      "archive_available": 1919,
+      "primary_available": 203,
+      "questions": 5532,
+      "median_menu": 63.0,
+      "median_initial": 7.0,
+      "median_final": 1.0,
+      "median_final_forms": 1.0
+    },
+    "mutations": {
+      "terminal": {
+        "equivalent": 1992,
+        "empty": 97,
+        "different": 147
+      },
+      "archive_available": 1919,
+      "primary_available": 203,
+      "questions": 3686,
+      "median_menu": 27.0,
+      "median_initial": 4.0,
+      "median_final": 1.0,
+      "median_final_forms": 1.0
+    }
+  },
+  "subsets": {
+    "same_context": 610,
+    "same_primary": 206,
+    "both_cover": 2014,
+    "all_cover": 1918,
+    "single_edit": 1859,
+    "multiple_edits": 377
+  },
+  "same_pair": 8,
+  "different_labels": 567,
+  "different_scope": 1315,
+  "different_environment": 957,
+  "different_oracle_text": 95,
+  "archived_among_nearest": 1436,
+  "median_archived_count": 1.0,
+  "median_primary_count": 10.0,
+  "same_edit_count": 207,
+  "alternatives_among_lost_exact": {
+    "peer": 723,
+    "constraint peer": 20
+  },
+  "archive_exact_preserved_when_retargeted": 74,
+  "archive_hits_lost_removing_peers": 107,
+  "exact_gained_removing_peers": 1412,
+  "exact_lost_removing_peers": 0
+}

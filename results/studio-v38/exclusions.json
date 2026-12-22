@@ -1,0 +1,38 @@
+{
+  "affectedTracesSha256": "4428479e6c734010e649ba1e9e8caa7a34e54b75752c26c14a5ca95119ffdcf4",
+  "byClass": {
+    "edu.mit.csail.sdg.alloy4.ErrorType": 1,
+    "kodkod.engine.fol2sat.HigherOrderDeclException": 4916
+  },
+  "candidateIndex": "Zero-based raw proposal index. Multiple classes are joined by |.",
+  "exceptionVotes": {
+    "after": 4869,
+    "before": 4236
+  },
+  "excludedUnknown": 4917,
+  "instrumentedExperimentSha256": "6ce04de60feb3a7bc763fdb2afb0b9d5c9186026735c3caffafae14af5342de2",
+  "legacyByClass": {
+    "kodkod.engine.fol2sat.HigherOrderDeclException": 2483
+  },
+  "legacyExcluded": 2483,
+  "legacyWithUnknown": 914,
+  "mode": "complete",
+  "newLegacyExcluded": 0,
+  "rows": 42820,
+  "sha256": {
+    "dialogues.jsonl.gz": "8b996b6719244c5be9e5af4d9568b9b4539fd1155d7d60b7eff60630787734c0",
+    "exclusions.csv": "f0068f7d2edaa55087c52d863e1ffb8f1b824ad03ea87d548fcb4d38acfc72eb",
+    "inputs.json": "cc883bcd8d18a8e70d99ac977660b9e23f10d6653773935d9096e52fedfe92c6",
+    "results/mutations-v38/dialogues.jsonl.gz": "c881ab66d0f2ede782290d4eec55b865916bec3dbf8c6819bf38b1a71f80b678",
+    "results/mutations-v38/inputs.json": "98684d5c54da309b96d6411f5a3357231f8c987f20e8eed7183053a7b9e02ac0",
+    "src/Experiment.java": "7bcb05d7e9c4854b6b8a136766d2f55d2033b863845944216b1487dd5d598659",
+    "tools/diagnose_studio.py": "5ae76284c2c4b55b7825d5a1255979efe0333292e0805ad718702553e9276710"
+  },
+  "studioByClass": {
+    "edu.mit.csail.sdg.alloy4.ErrorType": 1,
+    "kodkod.engine.fol2sat.HigherOrderDeclException": 2433
+  },
+  "studioExcluded": 2434,
+  "studioWithUnknown": 1179,
+  "withUnknown": 1469
+}

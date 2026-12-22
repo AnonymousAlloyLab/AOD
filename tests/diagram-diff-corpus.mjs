@@ -1,0 +1,75 @@
+// Compare the two initially displayed frames of every submission with the
+// existing dialogue export. This checks data, independently of SVG rendering.
+import assert from 'node:assert/strict';
+import {createReadStream,readFileSync} from 'node:fs';
+import {createInterface} from 'node:readline';
+import {createGunzip} from 'node:zlib';
+import {changes} from '../web/dialogue.js';
+import {compareFrames,planDiagrams} from '../web/diagram.js';
+
+const data = new URL('../data/',import.meta.url);
+const schemas = JSON.parse(readFileSync(new URL('schemas.json',data)));
+const input = createReadStream(new URL('examples.jsonl.gz',data)).pipe(createGunzip());
+const at = ({frames,loop}, t) => frames[t] ?? frames[loop+(t-loop)%(frames.length-loop)];
+const pair = row => row[0]+'→'+row.at(-1);
+let cases = 0, sharedAtoms = 0, sharedEdges = 0;
+for await (const line of createInterface({input})) {
+  const row = JSON.parse(line);
+  const schema = schemas[row.schema];
+  const a = at(row.original,row.time), b = at(row.edited,row.time);
+  const diff = compareFrames(schema,a,b);
+  const delta = changes({frames:[a]}, {frames:[b]});
+  const atoms = new Set(), pairs = new Set();
+  let count = 0;
+  for (const {add,remove} of delta) {
+    for (const item of [...add,...remove]) {
+      if (Array.isArray(item)) pairs.add(pair(item));
+      else atoms.add(item);
+      count++;
+    }
+  }
+  const context = 'Case '+row.id;
+  assert.equal(diff.entries.length,count,context);
+  assert.deepEqual(new Set(diff.nodes.keys()),atoms,context);
+  function index(frame) {
+    const nodes = new Set(schema.sigs.flatMap(s=>frame[s.name]));
+    const links = new Set(schema.fields.flatMap(f=>frame[f.name].map(pair)));
+    return {nodes,links};
+  }
+  const old = index(a), next = index(b);
+  const kind = (left,right,id) => !left.has(id) ? 'added' : !right.has(id) ? 'removed' : 'changed';
+  for (const atom of atoms) {
+    assert.equal(diff.nodes.get(atom).kind,kind(old.nodes,next.nodes,atom),context+' '+atom);
+  }
+  for (const id of new Set([...old.links,...next.links])) {
+    const expected = pairs.has(id) ? kind(old.links,next.links,id) : undefined;
+    assert.equal(diff.edge(...id.split('→'))?.kind,expected,context+' '+id);
+  }
+  const [left,right] = planDiagrams(schema,[{frame:a,view:{}},{frame:b,view:{}}],diff);
+  assert.deepEqual(left.box,right.box,context);
+  const positions = new Map(), routes = new Map();
+  for (const scene of [left,right]) {
+    for (const {atom,x,y,w,h} of scene.data.nodes) {
+      const rect = [x,y,w,h];
+      assert(rect.every(Number.isFinite),context+' '+atom);
+      if (positions.has(atom)) {
+        assert.deepEqual(rect,positions.get(atom),context+' '+atom);
+        sharedAtoms++;
+      }
+      positions.set(atom,rect);
+    }
+    for (const {a,b,cx,cy,d} of scene.data.edges) {
+      const id = a.atom+'→'+b.atom;
+      assert(Number.isFinite(cx) && Number.isFinite(cy) && d.startsWith('M'),context+' '+id);
+      if (routes.has(id)) {
+        assert.deepEqual([cx,cy,d],routes.get(id),context+' '+id);
+        sharedEdges++;
+      }
+      routes.set(id,[cx,cy,d]);
+    }
+  }
+  cases++;
+}
+assert.equal(cases,61598);
+console.log('Initial tree differences agree with dialogue changes for all '+cases+' paired submissions.');
+console.log('Aligned '+sharedAtoms+' shared atom boxes and '+sharedEdges+' shared arrow routes in initial views.');

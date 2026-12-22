@@ -1,0 +1,59 @@
+{
+  "submissions": 42820,
+  "labels": {
+    "BOTH": 21857,
+    "OVERCONSTRAINED": 8230,
+    "UNDERCONSTRAINED": 12733
+  },
+  "basis": {
+    "DEFAULT": 42386,
+    "LATER_SAT": 60,
+    "ORIGINAL_SAT": 2,
+    "WIDER_SAT": 370,
+    "WIDTH_SAT": 2
+  },
+  "terminal": {
+    "different": 29390,
+    "empty": 2747,
+    "equivalent": 10537,
+    "split": 146
+  },
+  "rounds": {
+    "0": 5733,
+    "1": 5758,
+    "2": 11276,
+    "3": 11472,
+    "4": 5863,
+    "5": 1848,
+    "6": 475,
+    "7": 165,
+    "8": 230
+  },
+  "unresolved": [],
+  "proposed": 6795250,
+  "typed": 5083371,
+  "primary_proposed": 519,
+  "primary_available": 519,
+  "any_nearest_available": 3281,
+  "questions": 101263,
+  "bank_questions": 92600,
+  "solver_questions": 8663,
+  "no_proposals": 0,
+  "no_usable_mutations": 0,
+  "no_pair_match": 2747,
+  "q8_semantic_with_target": 519,
+  "q8_semantic_without_target": 10018,
+  "q8_exact_without_semantic": 0,
+  "archive_available": 2013,
+  "menu_limit": 160,
+  "max_changes": 5,
+  "at_limit": 42252,
+  "excluded_unknown": 4917,
+  "rows_with_exclusions": 1469,
+  "primary_available_ambiguous_bounded": 239,
+  "changes_from_local": {
+    "semantic_gained_new_only": 6181,
+    "exact_gained_new_target": 202,
+    "exact_lost_equivalent": 55
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOD · Output-directed debugging</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/editor.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="row brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163442"/><g fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="m14 9-8 9 8 9" stroke="white"/><path d="M20 9h9v9m0-9L16 22" stroke="#62dfb3"/></g></svg><b>AOD</b><span>Output-directed debugging</span></div>
+  <div class="row"><button id="browse" class="mobile">Browse</button><a class="toReport" href="/recovery" target="_blank" rel="noopener" title="View recovery by question in a new tab"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2v16h16M5 13l4-5 3 2 6-7"/></svg>Recovery</a><button class="plain" id="help" aria-label="How it works"><span>How it works</span><span class="brief">Help</span></button><button id="save" aria-label="Save dialogue" disabled>↓ Save<span> dialogue</span></button></div>
+</header>
+<div class="layout">
+<aside id="aside">
+  <div class="filters">
+    <div class="row spread"><h2>Submissions</h2><span class="tag">ACGN v3.8</span><button class="mobile" id="hide">Close</button></div>
+    <input id="query" type="search" aria-label="Find a submission" placeholder="Search ID, predicate or prompt">
+    <div class="filterRow">
+      <select id="group" aria-label="Model family"><option value="">All models</option></select>
+      <select id="predicate" aria-label="Exercise"><option value="">All tasks</option></select>
+    </div>
+    <select id="status" aria-label="Classification">
+      <option value="">All labels</option><option value="FAULT">All incorrect</option>
+      <option value="BOTH">Both directions</option><option value="UNDERCONSTRAINED">Underconstrained</option>
+      <option value="OVERCONSTRAINED">Overconstrained</option><option value="CORRECT">Correct</option>
+    </select>
+    <select id="basis" aria-label="Classification evidence">
+      <option value="">All evidence</option><option value="REVISED">Reclassified in v3.8</option>
+      <option value="WIDER_SAT">Wider scope</option><option value="WIDTH_SAT">Different bitwidth</option>
+      <option value="LATER_SAT">Later observation</option><option value="ORIGINAL_SAT">Revised at original scope</option>
+    </select>
+    <div class="row spread"><span class="small" id="matches" aria-live="polite"></span><button class="link" id="clear">Clear filters</button></div>
+  </div>
+  <nav id="list" aria-label="Matching submissions"></nav>
+  <div class="pager row spread"><button id="prev" aria-label="Previous page">←</button><span id="page" class="small"></span><button id="next" aria-label="Next page">→</button></div>
+</aside>
+<main>
+  <div id="error" role="alert" hidden></div>
+  <div id="loading">Opening the v3.8 catalog…</div>
+  <div id="case" hidden>
+    <div class="row spread wrap"><div id="crumb" class="row wrap"></div><div class="row"><button class="link" id="jumpInstance">Diagrams ↓</button><button class="plain" id="demo">Worked example</button><button id="reset">↺ Reset</button></div></div>
+    <h1 id="prompt"></h1>
+    <p id="meta" class="small"></p>
+    <div class="source">
+      <div class="row spread"><span class="overline">Submitted predicate</span><button class="link" id="showModel">View model ↗</button></div>
+      <pre id="source"></pre>
+    </div>
+    <div class="row wrap repairMenu">
+      <label for="repairMenu">Repair menu</label>
+      <select id="repairMenu" aria-describedby="menuHint" autocomplete="off">
+        <option value="aod">Original AOD</option>
+        <option value="mutations">Local mutations only</option>
+        <option value="studio">Expanded mutations</option>
+      </select>
+      <span id="menuHint" class="small" aria-live="polite"></span>
+    </div>
+    <div class="steps" aria-label="Dialogue steps">
+      <button id="editStep"><span>1</span> Edit instance</button>
+      <button id="askStep"><span>2</span> Questions</button>
+      <button id="resultStep"><span>3</span> Repairs</button>
+    </div>
+    <section id="editPane">
+      <div class="row spread wrap gear">
+        <p id="instructions"></p>
+        <button class="primary" id="start">Start questions →</button>
+      </div>
+      <div class="split">
+        <div class="card"><div class="row spread"><h2 id="beforeTitle">Original</h2><b id="beforeLabel"></b></div>
+          <p id="beforeHint" class="small"></p><div id="before"></div>
+        </div>
+        <div class="card"><div class="row spread wrap"><h2>Your edit</h2><div class="seg"><button id="accept">Accept</button><button id="reject">Reject</button></div></div>
+          <div class="row spread editlinks"><button class="link" id="copy">Copy original</button><button class="link" id="restore">Restore contrast</button></div>
+          <div id="after"></div>
+        </div>
+      </div>
+      <div class="row spread wrap end"><span id="delta" class="small"></span><button class="primary" id="continue">Start questions →</button></div>
+    </section>
+    <section id="workPane" hidden>
+      <div class="row spread wrap gear"><div id="trail" class="row wrap"></div><button id="undo">↶ Undo answer</button></div>
+      <div class="split">
+        <div class="stack">
+          <div class="card" id="questionCard">
+            <div class="overline" id="round"></div>
+            <h2>Should this instance be allowed?</h2>
+            <p id="practice" class="small" hidden>This is an extra practice example. Check your answer against the reference in Your evidence.</p>
+            <div class="row responses"><button id="yes" class="primary">✓ Accept</button><button id="no">× Reject</button></div>
+            <div id="witness"></div>
+          </div>
+          <div class="card" id="resultCard"></div>
+          <div class="card" id="editRecovery" hidden></div>
+          <div class="card" id="history"></div>
+        </div>
+        <div class="card" id="repairs"></div>
+      </div>
+    </section>
+    <footer id="foot"></footer>
+  </div>
+</main>
+</div>
+<dialog id="modal"><div class="row spread"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="detail"></div></dialog>
+<template id="guide">
+  <h3>Start from one of 61,598 submissions</h3>
+  <p>Browse 181 exercises across 17 model families. The labels come from ACGN v3.8. The 42,820 incorrect cases have a concrete disagreement with the reference. The 18,778 correct cases are controls with contrasting examples.</p>
+  <p>Underconstrained predicates allow something invalid. Overconstrained predicates exclude something valid. A submission marked “Both” makes both mistakes. Wider scopes, integer widths and later observations follow the v3.8 evidence.</p>
+  <h3>Teach with outputs</h3>
+  <p>Start with the supplied contrast or copy the original and change it. Add or remove atoms, change set membership and edit tuples. In temporal models, choose a frame and set the loop. The contrast is a starting example and may change several tuples.</p>
+  <p>Label your edited output and answer the follow-ups yourself. AOD asks about the available instance that most evenly divides the remaining formulas. During questions, Undo revisits your last answer. Changing the pair starts a new dialogue.</p>
+  <h3>Compare the trees</h3>
+  <p>Hover over an atom, arrow or arrow label to highlight its match in blue. Click or tap to keep a purple outline. The original is read-only. Use the arrow keys to move through it and Enter or Space to select. On phones, use <b>Your edit ↓</b> and <b>↑ Original</b> to jump between trees.</p>
+  <p>Atoms match by name. Arrows match when they share a visible relation and point from the same source to the same target. A filter can hide a match. Escape or a click on empty space clears the selection.</p>
+  <p>Zoom or drag the dotted background to move both trees together. <b>Fit</b> shows the entire diagram. Click the zoom percentage to return to 100% at the selection or root. On larger diagrams, <b>Find atom</b> takes you to a visible atom at 100%. Each tree has its own filters.</p>
+  <p><b>+ Added</b> marks additions in your edit. <b>− Removed</b> marks removals in the original. <b>Δ Changed</b> marks an atom with different set memberships or an arrow with different tuples. Expand the change count above either tree to see every change, even on hidden branches.</p>
+  <p>In temporal models, the trees compare the displayed frames. Selecting a frame also selects the same number in the other trace when available.</p>
+  <h3>Edit the diagram</h3>
+  <p>Under <b>Your edit</b>, choose <b>+ Atom</b> to create an atom. Select a node to change its set memberships or remove it. You can also edit in the expanded view.</p>
+  <p>Drag between atoms or choose <b>Draw edge</b> and select the source and target. Select the same atom twice for a loop. Choose the relation or middle atom if prompted. Select an arrow or its label to delete a specific tuple.</p>
+  <p>Use Tab and Enter or Space to select items. Escape clears the selection. The diagram’s <b>Undo</b> restores instance edits, including dependent tuples. Editing an instance clears previous answers.</p>
+  <h3>Choose a repair menu</h3>
+  <p>Original AOD can include frequent formulas from the same exercise. Choose <b>Local mutations only</b> to change operators in the submission or <b>Expanded mutations</b> to include structural edits from the AlloyStudio grammar. Both mutation menus exclude peer formulas.</p>
+  <p>The first time you switch menus for a submission, AOD copies your edited instance and label. Each menu keeps its own dialogue. Reset clears only the active one. Expand a candidate’s source edits to see the changes that produced it.</p>
+  <h3>Check the remaining formulas</h3>
+  <p>Any menu can miss a valid repair. Agreement on sampled examples is provisional. Run the bounded check to search for a distinguishing instance, then compare the common behavior with the reference. A time limit leaves the result unresolved.</p>
+  <p>The worked example uses the original 15 operator changes. Accept both questions to narrow five repairs to two, then check them in Alloy.</p>
+  <h3>Compare your source edits</h3>
+  <p>Open Repairs for any of the 42,820 incorrect submissions. Compare the remaining formulas or enter a repair of your own. AOD derives token edits from the nearest v3.8 references, including helper declarations. Count, locations and exact edits are scored against the first ranked reference. Each score requires agreement across every surviving formula. Other tied references can also be inspected.</p>
+  <p>The original 2,236 archived operator repairs have a separate historical score. The derived edits describe a way to reach a reference. They cannot establish what the learner changed.</p>
+  <p>Work stays local. Switching submissions keeps your edits in this tab until reload. Save the dialogue to retain your examples, choices and candidates.</p>
+</template>
+</body>
+</html>

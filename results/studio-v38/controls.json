@@ -1,0 +1,12 @@
+{
+  "controls": 18778,
+  "proposed": 3001122,
+  "legacy": 614044,
+  "expanded": 2387078,
+  "withNewPrograms": 18778,
+  "atLimit": 18696,
+  "mode": "Source generation and replay only",
+  "menuSha256": "27f94fd32df4640319bd0e0f3475541b562a770a6011fb260d0120735c950e7d",
+  "planSha256": "56d7e89db7f56ee414fc0157f193d19303837d2fd1088443f995647db24b99a6",
+  "checker": "4a43c23243b8ff5eca4bb0f7640e1d94b8a2263592085742649d789c50ee1e4b"
+}
