@@ -51,6 +51,13 @@ the selection. On phones, **Your edit ↓** and **↑ Original** jump between
 the two views. Arrows match by source, target and at least one common
 visible relation, even if a middle value changed.
 
+Select an atom to trace its visible connections in both trees. Blue
+outlines mark incoming arrows and their sources. Pink outlines mark
+outgoing arrows and their targets. An atom linked in both directions
+has a split outline. The counts below each tree group tuples by arrow
+and count self-loops separately. Each tree follows its own filters.
+Middle arguments appear in **Related** but do not form extra arrows.
+
 Use **+**, **−** or **Fit** on either tree to zoom both. Fit shows the full
 layout. For large graphs, click the zoom percentage to return to 100% at
 the selection or root. **Find atom** jumps to any displayed atom at 100%
@@ -326,6 +333,7 @@ node tests/diagram-align-browser.cjs
 node tests/diagram-change-browser.cjs
 node tests/diagram-selection-browser.cjs
 node tests/diagram-related-browser.cjs
+node tests/diagram-neighbors-browser.cjs
 node tests/responsive-shell-browser.cjs
 node tests/diagram-highlight-browser.cjs
 node tests/diagram-responsive-browser.cjs

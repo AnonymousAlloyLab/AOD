@@ -6,7 +6,7 @@ import {createInterface} from 'node:readline';
 import {createGunzip} from 'node:zlib';
 import {changes} from '../web/dialogue.js';
 import {compareFrames,planDiagrams,revealChange} from '../web/diagram.js';
-import {indexChanges} from '../web/diagram-view.js';
+import {indexChanges,indexNeighbors} from '../web/diagram-view.js';
 
 const data = new URL('../data/',import.meta.url);
 const schemas = JSON.parse(readFileSync(new URL('schemas.json',data)));
@@ -15,6 +15,7 @@ const at = ({frames,loop}, t) => frames[t] ?? frames[loop+(t-loop)%(frames.lengt
 const pair = row => row[0]+'→'+row.at(-1);
 let cases = 0, sharedAtoms = 0, sharedEdges = 0, changesChecked = 0;
 let atomSelections = 0, arrowSelections = 0;
+let neighborhoods = 0;
 for await (const line of createInterface({input})) {
   const row = JSON.parse(line);
   const schema = schemas[row.schema];
@@ -86,6 +87,35 @@ for await (const line of createInterface({input})) {
   assert.deepEqual(left.box,right.box,context);
   const positions = new Map(), routes = new Map();
   for (const scene of [left,right]) {
+    // Cross-check each visible atom against the actual arrow endpoints,
+    // independently of which tuples are in the list of changes.
+    const neighbors=indexNeighbors(scene.pairs);
+    for (const {atom} of scene.data.nodes) {
+      const incoming=new Set(), outgoing=new Set();
+      let loop=false;
+      const group=neighbors.get(atom);
+      scene.pairs.forEach(({from,to},i)=>{
+        if (from!==atom && to!==atom) return;
+        if (from===to) loop=true;
+        else if (from===atom) outgoing.add(to);
+        else incoming.add(from);
+        assert.equal(group.edges.get(i),from===to ? 'loop' : from===atom ? 'outgoing' : 'incoming',context);
+      });
+      const count=incoming.size+outgoing.size+Number(loop);
+      assert.equal(group?.edges.size || 0,count,context);
+      if (count) {
+        const peers=new Set([...incoming,...outgoing]);
+        assert.equal(group.nodes.size,peers.size,context);
+        for (const peer of peers) {
+          const expected=incoming.has(peer) ? (outgoing.has(peer) ? 'both' : 'incoming') : 'outgoing';
+          assert.equal(group.nodes.get(peer),expected,context);
+        }
+        assert.equal(group.incoming,incoming.size,context);
+        assert.equal(group.outgoing,outgoing.size,context);
+        assert.equal(group.loop,Number(loop),context);
+      }
+      neighborhoods++;
+    }
     // Test the directed bundle and each available single-relation filter.
     for (const {from,to,rows} of scene.pairs) {
       const key = JSON.stringify([from,to]), label = from+' → '+to;
@@ -125,3 +155,4 @@ console.log('Initial tree differences agree with dialogue changes for all '+case
 console.log('Aligned '+sharedAtoms+' shared atom boxes and '+sharedEdges+' shared arrow routes in initial views.');
 console.log('Checked filtered navigation targets for '+changesChecked+' changes in both initial frames.');
 console.log('Checked related rows for '+atomSelections+' atom selections and '+arrowSelections+' directed arrow selections.');
+console.log('Checked visible connections for '+neighborhoods+' atoms across both initial trees.');

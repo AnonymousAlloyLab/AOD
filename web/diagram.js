@@ -570,6 +570,14 @@ function picture(data,box,interactive) {
   const chart = svg("svg",{class:"ie-graph",viewBox:box.join(" "),role:"img",
     "aria-label":data.nodes.length+" atoms and "+data.edges.length+" directed connections. Details in sets and relations below."});
   const defs=svg("defs",{});
+  if (interactive) {
+    // A reciprocal neighbor has one rim split between the two directions.
+    const rim=svg("linearGradient",{id:id+"-both"});
+    rim.append(svg("stop",{offset:".5","data-direction":"incoming"}),
+      svg("stop",{offset:".5","data-direction":"outgoing"}));
+    defs.append(rim);
+    chart.style.setProperty("--ie-both","url(#"+rim.id+")");
+  }
   for (const kind of unique(["plain",...data.edges.map(e=>e.change?.kind || "plain")])) {
     const marker = svg("marker",{id:id+"-"+kind,markerWidth:6,markerHeight:6,refX:5.9,refY:3,orient:"auto"});
     marker.append(svg("path",{class:"ie-"+kind,d:"M0 0L6 3L0 6Z",fill:"var(--diff-line, #476777)"}));
@@ -578,7 +586,7 @@ function picture(data,box,interactive) {
   chart.append(defs);
   // Keep wide line targets behind all labels, including when a path
   // crosses another arrow's label. The label always wins that click.
-  const hits=svg("g",{"aria-hidden":"true"});
+  const hits=svg("g",{class:"ie-hits","aria-hidden":"true"});
   if (interactive) chart.append(hits);
   const labels=[];
   for (const [i,e] of data.edges.entries()) {

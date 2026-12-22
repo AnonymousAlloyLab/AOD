@@ -37,6 +37,11 @@ async function exercise(browser,width,height) {
       assert(await before.locator('.ie-canvas').evaluate(c=>
         c.scrollWidth<=c.clientWidth+1 && c.scrollHeight<=c.clientHeight+1),
         name+' full desktop should show the entire classroom');
+      await before.locator('.ie-node[data-atom="Person$0"]').click();
+      await page.mouse.move(10,10);
+      assert.deepEqual(await page.locator('.ie-directions').allTextContents(),['1 in 1 out','4 out 1 loop']);
+      await snap('neighbors');
+      await page.keyboard.press('Escape');
       for (const side of ['before','after']) {
         await page.locator('#'+side+' .ie-relation').selectOption('Class.Groups');
         await page.click('#'+side+' .ie-diff-summary');
@@ -74,6 +79,7 @@ async function exercise(browser,width,height) {
       const [a,b]=await page.locator('.ie-change-filters').evaluateAll(
         bars=>bars.map(bar=>bar.getBoundingClientRect().bottom));
       assert(Math.abs(a-b)<=1,'Related controls should line up when only one side has a source filter');
+      assert.deepEqual(await page.locator('.ie-directions').allTextContents(),['16 out 1 loop','1 in 1 out 1 loop']);
     }
     if (width<=705 && (id===24167 || id===6)) {
       const atom = id===24167 ? 'Node$0' : 'Person$0';

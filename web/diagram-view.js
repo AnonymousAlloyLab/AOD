@@ -228,6 +228,72 @@ export function diagramView() {
 
 const arrowKey = row=>JSON.stringify([row[0],row.at(-1)]);
 
+// A drawn arrow represents a directed pair, even when it bundles several
+// tuples. Middle arguments label the arrow but are not its endpoints.
+export function indexNeighbors(pairs) {
+  const index=new Map();
+  function connect(atom,other,i,direction) {
+    if (!index.has(atom)) index.set(atom,{
+      edges:new Map(), nodes:new Map(), incoming:0, outgoing:0, loop:0
+    });
+    const group=index.get(atom);
+    group.edges.set(i,direction);
+    group[direction]++;
+    if (atom!==other) group.nodes.set(other,group.nodes.has(other) ? "both" : direction);
+  }
+  pairs.forEach(({from,to},i)=>{
+    if (from===to) connect(from,to,i,"loop");
+    else {
+      connect(from,to,i,"outgoing");
+      connect(to,from,i,"incoming");
+    }
+  });
+  return index;
+}
+
+// Each tree has its own visible pairs. Never project a removed connection
+// onto the edited tree, or infer connections hidden by a filter.
+function neighborView(chart,pairs,{nodes,edges,hits,overlays}) {
+  const index=indexNeighbors(pairs);
+  const marked=[];
+  function highlight(element,direction) {
+    element.dataset.neighbor=direction;
+    marked.push(element);
+  }
+  return atom=>{
+    for (const element of marked) delete element.dataset.neighbor;
+    marked.length=0;
+    const group=index.get(atom);
+    chart.classList.toggle("ie-has-neighbors",!!group);
+    if (!group) return;
+    for (const [other,direction] of group.nodes) highlight(nodes.get(other),direction);
+    for (const [i,direction] of group.edges) {
+      // Use the wide hit path as a highlight behind the signed line.
+      for (const el of [hits[i],edges[i],overlays[i]]) highlight(el,direction);
+    }
+    return group;
+  };
+}
+
+function describeNeighbors(caption,group) {
+  if (!group) {
+    caption.append(" · No visible edges");
+    return;
+  }
+  const counts=document.createElement("span");
+  counts.className="ie-directions";
+  counts.title="Visible arrows, counting each self-loop once";
+  for (const [key,label] of [["incoming","in"],["outgoing","out"],["loop","loop"]]) {
+    if (!group[key]) continue;
+    const tag=document.createElement("span");
+    tag.dataset.direction=key;
+    tag.textContent=group[key]+" "+label;
+    if (counts.childElementCount) counts.append(" ");
+    counts.append(tag);
+  }
+  caption.append(" ",counts);
+}
+
 // Keep the original change indices in display order. An atom can also be
 // a middle argument, or occur more than once in a single changed tuple.
 export function indexChanges(entries) {
@@ -255,7 +321,7 @@ export function indexChanges(entries) {
 // fields and several middle atoms, even when its endpoints do not change.
 export function diagramHighlights(camera) {
   const groups = new Map();
-  const lists = [];
+  const lists = [], neighbors = [];
   let lookup, scope, filtered=false;
   let pinned, dismiss, captions, missing, selectedRows=[], position=0;
   const marks = {hover:[], selected:[], focus:[]};
@@ -344,8 +410,10 @@ export function diagramHighlights(camera) {
       if (expand && item && lists[item.side ?? 1]) revealSelection(item.side ?? 1);
       for (const [side,caption] of captions.entries()) {
         const local=active.find(group=>group.side===side);
+        const atom=local && !item.fields ? item.key : undefined;
+        const group=neighbors[side](atom);
         caption.textContent = !active.length ? "" : (local || active[0]).name+
-          (active.length===1 ? " · No visible match" : "");
+          (active.length===1 && !atom ? " · No visible match" : "");
         if (item?.entry) {
           const {kind,text}=item.entry;
           caption.textContent=local ? (kind==="added" ? "+ " : "− ")+text :
@@ -359,6 +427,7 @@ export function diagramHighlights(camera) {
             caption.closest(".ie-diagram").querySelector(".ie-graph").append(missing);
           }
         }
+        if (atom) describeNeighbors(caption,group);
         caption.title=caption.textContent;
       }
     }
@@ -471,11 +540,15 @@ export function diagramHighlights(camera) {
         };
       }
 
+      const nodes=new Map();
       chart.querySelectorAll(".ie-node").forEach(node=>{
         const {atom}=node.dataset;
+        nodes.set(atom,node);
         watch(node,{kind:"atom",atom},atom);
       });
-      chart.querySelectorAll(".ie-edge").forEach((edge,i)=>{
+      const edges=chart.querySelectorAll(".ie-edge");
+      neighbors[side]=neighborView(chart,scenes[side].pairs,{nodes,edges,hits,overlays});
+      edges.forEach((edge,i)=>{
         const {from,to,rows}=scenes[side].pairs[i];
         const fields=[...new Set(rows.map(r=>r.field))].join(", ");
         watch(edge,{kind:"edge",rows},from+" → "+to+" · "+fields,hits[i],overlays[i]);

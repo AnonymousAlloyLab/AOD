@@ -280,6 +280,14 @@
   color:#4c36a2; font:600 12px/1.5 var(--ie-type);
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
 }
+.ie-directions {
+  display:inline-flex; gap:4px; vertical-align:middle;
+  font:600 12px/1.35 var(--sans); white-space:nowrap;
+}
+.ie-directions span { padding:1px 5px; border-radius:5px; color:var(--direction); }
+.ie-directions [data-direction=incoming] { background:#def2ff; }
+.ie-directions [data-direction=outgoing] { background:#fbe7f3; }
+.ie-directions [data-direction=loop] { background:#eeeaff; }
 .ie-diagram .ie-peer,.ie-comparison:has(.ie-selection:empty) { display:none; }
 @media(max-width:705px) {
   .ie-viewer > .ie-diagram .ie-wrap:has(.ie-change-filters:not([hidden])) ~ .ie-canvas:not(.ie-locating) {
@@ -299,6 +307,24 @@
 .ie-graph [role=option] { cursor:pointer; outline:none; }
 .ie-graph :is([role=option],[role=button],.ie-hit) { -webkit-tap-highlight-color:transparent; }
 .ie-edge[role=option] path { pointer-events:none; }
+/* Keep the signed line, arrowhead, and fill visible inside each highlight.
+   A node reached in both directions uses a split rim. */
+.ie-diagram :is([data-direction=incoming],[data-neighbor=incoming]) { --direction:#00669e; }
+.ie-diagram :is([data-direction=outgoing],[data-neighbor=outgoing]) { --direction:#9b2b73; }
+.ie-diagram :is([data-direction=loop],[data-neighbor=loop]) { --direction:#5941b3; }
+.ie-graph stop { stop-color:var(--direction); }
+.ie-graph [data-neighbor=both] { --direction:var(--ie-both); }
+/* Composite the highlights together so a shared route stays translucent. */
+.ie-has-neighbors .ie-hits { opacity:.16; }
+.ie-graph .ie-hit[data-neighbor] { stroke:var(--direction); stroke-linejoin:round; }
+.ie-graph .ie-node[data-neighbor] .ie-box {
+  stroke:var(--direction); stroke-width:2.8;
+}
+.ie-graph .ie-edge[data-neighbor] path {
+  stroke:var(--diff-line,var(--direction)); stroke-width:2.7;
+}
+.ie-graph [data-neighbor] { --ie-highlight:var(--direction); --ie-weight:2; }
+.ie-has-neighbors .ie-edge:not([data-neighbor],.ie-linked-hover,.ie-linked-focus) path { opacity:.38; }
 .ie-graph :is(.ie-linked-hover,.ie-linked-focus) {
   --ie-highlight:#066ba9;
   --ie-glow:#5bbefd;

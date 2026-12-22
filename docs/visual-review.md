@@ -12,6 +12,17 @@ original. Its purple outline stays in both trees while you hover over
 
 ![Both trees with the same selected arrow and hovered atom at 1360 × 880](screenshots/compare.png)
 
+## Compare an atom’s connections
+
+In [submission 6](http://127.0.0.1:8791/#6), choose **All relations** on
+both sides and select `Person$0`. In the original, `Person$1` has a blue
+outline because its `Tutors` arrow points to `Person$0`. In the edit, the
+arrow reverses and `Person$1` has a pink outline. The counts change from
+one incoming and one outgoing arrow to four outgoing arrows and one loop.
+The dashed red line and green additions still identify the edits.
+
+![The Tutors arrow between Person$0 and Person$1 reverses, and the edit adds a self-loop](screenshots/neighbors.png)
+
 ## Locate a change
 
 In the same submission, filter both trees to `Class.Groups`. Open **17 changes**
@@ -36,7 +47,8 @@ In [submission 58227](http://127.0.0.1:8791/#58227), select `File$0` in
 **Your edit** and choose **Related**. Both lists narrow from nine changes
 to four. The highlighted rows show the new atom and its membership in
 `Trash`. The two remaining rows show an outgoing link to `File$2` and an
-incoming link from it. Select either link to inspect it, then choose
+incoming link from it. The split outline around `File$2` marks those two
+directions. Select either link to inspect it, then choose
 **All changes** to see all nine rows again.
 
 ![Four changes involving File$0 including both directions of File.link](screenshots/related.png)
@@ -77,7 +89,8 @@ dialog fit, zoom reset and atom lookup in selected combinations. Touch
 input and device scaling are emulated by Chromium. Run
 `node tests/diagram-selection-browser.cjs` to check selection in both
 directions, `node tests/diagram-related-browser.cjs` to check the related
-change filter and `node tests/responsive-shell-browser.cjs` to check the
+change filter, `node tests/diagram-neighbors-browser.cjs` to check the
+highlighted connections and `node tests/responsive-shell-browser.cjs` to check the
 landscape submission drawer and the narrow recovery table.
 
 Review the files in `.cache/visual-review/` for readability, clipped
@@ -87,6 +100,7 @@ To refresh the examples after inspection, run
 
 ```sh
 cp .cache/visual-review/1360x880-6-compare.png docs/screenshots/compare.png
+cp .cache/visual-review/1920x1080-6-neighbors.png docs/screenshots/neighbors.png
 cp .cache/visual-review/1920x1080-6-change.png docs/screenshots/change.png
 cp .cache/visual-review/1920x1080-6-selection.png docs/screenshots/selection.png
 cp .cache/visual-review/1360x1080-58227-related.png docs/screenshots/related.png
