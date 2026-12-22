@@ -1,0 +1,59 @@
+# Comparing Alloy instances across screen sizes
+
+Start [AOD locally](../README.md#start), open a submission below and choose
+**Diagrams ↓**. The screenshots come from Chromium with the bundled v3.8 data.
+
+## Follow one arrow across two trees
+
+In [submission 6](http://127.0.0.1:8791/#6), filter both sides to
+`Person.Teaches`. Select the arrow from `Person$0` to `Class$2` in the
+original. Its purple outline stays in both trees while you hover over
+`Person$0` in the edit. The other arrows still show additions and removals.
+
+![Both trees with the same selected arrow and hovered atom at 1360 × 880](screenshots/compare.png)
+
+## Jump between trees on a phone
+
+In [submission 24167](http://127.0.0.1:8791/#24167), tap `Node$0`, then
+**Your edit ↓**. Tap the outlined atom in the edit to open its controls.
+**↑ Original** returns to the same atom. Selecting a node preserves answers.
+Changing the instance starts a fresh dialogue.
+
+<img src="screenshots/phone.png" width="390" alt="Editable Node$0, the original shortcut and atom controls on a 390 × 844 phone">
+
+## Explore a dense graph on a tablet
+
+[Submission 26435](http://127.0.0.1:8791/#26435) has 2,448 transition
+tuples in the original. The initial source filter displays the 137 tuples
+from `State$0`. Select it to compare its membership across trees.
+Choose **All sources** to see the full relation.
+
+<img src="screenshots/tablet.png" width="768" alt="State$0 outlined in both trees with different membership at 768 × 1024">
+
+## Switch between overview and detail
+
+In [submission 11281](http://127.0.0.1:8791/#11281), expand the original,
+select **All sources** and choose **Fit**. All 67 atoms fit inside the
+overview. At this scale, use the shape to navigate. For readable labels,
+choose **Find atom** or select an item and click the zoom percentage.
+With no selection, the percentage returns to the root at 100%.
+
+## Repeat the review
+
+With [the test dependencies](../README.md#verification) and the loopback
+server running, use `node tests/diagram-responsive-browser.cjs`. The test
+opens each of the four submissions at 320 × 640, 390 × 844, 768 × 1024,
+1360 × 880 and 1920 × 1080 CSS pixels. It also checks phone navigation,
+dialog fit, zoom reset and atom lookup in selected combinations. Touch
+input and device scaling are emulated by Chromium.
+
+Review the files in `.cache/visual-review/` for readability, clipped
+controls and missing highlights. The checks assert geometry and behavior
+without requiring pixel-identical fonts across operating systems.
+To refresh the examples after inspection, run
+
+```sh
+cp .cache/visual-review/1360x880-6-compare.png docs/screenshots/compare.png
+cp .cache/visual-review/390x844-24167-edit.png docs/screenshots/phone.png
+cp .cache/visual-review/768x1024-26435-source.png docs/screenshots/tablet.png
+```

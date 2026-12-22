@@ -103,8 +103,16 @@ export function diagramView() {
   }
 
   function reflow() {
-    readout();
     align();
+    for (const pane of panes) {
+      if (!wide(pane)) continue;
+      const {canvas}=pane;
+      // Wrapped filters and legends take more room on phones. Fit the
+      // overview inside the dialog itself, including these controls.
+      const space=canvas.closest(".ie-diagram").offsetHeight-canvas.offsetHeight;
+      canvas.style.setProperty("--ie-toolbar-height",space+2+"px");
+    }
+    readout();
     restore();
   }
 
@@ -117,6 +125,7 @@ export function diagramView() {
   function listen(pane) {
     const {canvas,chart} = pane;
     observer.observe(canvas.closest(".ie-instance"));
+    observer.observe(canvas.closest(".ie-diagram"));
     observer.observe(canvas);
     canvas.onscroll = () => {
       if (!canvas.isConnected || !canvas.clientWidth) return;
@@ -242,7 +251,8 @@ export function diagramHighlights() {
         const peer = figures[1-side].querySelector(".ie-canvas");
         const selection = peer.querySelector("g.ie-linked-selected");
         const target = selection?.querySelector(".ie-edge-label") || selection || peer;
-        target.scrollIntoView({block:"center",inline:"nearest"});
+        target.scrollIntoView({block:"nearest",inline:"nearest"});
+        peer.scrollIntoView({block:"center",inline:"nearest"});
         peer.focus({preventScroll:true});
       };
       const options = [];

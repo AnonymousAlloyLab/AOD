@@ -6,6 +6,13 @@ examples. The app runs locally and includes the corpus, example pairs, and
 Alloy runtime. All 42,820 incorrect submissions have a v3.8 source edit
 target. The 18,778 correct controls stay unscored for edit recovery.
 
+![An atom outlined in blue and its selected teaching relation in purple in both trees](docs/screenshots/compare.png)
+
+In [submission 6](http://127.0.0.1:8791/#6), filter both trees to
+`Person.Teaches`. Select the arrow to `Class$2`, then hover over
+`Person$0` to see the two highlights together.
+[See the phone and tablet examples](docs/visual-review.md).
+
 ## Start
 
 Use Linux with Python 3.10 or newer, a JDK with `java` and `javac` (tested
@@ -303,6 +310,11 @@ node tests/diagram-responsive-browser.cjs
 node tests/diagram-diff-corpus.mjs
 node tests/recovery-browser.cjs
 ```
+
+The [GitHub checks](https://github.com/AnonymousAlloyLab/AOD/actions/workflows/checks.yml)
+run on pushes to `main` and on pull requests. The responsive test saves
+screenshots in `.cache/visual-review/`. Each run uploads them as
+`diagram-screenshots` for 14 days.
 
 The corpus checks run independently of the server and update the replay reports.
 The first two checks use five workers.

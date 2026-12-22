@@ -143,7 +143,11 @@
 }
 .ie-wide::backdrop { background:#142f40a6; }
 .ie-wide .ie-diagram { padding:14px; }
-.ie-wide .ie-canvas { --ie-limit: 72dvh; min-height: min(360px,52dvh); }
+.ie-wide .ie-canvas {
+  --ie-limit: clamp(min(180px,35dvh),94dvh - var(--ie-toolbar-height,180px),72dvh);
+  min-height:min(360px,52dvh,var(--ie-limit));
+}
+.ie-viewer > .ie-diagram .ie-canvas { scroll-margin-block:var(--bar-offset,80px) 54px; }
 
 /* Editing is confined to the contrast. The comparison and question graphs
    share the same geometry without exposing editing affordances. */
@@ -232,6 +236,7 @@
 .ie-diagram .ie-peer,.ie-comparison:has(.ie-selection:empty) { display:none; }
 @media(max-width:705px) {
   .ie-viewer > .ie-diagram .ie-comparison { display:flex; }
+  .ie-viewer > .ie-diagram .ie-selection { white-space:normal; }
   .ie-viewer > .ie-diagram .ie-peer { display:block; margin-left:auto; flex:none; }
   .ie-diagram .ie-head .ie-wrap { flex:1 0 auto; justify-content:flex-end; gap:4px; }
   .ie-diagram button { min-height:32px; }
@@ -242,6 +247,7 @@
 /* Linked outlines remain distinct from the set and difference fills.
    The overlay <use> inherits the same color as its underlying arrow. */
 .ie-graph [role=option] { cursor:pointer; outline:none; }
+.ie-graph :is([role=option],[role=button],.ie-hit) { -webkit-tap-highlight-color:transparent; }
 .ie-edge[role=option] path { pointer-events:none; }
 .ie-graph :is(.ie-linked-hover,.ie-linked-focus) {
   --ie-highlight:#066ba9;

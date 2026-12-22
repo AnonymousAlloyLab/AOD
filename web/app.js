@@ -34,7 +34,7 @@ function request(s,route,args){
 function scrollMain(){window.scrollTo(0,0)}
 const bar=document.querySelector('.bar');
 new ResizeObserver(()=>{
-  document.documentElement.style.setProperty('--bar-offset',bar.offsetHeight+12+'px');
+  document.documentElement.style.setProperty('--bar-offset',bar.offsetHeight+8+'px');
 }).observe(bar);
 function stepScroll(){if($('case').getBoundingClientRect().top<0)$('editStep').closest('.steps').scrollIntoView({block:'start'})}
 function dialog(title,...content){

@@ -51,6 +51,7 @@ aside{height:calc(100dvh - 66px);position:sticky;top:66px;display:flex;flex-dire
 .pager{padding:10px 17px;border-top:1px solid var(--edge)}
 .pager button{padding:6px 12px}
 main{margin:0 auto;max-width:1500px;width:100%;padding:22px clamp(18px,2.7vw,42px) 38px;min-width:0}
+@media(min-width:1600px){main{max-width:1640px;padding-inline:24px}}
 #crumb .mono{font-weight:600;color:var(--green);font-size:13px}
 #reset{font-size:13px}
 #meta{margin-bottom:16px}

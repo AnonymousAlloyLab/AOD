@@ -509,7 +509,8 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   }
   const bind = actions && diagramEditor({figure, canvas, schema, frame, state, actions, html, links});
   if (diff && !actions) {
-    const linked=html("div","linked","Hover or select to compare · Drag to pan");
+    const gesture=matchMedia("(hover: hover)").matches ? "Hover or select" : "Tap";
+    const linked=html("div","linked",gesture+" to compare · Drag to pan");
     canvas.before(linked);
   }
   if (links) {
@@ -542,6 +543,7 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
       camera.zoom(canvas,1,finder.value);
       links?.find(finder.value,actions ? 1 : 0);
       finder.selectedIndex=0;
+      canvas.scrollIntoView({block:"nearest",inline:"nearest"});
       canvas.focus({preventScroll:true});
     };
     controls.append(finder);

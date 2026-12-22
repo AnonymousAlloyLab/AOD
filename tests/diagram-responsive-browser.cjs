@@ -33,6 +33,26 @@ async function exercise(browser,width,height) {
     ]);
     assert(card>=bar-1 && card<height,name+' expected card top '+card+' between '+bar+' and '+height);
 
+    if (width===1920 && id===6) {
+      assert(await before.locator('.ie-canvas').evaluate(c=>
+        c.scrollWidth<=c.clientWidth+1 && c.scrollHeight<=c.clientHeight+1),
+        name+' full desktop should show the entire classroom');
+    }
+    if (width===1360 && id===6) {
+      for (const side of ['before','after']) {
+        await page.locator('#'+side+' .ie-relation').selectOption('Person.Teaches');
+      }
+      await before.locator('.ie-edge[data-from="Person$0"][data-to="Class$2"] .ie-edge-label')
+        .click({position:{x:5,y:8}});
+      await page.locator('#after .ie-node[data-atom="Person$0"]').hover();
+      assert.equal(await page.locator('g.ie-edge.ie-linked-selected').count(),2);
+      assert.equal(await page.locator('g.ie-node.ie-linked-hover').count(),2);
+      await snap('compare');
+    }
+    if (width===768 && id===26435) {
+      await before.locator('.ie-node[data-atom="State$0"]').tap();
+      await snap('source');
+    }
     if (width<=705 && (id===24167 || id===6)) {
       const atom = id===24167 ? 'Node$0' : 'Person$0';
       const selector = '.ie-node[data-atom="'+atom+'"]';
@@ -50,6 +70,18 @@ async function exercise(browser,width,height) {
         });
         assert(visible,name+' selection hidden in '+to);
       }
+      if (id===24167) {
+        await before.locator('.ie-peer').tap();
+        await page.locator('#after '+selector).tap();
+        await snap('edit');
+      } else {
+        const finder=page.locator('#after .ie-find');
+        await finder.evaluate(el=>el.scrollIntoView({block:'end'}));
+        await finder.selectOption('Person$1');
+        await snap('locate');
+        const pin=await page.locator('#after .ie-node.ie-linked-selected').boundingBox();
+        assert(pin.y>=bar && pin.y+pin.height<=height,name+' Find left atom outside screen');
+      }
     }
 
     if ((id===26435 && width<=705) || (id===11281 && width>=1360)) {
@@ -61,6 +93,8 @@ async function exercise(browser,width,height) {
       const dimensions = await wide.locator('.ie-canvas').evaluate(c=>
         [c.scrollWidth-c.clientWidth,c.scrollHeight-c.clientHeight]);
       assert(dimensions.every(n=>n<=1),name+' Fit overflow in x,y: '+dimensions);
+      assert(await wide.evaluate(dialog=>dialog.scrollHeight<=dialog.clientHeight+1),
+        name+' overview clipped by dialog');
       await wide.locator('.ie-actual').click();
       await snap('actual');
       const scale = await wide.locator('svg.ie-graph').evaluate(svg=>svg.getScreenCTM().a);
