@@ -34,7 +34,12 @@ jobs:
       - name: Install Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
-          npx playwright install --with-deps chromium --only-shell
+          npx playwright install chromium --only-shell
+          # The hosted image usually has the runtime libraries already.
+          # Avoid updating unrelated system packages on every push.
+          if ! node -e "require('playwright').chromium.launch().then(browser => browser.close())"; then
+            npx playwright install-deps chromium
+          fi
       - name: Exercise the local app and capture screenshots
         run: |
           python3 -B server.py &
