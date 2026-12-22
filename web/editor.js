@@ -1,4 +1,4 @@
-import {diagram,compareFrames,planDiagrams,revealChange} from "./diagram.js";
+import {diagram,compareFrames,planDiagrams,revealChange,directionChanges} from "./diagram.js";
 import {diagramView,diagramHighlights} from "./diagram-view.js";
 
 // A snapshot has one set of tuples per relation per frame. Atom names are
@@ -48,9 +48,14 @@ export function renderPair(before, after, schema, original, edited, onChange) {
 // entries each own a separate camera with no comparison or linked events.
 function renderViews(schema, bindings) {
   const camera = diagramView();
-  const links = bindings.length===2 ? diagramHighlights(camera) : null;
+  const links = bindings.length===2 ? diagramHighlights(camera,refocus) : null;
   const views = bindings.map(([container,data,change]) => instanceView(container,schema,data,change,refresh));
-  function refresh(index,focus) {
+  function refocus(atom,direction,reveal=false) {
+    // A newly selected neighbor may be outside the saved source branch.
+    if (reveal) for (const view of views) revealChange(schema,view,{atom});
+    refresh(null,atom,direction,!direction && !reveal ? atom : null);
+  }
+  function refresh(index,focus,direction=null,retainAtom=null) {
     if (index != null) for (const view of views) view.align(index);
     const [left,right] = views;
     const diff = right && compareFrames(schema, left.frame, right.frame);
@@ -58,14 +63,15 @@ function renderViews(schema, bindings) {
       diff.context = left.active === right.active ? "Comparing frame "+(left.active+1) :
         "Original frame "+(left.active+1)+" → edited frame "+(right.active+1);
     }
-    const scenes = planDiagrams(schema,views,diff);
+    if (direction) direction={...direction,indices:directionChanges(diff.entries,views,direction)};
+    const scenes = planDiagrams(schema,views,diff,direction,retainAtom);
     function visit(row,side) {
       const entry=diff.entries[row];
       // Navigation never commits an edit or restarts a dialogue.
       let redraw=!!right.view.edit;
       right.view.edit=null;
-      for (const view of views) if (revealChange(schema,view,entry)) redraw=true;
-      links.change(entry,row,side,redraw ? refresh : null);
+      if (!direction) for (const view of views) if (revealChange(schema,view,entry)) redraw=true;
+      links.change(entry,row,side,redraw ? ()=>refresh(null,undefined,direction) : null);
     }
     const figures = views.map((v,i)=>v.draw({
       scene:scenes[i],diff,camera,refresh,links,visit:row=>visit(row,i)

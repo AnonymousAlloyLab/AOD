@@ -60,6 +60,14 @@ async function exercise(browser,width,height) {
       await snap('selection');
     }
     if (width===1360 && id===6) {
+      await before.locator('.ie-node[data-atom="Person$0"]').click();
+      await before.locator('.ie-directions button[data-direction="outgoing"]').click();
+      await page.mouse.move(10,10);
+      await snap('outgoing');
+      // Start the independent hover comparison with both cards in view.
+      await page.reload();
+      await page.waitForSelector('#crumb :text("#6")');
+      await page.click('#jumpInstance');
       for (const side of ['before','after']) {
         await page.locator('#'+side+' .ie-relation').selectOption('Person.Teaches');
       }
@@ -79,7 +87,14 @@ async function exercise(browser,width,height) {
       const [a,b]=await page.locator('.ie-change-filters').evaluateAll(
         bars=>bars.map(bar=>bar.getBoundingClientRect().bottom));
       assert(Math.abs(a-b)<=1,'Related controls should line up when only one side has a source filter');
-      assert.deepEqual(await page.locator('.ie-directions').allTextContents(),['16 out 1 loop','1 in 1 out 1 loop']);
+      assert.deepEqual(await page.locator('.ie-directions').allTextContents(),['0/16 in 16 out 1 loop','1 in 1 out 1 loop']);
+      const incoming=before.locator('.ie-directions button[data-direction="incoming"]');
+      await incoming.tap();
+      await snap('incoming');
+      const control=await incoming.boundingBox();
+      assert(control.y>=bar && control.y+control.height<=height,name+' filter obscured');
+      assert(await before.locator('.ie-canvas').evaluate(c=>c.scrollWidth<=c.clientWidth+1),
+        name+' incoming branch should fit the pane width');
     }
     if (width<=705 && (id===24167 || id===6)) {
       const atom = id===24167 ? 'Node$0' : 'Person$0';

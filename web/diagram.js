@@ -190,10 +190,10 @@ function differences(diff,state,visit,links,side) {
       list.scrollTop+=rect.top-area.top+(rect.height-area.height)/2;
     }
   }
-  function select({selectedRows,position:current,expand,scope,filtered}) {
+  function select({selectedRows,position:current,expand,scope,filtered,direction}) {
     buttons.get(selected[position])?.removeAttribute("aria-current");
     for (const index of selected) buttons.get(index)?.setAttribute("aria-pressed","false");
-    const next=filtered ? scope.related : null;
+    const next=direction?.indices ?? (filtered ? scope.related : null);
     if (next!==subset) {
       subset=next;
       buttons.clear();
@@ -201,22 +201,25 @@ function differences(diff,state,visit,links,side) {
       list.scrollTop=0;
     }
     filters.hidden=!scope;
-    all.setAttribute("aria-pressed",String(!filtered));
-    related.setAttribute("aria-pressed",String(filtered));
+    all.setAttribute("aria-pressed",String(!direction && !filtered));
+    related.setAttribute("aria-pressed",String(!direction && filtered));
     if (scope) {
       related.lastChild.textContent=count(scope.related.length);
       related.setAttribute("aria-label","Changes related to "+scope.label+" ("+count(scope.related.length)+")");
       related.title="Show only changes involving "+scope.label+" in both lists";
     }
     const n=subset?.length ?? entries.length;
-    title.textContent=count(n)+(n===1 ? " change" : " changes")+(filtered ? " · "+scope.label : "");
-    list.setAttribute("aria-label",filtered ? "Changes related to "+scope.label : "All changes in the displayed frames");
+    const labelForDirection={incoming:"Incoming",outgoing:"Outgoing",loop:"Self-loops"};
+    const subject=direction ? labelForDirection[direction.kind]+" · "+direction.atom : filtered ? scope.label : "";
+    title.textContent=count(n)+(n===1 ? " change" : " changes")+(subject ? " · "+subject : "");
+    list.setAttribute("aria-label",direction ? subject+" changes" :
+      filtered ? "Changes related to "+scope.label : "All changes in the displayed frames");
     selected=selectedRows;
     position=current;
     nav.hidden=selected.length<2;
     const label=filtered && selected.length<n ? "Direct " : "Match ";
     status.textContent=nav.hidden ? "" : label+(position+1)+" of "+selected.length;
-    details.classList.toggle("ie-matched",filtered || selected.length>0);
+    details.classList.toggle("ie-matched",!!direction || filtered || selected.length>0);
     if (expand) details.open=true;
     // When starting in a tree or stepping through matches, discard any
     // previous scroll offset so equal-width lists line up on the same row.
@@ -314,9 +317,26 @@ function graph(schema, frame, ids, pairs, diff, relation) {
   return {nodes:[...nodes.values()], edges};
 }
 
+// Only endpoints determine direction. Keep self-loops in a separate bucket
+// and keep the original change IDs for list-to-tree navigation.
+export function arrowDirection(atom,from,to) {
+  if (from===atom) return to===atom ? "loop" : "outgoing";
+  if (to===atom) return "incoming";
+}
+
+export function directionChanges(entries,views,{atom,kind}) {
+  const indices=[];
+  entries.forEach(({row,field,kind:action},i)=>{
+    if (!row || arrowDirection(atom,row[0],row.at(-1))!==kind) return;
+    const {relation}=views[action==="added" ? 1 : 0].view;
+    if (!relation || relation===field) indices.push(i);
+  });
+  return indices;
+}
+
 // First determine what each side actually shows. Filtering one diagram
 // never adds or removes nodes or tuples in its neighbor.
-function project(schema, {frame,view}, diff) {
+function project(schema, {frame,view}, diff, direction, retainAtom) {
   const all=tuples(schema,frame);
   const ids=unique(schema.sigs.flatMap(s=>frame[s.name])).sort(natural);
   const sources=unique(all.map(e=>e.from));
@@ -325,21 +345,31 @@ function project(schema, {frame,view}, diff) {
   if (view.source && !sources.includes(view.source)) delete view.source;
   if (view.relation && !fields.includes(view.relation)) delete view.relation;
   if (dense && sources.length && view.source==null) view.source=sources[0];
-  const pairs=all.filter(e=>!view.source || e.from===view.source)
-    .map(e=>({...e,rows:e.rows.filter(r=>!view.relation || r.field===view.relation)})).filter(e=>e.rows.length);
+  // Looking into an atom must include sources outside the current branch.
+  // Leave view.source untouched so clearing the direction restores it.
+  const available=view.relation ? all.map(e=>({...e,rows:e.rows.filter(r=>r.field===view.relation)}))
+    .filter(e=>e.rows.length) : all;
+  const pairs=direction ? available.filter(e=>arrowDirection(direction.atom,e.from,e.to)===direction.kind) :
+    view.source ? available.filter(e=>e.from===view.source) : available;
   const rows=pairs.flatMap(e=>e.rows);
-  const pinned=[view.source,view.edit?.atom].filter(a=>ids.includes(a));
-  const shown=view.source || view.relation ? unique([...rows.flatMap(r=>r.row),...pinned]).sort(natural) : ids;
+  const pinned=[view.source,view.edit?.atom,retainAtom].filter(a=>ids.includes(a));
+  const shown=direction ? ids.filter(atom=>atom===direction.atom || pairs.some(e=>e.from===atom || e.to===atom)) :
+    view.source || view.relation ? unique([...rows.flatMap(r=>r.row),...pinned]).sort(natural) : ids;
   const total=all.reduce((n,e)=>n+e.rows.length,0);
   const count=(n,total,word)=>(n===total?n:n+" of "+total)+" "+word+(total===1?"":"s");
   const summary=count(shown.length,ids.length,"atom")+" · "+count(rows.length,total,"tuple");
-  return {sources,fields,dense,pairs,summary,data:graph(schema,frame,shown,pairs,diff,view.relation)};
+  return {sources,fields,dense,pairs,available,direction,summary,data:graph(schema,frame,shown,pairs,diff,view.relation)};
 }
 
 // Route the union once. Only geometry is shared: each SVG keeps its own
 // labels, change marks, tuple identities and pointer targets.
-export function planDiagrams(schema, views, diff) {
-  const scenes=views.map(view=>project(schema,view,diff));
+export function planDiagrams(schema, views, diff, direction, retainAtom) {
+  const scenes=views.map(view=>project(schema,view,diff,direction));
+  // If the user changed both relation filters while inspecting a direction,
+  // keep the selected atom visible without adding unrelated arrows.
+  if (retainAtom && !scenes.some(s=>s.data.nodes.some(n=>n.atom===retainAtom))) {
+    views.forEach((view,i)=>{ scenes[i]=project(schema,view,diff,direction,retainAtom); });
+  }
   const nodes=new Map(), edges=new Map();
   for (const {data} of scenes) {
     for (const {atom,tags,w,h} of data.nodes) {
@@ -364,7 +394,12 @@ export function planDiagrams(schema, views, diff) {
       }
     }
   }
-  const box=layout({nodes:[...nodes.values()], edges:[...edges.values()]});
+  // Under an incoming filter all sources share one target. Arrange them
+  // as a single branch pointing into that atom, with common sources first.
+  const arrows=[...edges.values()];
+  const box=direction?.kind==="incoming" && arrows.length>1 ?
+    branches(arrows.sort((a,b)=>Number(!!b.a.shared)-Number(!!a.a.shared)),[],true) :
+    layout({nodes:[...nodes.values()],edges:arrows});
   for (const scene of scenes) {
     scene.box=box;
     for (const node of scene.data.nodes) {
@@ -391,19 +426,20 @@ function shelf(isolated,width,y) {
   return y+rowHeight;
 }
 
-// A high-degree source needs vertical space rather than a very wide row of
-// children. Keep it at the top left and branch to a column of targets.
-function branches(edges,isolated) {
-  const root=edges[0].a;
+// Keep the common endpoint at the top left, with a column of neighbors.
+function branches(edges,isolated,incoming=false) {
+  const root=incoming ? edges[0].b : edges[0].a;
+  const leaf=e=>incoming ? e.a : e.b;
+  root.depth=0;
   root.y=16; root.x=root.w/2+10;
-  const loop=edges.find(e=>e.b===root);
+  const loop=edges.find(e=>leaf(e)===root);
   const trunk=root.x+Math.max(root.w/2+18,(loop?.w||0)/2+10);
   const gap=Math.max(...edges.map(e=>e.w))+34;
   const right=trunk+gap;
-  const wide=right+Math.max(...edges.map(e=>e.b.w))+10;
+  const wide=right+Math.max(...edges.map(e=>leaf(e).w))+10;
   let y=16;
   for (const e of edges) {
-    const b=e.b;
+    const b=leaf(e);
     if(b===root) {
       e.cy=root.y+root.h+24;
       e.cx=root.x;
@@ -412,7 +448,9 @@ function branches(edges,isolated) {
     }
     b.x=right+b.w/2; b.y=y;
     e.cx=trunk+gap/2; e.cy=y+b.h/2;
-    e.d="M"+(root.x+root.w/2)+" "+(root.y+root.h/2)+" H"+trunk+" V"+e.cy+" H"+right;
+    const x=root.x+root.w/2, mid=root.y+root.h/2;
+    e.d=incoming ? "M"+right+" "+e.cy+" H"+trunk+" V"+mid+" H"+x :
+      "M"+x+" "+mid+" H"+trunk+" V"+e.cy+" H"+right;
     y+=b.h+14;
   }
   const left=Math.min(-3,...edges.map(e=>e.cx-e.w/2-6));
@@ -674,12 +712,17 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
     control.setAttribute("aria-label","Filter diagram by "+key);
     control.add(new Option(title,""));
     for (const option of options) control.add(new Option(option,option));
-    control.value=state[key]||"";
+    const suspended=key==="source" && scene.direction;
+    control.value=suspended ? "" : state[key] || "";
+    if (suspended) {
+      control.disabled=true;
+      control.title="Clear the direction filter to return to the selected source";
+    }
     control.onchange=()=>{
       links?.beforeFilter(state.edit);
       state[key]=control.value;
       state.edit=null;
-      refresh(null,state.source || null);
+      refresh(null,scene.direction?.atom || state.source || null,scene.direction);
     };
     controls.append(control);
   }
@@ -739,10 +782,11 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   tools.append(expand);
   if (wide) expanded(wide);
   const chart=picture(data,box,diff || actions);
+  if (scene.direction) chart.classList.add("ie-directional");
   canvas.append(chart);
   if (!data.nodes.length) {
     // Retain the common scroll area without inventing a node.
-    canvas.append(html("span","empty","No atoms in this frame"));
+    canvas.append(html("span","empty",scene.direction ? scene.direction.atom+" is absent in this frame" : "No atoms in this frame"));
     if (!diff) for (const b of tools.children) if (!b.classList.contains("ie-close")) b.hidden=true;
     bind?.(chart,[]);
     return figure;

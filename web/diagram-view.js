@@ -13,7 +13,11 @@ export function diagramView() {
       // into or out of the expanded dialog, without measuring scrollbars.
       chart.style.width = scale ? width*scale+"px" :
         "min(100%, "+width+"px, calc(var(--ie-limit) * "+width/height+"))";
-      chart.style.minWidth = scale || fit ? "0" : width*.74+"px";
+      // A tall filtered branch can use the full width of a narrow pane
+      // without cutting off the last characters of its neighbors.
+      const minimum=chart.classList.contains("ie-directional") ?
+        "clamp("+width*.66+"px, 100%, "+width*.74+"px)" : width*.74+"px";
+      chart.style.minWidth = scale || fit ? "0" : minimum;
       chart.closest(".ie-diagram").querySelector(".ie-fit").setAttribute("aria-pressed",String(fit));
     }
   }
@@ -275,23 +279,32 @@ function neighborView(chart,pairs,{nodes,edges,hits,overlays}) {
   };
 }
 
-function describeNeighbors(caption,group) {
-  if (!group) {
+function describeNeighbors(caption,atom,visible,available,active,choose) {
+  if (!available && !active) {
     caption.append(" · No visible edges");
     return;
   }
   const counts=document.createElement("span");
   counts.className="ie-directions";
-  counts.title="Visible arrows, counting each self-loop once";
-  for (const [key,label] of [["incoming","in"],["outgoing","out"],["loop","loop"]]) {
-    if (!group[key]) continue;
-    const tag=document.createElement("span");
+  counts.setAttribute("role","group");
+  counts.setAttribute("aria-label","Filter both diagrams and changes for "+atom);
+  for (const [key,label,name] of [["incoming","in","Incoming"],["outgoing","out","Outgoing"],["loop","loop","Self-loop"]]) {
+    const total=available?.[key] || 0, pressed=key===active;
+    if (!total && !pressed) continue;
+    const shown=active ? total : visible?.[key] || 0;
+    const tag=document.createElement("button");
+    tag.type="button";
     tag.dataset.direction=key;
-    tag.textContent=group[key]+" "+label;
+    tag.textContent=(shown===total ? total : shown+"/"+total)+" "+label;
+    const title=name+" arrows for "+atom+" ("+(shown===total ? total : shown+" of "+total+" visible")+")";
+    tag.setAttribute("aria-label",title);
+    tag.setAttribute("aria-pressed",String(pressed));
+    tag.title=title+" · "+(pressed ? "Clear direction filter" : "Filter both trees and changes across all sources");
+    tag.onclick=()=>choose(key);
     if (counts.childElementCount) counts.append(" ");
     counts.append(tag);
   }
-  caption.append(" ",counts);
+  caption.after(counts);
 }
 
 // Keep the original change indices in display order. An atom can also be
@@ -319,10 +332,10 @@ export function indexChanges(entries) {
 
 // A pair links visible projections only. An arrow can represent several
 // fields and several middle atoms, even when its endpoints do not change.
-export function diagramHighlights(camera) {
+export function diagramHighlights(camera,refocus) {
   const groups = new Map();
-  const lists = [], neighbors = [];
-  let lookup, scope, filtered=false;
+  const lists = [], neighbors = [], available = [];
+  let lookup, scope, direction, filtered=false;
   let pinned, dismiss, captions, missing, selectedRows=[], position=0;
   const marks = {hover:[], selected:[], focus:[]};
 
@@ -339,21 +352,52 @@ export function diagramHighlights(camera) {
   }
 
   function renderRows(expand) {
-    for (const view of lists) view?.select({selectedRows,position,expand,scope,filtered});
+    for (const view of lists) view?.select({selectedRows,position,expand,scope,filtered,direction});
   }
 
   function showRows(item,expand) {
     // Inspecting a row within a filtered list should leave its siblings
     // available. Only another tree selection changes the filter target.
-    if (!item?.entry || !filtered) scope=item && lookup(item);
-    if (!scope) filtered=false;
-    selectedRows=item?.entry ? [item.changeIndex] : scope?.direct || [];
+    if (direction) {
+      scope=lookup({key:direction.atom});
+      selectedRows=item?.entry ? [item.changeIndex] : item?.fields ?
+        lookup(item).direct.filter(i=>direction.indices.includes(i)) : [];
+    } else {
+      if (!item?.entry || !filtered) scope=item && lookup(item);
+      if (!scope) filtered=false;
+      selectedRows=item?.entry ? [item.changeIndex] : scope?.direct || [];
+    }
     position=0;
-    renderRows(expand && (filtered || selectedRows.length>0));
+    renderRows(expand && (!!direction || filtered || selectedRows.length>0));
+  }
+
+  // Direction applies to the pair. Keep the original atom as the anchor
+  // even while inspecting one of the filtered arrows or change rows.
+  function chooseDirection(atom,kind,side,focusSelector) {
+    const source=direction?.side ?? groups.get(atom)[0].side;
+    const next=direction?.kind===kind ? null : {atom,kind,side:source};
+    if (marks.selected.some(g=>g.fields)) dismiss?.();
+    pinned={key:atom,side:source,allowPeer:true};
+    refocus(atom,next);
+    renderRows(true);
+    camera.reflow();
+    const figure=captions[side].closest(".ie-diagram");
+    const control=figure.querySelector(focusSelector || '.ie-directions [data-direction="'+kind+'"]') ||
+      figure.querySelector(".ie-canvas");
+    control.focus({preventScroll:true});
+    requestAnimationFrame(()=>{
+      if (!control.isConnected) return;
+      camera.reflow();
+      const region=figure.querySelector(".ie-change-filters") || figure.querySelector(".ie-canvas");
+      region.scrollIntoView({block:"nearest",inline:"nearest"});
+      control.scrollIntoView({block:"nearest",inline:"nearest"});
+    });
   }
 
   function filter(relatedOnly,side) {
     filtered=relatedOnly;
+    if (direction) return chooseDirection(direction.atom,direction.kind,side,
+      relatedOnly ? ".ie-related-changes" : ".ie-all-changes");
     renderRows(true);
     camera.reflow();
     revealSelection(side);
@@ -384,6 +428,10 @@ export function diagramHighlights(camera) {
       if (bottom-filters.getBoundingClientRect().top <= innerHeight-header) {
         filters.scrollIntoView({block:"nearest",inline:"nearest"});
       }
+      const counts=captions[side].parentElement.querySelector(".ie-directions");
+      if (counts && !focus && counts.getBoundingClientRect().bottom-target.getBoundingClientRect().top < innerHeight-header) {
+        counts.scrollIntoView({block:"nearest",inline:"nearest"});
+      }
     });
   }
 
@@ -409,9 +457,11 @@ export function diagramHighlights(camera) {
       showRows(item,expand);
       if (expand && item && lists[item.side ?? 1]) revealSelection(item.side ?? 1);
       for (const [side,caption] of captions.entries()) {
+        caption.parentElement.querySelector(".ie-directions")?.remove();
         const local=active.find(group=>group.side===side);
         const atom=local && !item.fields ? item.key : undefined;
-        const group=neighbors[side](atom);
+        const anchor=direction?.atom || atom;
+        const group=neighbors[side](anchor);
         caption.textContent = !active.length ? "" : (local || active[0]).name+
           (active.length===1 && !atom ? " · No visible match" : "");
         if (item?.entry) {
@@ -427,7 +477,8 @@ export function diagramHighlights(camera) {
             caption.closest(".ie-diagram").querySelector(".ie-graph").append(missing);
           }
         }
-        if (atom) describeNeighbors(caption,group);
+        if (anchor) describeNeighbors(caption,anchor,group,available[side]?.get(anchor) || group,
+          direction?.kind,key=>chooseDirection(anchor,key,side));
         caption.title=caption.textContent;
       }
     }
@@ -435,12 +486,29 @@ export function diagramHighlights(camera) {
 
   function edit(item) {
     pinned = null;
-    mark("selected",identity(item),true);
+    const id=identity(item);
+    if (direction && !id?.fields && id?.key!==direction.atom) {
+      refocus(id?.key,null,!!id);
+      if (item) {
+        const inspector=captions[1].closest(".ie-diagram").querySelector(".ie-inspector");
+        inspector.scrollIntoView({block:"nearest"});
+        inspector.querySelector("select:enabled, button:enabled")?.focus({preventScroll:true});
+      }
+      return true;
+    }
+    mark("selected",id,true);
   }
 
   function pin(id, side) {
     dismiss?.();
     pinned={...id,side};
+    if (direction && !id.fields && id.key!==direction.atom) {
+      refocus(id.key,null,true);
+      const node=marks.selected.find(g=>g.side===side)?.element;
+      node?.focus({preventScroll:true});
+      if (lists[side]) revealSelection(side);
+      return;
+    }
     mark("selected",pinned,!id.entry);
   }
 
@@ -470,10 +538,12 @@ export function diagramHighlights(camera) {
 
   function mount(figures, scenes, editState, reset, entries) {
     groups.clear();
+    direction=scenes[0].direction;
     lookup=indexChanges(entries);
     if (reset || !entries.length) filtered=false;
     for (const mode in marks) marks[mode]=[];
     if (reset || editState || pinned?.entry) pinned=null;
+    if (direction && !editState) pinned={key:direction.atom,side:direction.side};
     captions=figures.map(figure=>figure.querySelector(".ie-selection"));
     figures.forEach((figure,side)=>{
       const canvas = figure.querySelector(".ie-canvas");
@@ -548,6 +618,7 @@ export function diagramHighlights(camera) {
       });
       const edges=chart.querySelectorAll(".ie-edge");
       neighbors[side]=neighborView(chart,scenes[side].pairs,{nodes,edges,hits,overlays});
+      available[side]=scenes[side].pairs===scenes[side].available ? null : indexNeighbors(scenes[side].available);
       edges.forEach((edge,i)=>{
         const {from,to,rows}=scenes[side].pairs[i];
         const fields=[...new Set(rows.map(r=>r.field))].join(", ");
@@ -556,6 +627,12 @@ export function diagramHighlights(camera) {
       if (!side) canvas.addEventListener("click",e=>{
         if (e.target===canvas || e.target===chart) clear();
       });
+      if (direction) figure.addEventListener("keydown",e=>{
+        if (e.key!=="Escape") return;
+        e.preventDefault();
+        e.stopPropagation();
+        chooseDirection(direction.atom,direction.kind,side);
+      },true);
       figure.addEventListener("keydown",e=>{
         if (e.key!=="Escape" || e.defaultPrevented || !marks.selected.length) return;
         e.preventDefault();
@@ -566,7 +643,9 @@ export function diagramHighlights(camera) {
     // A filter may hide the selection in its source pane, or narrow a
     // bundled edge to a subset of the previously selected fields.
     const item = pinned || identity(editState);
-    const source = matches(item).find(g=>g.side===(pinned?.side ?? 1));
+    const candidates=matches(item);
+    const source = candidates.find(g=>g.side===(pinned?.side ?? 1)) ||
+      ((direction || pinned?.allowPeer) && candidates[0]);
     const visible = source ? {key:item.key,fields:source.fields,side:source.side} : null;
     if (pinned) pinned=visible;
     mark("selected",visible);

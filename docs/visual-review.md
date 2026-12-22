@@ -23,6 +23,16 @@ The dashed red line and green additions still identify the edits.
 
 ![The Tutors arrow between Person$0 and Person$1 reverses, and the edit adds a self-loop](screenshots/neighbors.png)
 
+## Filter both trees by direction
+
+With `Person$0` selected, click **1 out** in the original or **4 out** in
+the edit. Both lists show three added tuples. The unchanged arrow to
+`Class$2` stays visible in both trees. Click a row to locate its arrow,
+then choose **1 loop** in the edit to see just the self-loop. Click
+the active count again to restore the previous view.
+
+![One original and four edited outgoing arrows with the three added tuples above both trees](screenshots/outgoing.png)
+
 ## Locate a change
 
 In the same submission, filter both trees to `Class.Groups`. Open **17 changes**
@@ -67,9 +77,15 @@ Changing the instance starts a fresh dialogue.
 [Submission 26435](http://127.0.0.1:8791/#26435) has 2,448 transition
 tuples in the original. The initial source filter displays the 137 tuples
 from `State$0`. Select it to compare its membership across trees.
-Choose **All sources** to see the full relation.
+**0/16 in** shows that the current source hides all incoming arrows.
 
 <img src="screenshots/tablet.png" width="768" alt="State$0 outlined in both trees with different membership at 768 × 1024">
+
+Choose **0/16 in** to reveal 16 incoming arrows in the original and one
+in the edit. The lists show 135 changed transition tuples. Click
+**16 in** again to return to the `State$0` source.
+
+<img src="screenshots/incoming.png" width="768" alt="The original sources form a column of arrows into State$0 next to the single edited incoming arrow">
 
 ## Switch between overview and detail
 
@@ -90,7 +106,8 @@ input and device scaling are emulated by Chromium. Run
 `node tests/diagram-selection-browser.cjs` to check selection in both
 directions, `node tests/diagram-related-browser.cjs` to check the related
 change filter, `node tests/diagram-neighbors-browser.cjs` to check the
-highlighted connections and `node tests/responsive-shell-browser.cjs` to check the
+highlighted connections, `node tests/diagram-direction-browser.cjs` to check
+the three direction filters and `node tests/responsive-shell-browser.cjs` to check the
 landscape submission drawer and the narrow recovery table.
 
 Review the files in `.cache/visual-review/` for readability, clipped
@@ -101,9 +118,11 @@ To refresh the examples after inspection, run
 ```sh
 cp .cache/visual-review/1360x880-6-compare.png docs/screenshots/compare.png
 cp .cache/visual-review/1920x1080-6-neighbors.png docs/screenshots/neighbors.png
+cp .cache/visual-review/1360x880-6-outgoing.png docs/screenshots/outgoing.png
 cp .cache/visual-review/1920x1080-6-change.png docs/screenshots/change.png
 cp .cache/visual-review/1920x1080-6-selection.png docs/screenshots/selection.png
 cp .cache/visual-review/1360x1080-58227-related.png docs/screenshots/related.png
 cp .cache/visual-review/390x844-24167-edit.png docs/screenshots/phone.png
 cp .cache/visual-review/768x1024-26435-source.png docs/screenshots/tablet.png
+cp .cache/visual-review/768x1024-26435-incoming.png docs/screenshots/incoming.png
 ```

@@ -5,7 +5,7 @@ import {createReadStream,readFileSync} from 'node:fs';
 import {createInterface} from 'node:readline';
 import {createGunzip} from 'node:zlib';
 import {changes} from '../web/dialogue.js';
-import {compareFrames,planDiagrams,revealChange} from '../web/diagram.js';
+import {compareFrames,directionChanges,planDiagrams,revealChange} from '../web/diagram.js';
 import {indexChanges,indexNeighbors} from '../web/diagram-view.js';
 
 const data = new URL('../data/',import.meta.url);
@@ -13,9 +13,17 @@ const schemas = JSON.parse(readFileSync(new URL('schemas.json',data)));
 const input = createReadStream(new URL('examples.jsonl.gz',data)).pipe(createGunzip());
 const at = ({frames,loop}, t) => frames[t] ?? frames[loop+(t-loop)%(frames.length-loop)];
 const pair = row => row[0]+'→'+row.at(-1);
+function directionOf(tuple,atom) {
+  if (!tuple) return;
+  const starts=tuple[0]===atom, ends=tuple.at(-1)===atom;
+  if (starts && ends) return 'loop';
+  if (ends) return 'incoming';
+  if (starts) return 'outgoing';
+}
 let cases = 0, sharedAtoms = 0, sharedEdges = 0, changesChecked = 0;
 let atomSelections = 0, arrowSelections = 0;
 let neighborhoods = 0;
+const projections = {incoming:0,outgoing:0,loop:0};
 for await (const line of createInterface({input})) {
   const row = JSON.parse(line);
   const schema = schemas[row.schema];
@@ -40,6 +48,7 @@ for await (const line of createInterface({input})) {
     return {nodes,links};
   }
   const old = index(a), next = index(b);
+  const views=[{frame:a,view:{}},{frame:b,view:{}}];
   // Scan the displayed changes independently of the lookup tables. A loop
   // or repeated argument contributes one row, even for an unchanged atom.
   const lookup = indexChanges(diff.entries);
@@ -48,6 +57,15 @@ for await (const line of createInterface({input})) {
     const direct = indices.filter(i=>diff.entries[i].atom===key);
     const related = indices.filter(i=>diff.entries[i].atom===key || diff.entries[i].row?.includes(key));
     assert.deepEqual(lookup({key}),{label:key,direct,related},context+' '+key);
+    // Keep original indices, excluding membership and middle-only references.
+    const expected={incoming:[],outgoing:[],loop:[]};
+    for (const i of related) {
+      const kind=directionOf(diff.entries[i].row,key);
+      if (kind) expected[kind].push(i);
+    }
+    for (const kind of Object.keys(expected)) {
+      assert.deepEqual(directionChanges(diff.entries,views,{atom:key,kind}),expected[kind],context+' '+key+' '+kind);
+    }
     atomSelections++;
   }
   const kind = (left,right,id) => !left.has(id) ? 'added' : !right.has(id) ? 'removed' : 'changed';
@@ -58,8 +76,45 @@ for await (const line of createInterface({input})) {
     const expected = pairs.has(id) ? kind(old.links,next.links,id) : undefined;
     assert.equal(diff.edge(...id.split('→'))?.kind,expected,context+' '+id);
   }
-  const views=[{frame:a,view:{}},{frame:b,view:{}}];
   const [left,right] = planDiagrams(schema,views,diff);
+  // Sample a real changed tuple every fifth case to limit layout cost.
+  // Direction ignores source filters but keeps each side's relation.
+  const sample = cases%5===0 && diff.entries.find(e=>e.row)?.row;
+  if (sample) {
+    const atom=cases%2 ? sample[0] : sample.at(-1);
+    const kind=directionOf(sample,atom), label=context+' '+atom+' '+kind;
+    const options=[left,right].map(({sources,fields},side)=>({
+      source:sources.at(-1)||'',relation:side===cases%3 ? '' : fields.at(-1)
+    }));
+    const filtered=views.map(({frame},side)=>({frame,view:{...options[side]}}));
+    const expected=indices.filter(i=>{
+      const entry=diff.entries[i];
+      const {relation}=options[Number(entry.kind==='added')];
+      return (!relation || relation===entry.field) && directionOf(entry.row,atom)===kind;
+    });
+    assert.deepEqual(directionChanges(diff.entries,filtered,{atom,kind}),expected,label);
+    const scenes=planDiagrams(schema,filtered,diff,{atom,kind});
+    for (const [side,{frame,view}] of filtered.entries()) {
+      assert.deepEqual(view,options[side],label);
+      const nodes=new Set((side ? next : old).nodes.has(atom) ? [atom] : []);
+      const rows=[];
+      for (const {name} of schema.fields) {
+        if (view.relation && view.relation!==name) continue;
+        for (const t of frame[name]) if (directionOf(t,atom)===kind) {
+          nodes.add(t[0]).add(t.at(-1));
+          rows.push(JSON.stringify([name,t]));
+        }
+      }
+      const data=scenes[side].data;
+      const actual=data.edges.flatMap(e=>{
+        assert.equal(directionOf([e.a.atom,e.b.atom],atom),kind,label);
+        return e.rows.map(r=>JSON.stringify([r.field,r.row]));
+      });
+      assert.deepEqual(actual.sort(),rows.sort(),label);
+      assert.deepEqual(new Set(data.nodes.map(n=>n.atom)),nodes,label);
+    }
+    projections[kind]++;
+  }
   // Start each jump from a valid source and relation filter. Check each
   // real match independently, including a different middle tuple value.
   for (const [side,{frame,view:initial}] of views.entries()) {
@@ -156,3 +211,4 @@ console.log('Aligned '+sharedAtoms+' shared atom boxes and '+sharedEdges+' share
 console.log('Checked filtered navigation targets for '+changesChecked+' changes in both initial frames.');
 console.log('Checked related rows for '+atomSelections+' atom selections and '+arrowSelections+' directed arrow selections.');
 console.log('Checked visible connections for '+neighborhoods+' atoms across both initial trees.');
+console.log('Checked all three directions for '+atomSelections+' atoms and sampled paired layouts',projections);

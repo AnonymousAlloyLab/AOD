@@ -54,9 +54,20 @@ visible relation, even if a middle value changed.
 Select an atom to trace its visible connections in both trees. Blue
 outlines mark incoming arrows and their sources. Pink outlines mark
 outgoing arrows and their targets. An atom linked in both directions
-has a split outline. The counts below each tree group tuples by arrow
-and count self-loops separately. Each tree follows its own filters.
-Middle arguments appear in **Related** but do not form extra arrows.
+has a split outline.
+
+Click **in**, **out** or **loop** below either tree to filter both diagrams
+and both change lists for that atom. Each count measures arrows in its
+own tree. One arrow can bundle several changed tuples. Self-loops appear
+only under **loop**. Use **Related** for memberships and tuples that
+mention the atom in a middle column.
+
+In [submission 26435](http://127.0.0.1:8791/#26435), select `State$0`.
+**0/16 in** means the source filter hides all 16 incoming arrows.
+Click that count to include every source while keeping each tree’s
+relation filter. Inspect any row, switch directions, or click the
+active count again to restore the previous source and list filters.
+Escape clears the direction first, then the selection.
 
 Use **+**, **−** or **Fit** on either tree to zoom both. Fit shows the full
 layout. For large graphs, click the zoom percentage to return to 100% at
@@ -334,6 +345,7 @@ node tests/diagram-change-browser.cjs
 node tests/diagram-selection-browser.cjs
 node tests/diagram-related-browser.cjs
 node tests/diagram-neighbors-browser.cjs
+node tests/diagram-direction-browser.cjs
 node tests/responsive-shell-browser.cjs
 node tests/diagram-highlight-browser.cjs
 node tests/diagram-responsive-browser.cjs

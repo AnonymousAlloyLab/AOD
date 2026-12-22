@@ -213,7 +213,7 @@ export function diagramEditor({figure, canvas, schema, frame, state, actions, ht
 
   function show(sel, message, initial = false) {
     state.edit = sel;
-    if (!initial) links?.edit(sel);
+    if (!initial && links?.edit(sel)) return; // Changing the anchor remounts the inspector.
     const drawing = sel?.kind === "draw";
     draw.setAttribute("aria-pressed", String(drawing));
     add.setAttribute("aria-pressed", String(sel?.kind === "add"));
