@@ -13,9 +13,19 @@ a user signs in, or a diagram changes.
 
 ## Configure a local installation
 
-On a fresh checkout, copy the [blank template](../aod.config.example.json)
+On a fresh checkout or in the extracted app, copy the [blank template](../aod.config.example.json)
 to **`aod.config.json`** in the repository root. Keep existing private
 settings if the file already exists.
+
+On Windows use PowerShell in a private user directory.
+
+```powershell
+if (-not (Test-Path .\aod.config.json)) {
+    Copy-Item .\aod.config.example.json .\aod.config.json
+}
+```
+
+On Linux or macOS use the shell.
 
 ```sh
 umask 077
@@ -26,7 +36,9 @@ chmod 600 aod.config.json
 Edit only the private copy. Inside each provider, set `token` to the API
 key, or replace it with `token_file` pointing to a one-line key file. A
 relative path starts at the configuration directory. Absolute paths and
-`~/` work too. Restart AOD after changes. Use `./run.sh --config PATH` to
+`~/` work too. On Windows use forward slashes in JSON paths or double each
+backslash. Restart AOD after changes. Use `.\run.cmd --config PATH` on
+Windows or `sh run.sh --config PATH` on Linux and macOS to
 select a different private file. With no private file the local server
 loads the blank template.
 
@@ -93,7 +105,7 @@ support bearer authentication, system and user messages, and
 unique across the menu. The optional `model` sets its upstream name and
 `label` sets the text in the menu. Custom gateways require a configured
 key. Never put credentials in a URL. Only use a gateway you trust with
-the [example data](explanations.md#what-leaves-the-computer).
+the [example data](https://github.com/AnonymousAlloyLab/AOD/blob/main/docs/explanations.md#what-leaves-the-computer).
 
 ## Enable public AI sign-in
 
@@ -107,7 +119,7 @@ providers and credentials, then change these top-level settings.
 | `verification.question` | One plain-language question written for your audience |
 | `verification.answers` | An array of accepted strings, including any spelling variants |
 | `daily_ai_limit` | Positive number of sends per account, default 20 per UTC day |
-| `account_db` | Optional private SQLite file. The default is `~/.local/state/aod/<host>/accounts.sqlite3` |
+| `account_db` | Optional private SQLite file. Defaults to `~/.local/state/aod/<host>/accounts.sqlite3` on Linux and macOS or `%LOCALAPPDATA%/AOD/site-<host>[_<port>]/accounts.sqlite3` on Windows |
 
 Use a question that a newcomer can answer without knowing Alloy. For
 example, ask “Which word in ‘red, seven, square’ names a color?” and
@@ -130,6 +142,9 @@ session. Sessions expire after 12 hours. Reopening an explanation lets
 the user sign back in without discarding the exercise.
 
 ### Host behind HTTPS
+
+For [Windows IIS](iis.md), use the packaged proxy template and a dedicated
+account directory on local NTFS. Let AOD create the directory.
 
 Run AOD as a dedicated unprivileged user with a private configuration
 and a persistent, owner-only account directory. Keep the app bound to
@@ -168,5 +183,5 @@ collection or self-service password reset.
 Before opening the site, check that a private browser window can browse,
 edit, answer and inspect previews as a guest. Register a test account,
 sign out, and verify the send action is unavailable. The automated
-[account browser test](../tests/account-browser.cjs) exercises both
+[account browser test](https://github.com/AnonymousAlloyLab/AOD/blob/main/tests/account-browser.cjs) exercises both
 profiles with a simulated HTTPS proxy and offline provider.

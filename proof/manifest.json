@@ -1,14 +1,18 @@
 {
   "schema_version": "1.0",
-  "closure_id": "aod-auth-2",
+  "closure_id": "aod-auth-3",
   "files": [
     {
+      "path": "account_storage.py",
+      "sha256": "09401a52ec784689d071a3a73f6be62938c4e98f0eead08be245446fa0ca3fc1"
+    },
+    {
       "path": "accounts.py",
-      "sha256": "d5357aaf9e3101471404b3f7d72b700ec849912d5417743678459a05db0bdc96"
+      "sha256": "5171ba93989b9f19f85cdccc0d35a54b9721478c3558bb6484d7f0420d68c3b7"
     },
     {
       "path": "ai_config.py",
-      "sha256": "9321b225814ccc71dfbca02ea9a082b7811227b19554d1c7c44aedb0fb72232a"
+      "sha256": "f9bd6c82e532dfcd5313c45098d8c4e8040a6dba4b05cebe908b6212030cce80"
     },
     {
       "path": "auth_policy.py",
@@ -44,11 +48,11 @@
     },
     {
       "path": "proof/check.py",
-      "sha256": "df151417719da598a8a5986ad8c3f6d7b1e194158b7cc2eda2a9b8c798a2eac7"
+      "sha256": "10cadba5fd555afde399daaf05274b014be85e17130b4806075fa6feb371fc87"
     },
     {
       "path": "proof/claims.json",
-      "sha256": "e4c7a6e77d4ac9a224c2961faa711d1583abb39d2982a75e688dfffa0653ba1f"
+      "sha256": "4b2f3b9dbfc20eee8ce0f7da85b349733c89b3ee5e39cb69a8218e665d07f2fa"
     },
     {
       "path": "proof/extract.py",
@@ -60,15 +64,19 @@
     },
     {
       "path": "proof/routes.py",
-      "sha256": "85ced697472767662f26ee22b66283f474a6b07418e3db18d2b2ce14edaa86e8"
+      "sha256": "b9e69fe7f64020d065449660badcbff19bcf2623d4e12cbb3af1091d301ad16b"
     },
     {
       "path": "proof/sql_extract.py",
-      "sha256": "9f83268d42327d417d7b1ef1089275ef985749f9347f7b79a101b082be0b1160"
+      "sha256": "a5018fd2cc54832c631379d39034befee130034a1e0ed9c1b5939d1d65d56d15"
+    },
+    {
+      "path": "run.py",
+      "sha256": "95395ce915704b80d3d1393c0b2451055ba6b9696f06d773295ea9fabbff5cbf"
     },
     {
       "path": "server.py",
-      "sha256": "2afdf2ead5ff65ccfcc5508e819bf4348e530ebfc0c001fb575fc3d55865cbaf"
+      "sha256": "75914d3f80a9c7193b6d79b7ea5443911e2ece5dfb640bb70e738d3f802d6b30"
     }
   ]
 }

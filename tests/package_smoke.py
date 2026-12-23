@@ -1,0 +1,122 @@
+"""Exercise a clean, unpacked AOD ZIP from outside its installation directory."""
+import argparse
+import csv
+from http.client import HTTPConnection
+from io import StringIO
+import json
+import os
+from pathlib import Path
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+
+
+def require(condition, detail):
+    if not condition:
+        raise AssertionError(detail)
+
+
+def check_files(root):
+    with zipfile.ZipFile(root/'lib/aod-evaluator.jar') as jar:
+        require({'Evaluate.class', 'Concrete.class', 'World.class'} <= set(jar.namelist()),
+                'Incomplete evaluator JAR')
+    require(not (root/'src').exists() and not (root/'.cache').exists(), 'Development tree in ZIP')
+    for path in root.rglob('*'):
+        name = path.name.lower()
+        if name == 'aod.config.example.json':
+            continue
+        require(not name.endswith(('.class', '.java', '.key', '.pem', '.pfx', '.db', '.sqlite', '.sqlite3',
+                                   '-journal', '-shm', '-wal'))
+                and not name.startswith(('.env', 'aod.config.')) and 'api_keys' not in name,
+                'Private or development file in ZIP')
+    config = json.loads((root/'aod.config.example.json').read_bytes())
+    require(config['deployment'] == 'local' and all(not (p.get('token') or p.get('token_file'))
+            for p in config['providers'].values()), 'The example must be a blank local configuration')
+
+
+def exercise(port):
+    def request(path, data=None, kind='application/json'):
+        conn = HTTPConnection('127.0.0.1', port, timeout=60)
+        try:
+            headers = {'Origin': f'http://127.0.0.1:{port}', 'Content-Type': 'application/json'}
+            body = None if data is None else json.dumps(data).encode()
+            conn.request('GET' if body is None else 'POST', path, body, headers)
+            response = conn.getresponse()
+            raw = response.read()
+            require(response.status == 200 and response.headers.get_content_type() == kind and raw,
+                    f'{path} returned HTTP {response.status} or unexpected content')
+            return json.loads(raw) if kind == 'application/json' else raw.decode('utf-8')
+        finally:
+            conn.close()
+
+    request('/', kind='text/html')
+    meta = request('/api/meta')
+    require(meta['total'] == 61598 and meta['targetCount'] == 42820, 'Incomplete catalog')
+    reports = request('/api/reports')
+    require(len(reports) == 6, 'Incomplete report set')
+    for name, rows in reports.items():
+        text = request('/api/download?report='+name, kind='text/csv')
+        require(rows and list(csv.DictReader(StringIO(text))) == rows, 'CSV mismatch in '+name)
+    case = request('/api/case?id=59861')
+    view = request('/api/explain/preview', dict(id=case['id'], kind='pair', instance=case['edited']))
+    require(view['account'] is None and view['defaultModel'] == 'gpt-6.2-sol' and view['models']
+            and not any(m['managed'] for m in view['models']), 'Expected local BYOK preview')
+    for mode in ('aod', 'mutations', 'studio'):
+        args = dict(id=case['id'], mode=mode)
+        analysis = request('/api/analyze', dict(args, edited=case['edited']))
+        require(analysis['mode'] == mode and analysis['options'], 'No options in '+mode)
+        labels = request('/api/review', dict(args, instances=[case['original'], case['edited']]))
+        require(labels == [case['accept'], not case['accept']], 'Unexpected labels in '+mode)
+        index = analysis['options'][0]['index']
+        result = request('/api/check', dict(args, indices=[index]))
+        require(result['result'] in ('equivalent', 'different'), 'Missing solver result in '+mode)
+        print('Passed Alloy analysis, review and solver check in', mode)
+
+
+def run(root, cwd):
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1', 0))
+        port = sock.getsockname()[1]
+    python = [sys.executable, '-B', '-X', 'utf8', root/'run.py']
+    guard = subprocess.run([*python, '--port', str(port), '--require-public-origin', 'https://aod.example.org'],
+                           cwd=cwd, capture_output=True, timeout=30)
+    require(guard.returncode == 2 and b'Expected public mode' in guard.stderr,
+            'The public launch guard did not reject a local configuration')
+    windows = os.name == 'nt'
+    command = [os.environ['COMSPEC'], '/d', '/c', 'call', root/'run.cmd'] if windows else python
+    with subprocess.Popen([*command, '--port', str(port)], cwd=cwd, start_new_session=not windows) as app:
+        try:
+            end = time.monotonic() + 90
+            while True:
+                require(app.poll() is None and time.monotonic() < end, 'Packaged app failed to start')
+                try:
+                    with socket.create_connection(('127.0.0.1', port), timeout=2):
+                        break
+                except (ConnectionRefusedError, TimeoutError):
+                    time.sleep(0.2)
+            exercise(port)
+        finally:
+            if app.poll() is None:
+                if windows:
+                    subprocess.run(['taskkill.exe', '/PID', str(app.pid), '/T', '/F'], check=True)
+                else:
+                    os.killpg(app.pid, signal.SIGINT)
+                    try:
+                        app.wait(10)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(app.pid, signal.SIGKILL)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', type=Path)
+    package = parser.parse_args().root.resolve()
+    check_files(package)
+    with tempfile.TemporaryDirectory() as work:
+        run(package, work)
+    check_files(package)
+    print('Portable package checks passed.')

@@ -1,0 +1,83 @@
+name: Portable AOD and native IIS
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and test the portable ZIP
+        run: |
+          python3 -B tools/package.py
+          python3 -m zipfile -e dist/AOD.zip "AOD test π"
+          python3 -B tests/package_smoke.py "AOD test π/AOD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AOD-portable
+          path: |
+            dist/AOD.zip
+            dist/AOD.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+  native:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: AOD-portable
+          path: dist
+      - name: Verify and unpack the same Linux-built distribution
+        id: unpack
+        run: |
+          python -c "from pathlib import Path; import hashlib; assert hashlib.sha256(Path('dist/AOD.zip').read_bytes()).hexdigest() == Path('dist/AOD.zip.sha256').read_text().split()[0]"
+          python -m zipfile -e dist/AOD.zip "AOD test π"
+      - name: Exercise the installed ZIP with the real solver
+        run: python -B tests/package_smoke.py "AOD test π/AOD"
+      - name: Test the ZIP behind IIS 10 and ARR over HTTPS
+        if: always() && runner.os == 'Windows' && steps.unpack.outcome == 'success'
+        shell: powershell
+        run: ./tests/native-iis.ps1 -AppRoot "AOD test π/AOD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && runner.os == 'Windows'
+        with:
+          name: native-iis
+          path: .cache/native-iis.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compile from source and exercise platform-specific storage and HTTP tests
+        if: always() && steps.unpack.outcome == 'success'
+        run: |
+          python -B run.py --compile-only
+          python -B -X utf8 -m unittest discover -s tests

@@ -2,13 +2,13 @@
 
 from contextlib import closing, contextmanager
 import hashlib
-import os
 import re
 import secrets
 import sqlite3
 import threading
 import time
 
+from account_storage import prepare_account_db
 from auth_policy import SESSION_SECONDS, can_register, can_login, live, quota_ok, next_use
 
 _HASH_SLOTS = threading.BoundedSemaphore(2)
@@ -49,15 +49,7 @@ class Accounts:
         self.question = question.strip()
         self._answers = {a.strip().casefold() for a in answers}
         self.daily_limit = daily_limit
-        self.path = path
-        # Use a private directory and create the file before SQLite opens it.
-        fd = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
-        try:
-            os.fchmod(fd, 0o600)
-            if os.fstat(fd).st_mode & 0o077:
-                raise OSError('Store the account database on a filesystem supporting private permissions.')
-        finally:
-            os.close(fd)
+        self.path = prepare_account_db(path)
         with self._db() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS users (

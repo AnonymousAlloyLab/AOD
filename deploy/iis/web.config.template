@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <system.webServer>
+    <directoryBrowse enabled="false" />
+    <caching enabled="false" enableKernelCache="false" />
+    <httpErrors existingResponse="PassThrough" />
+    <security>
+      <requestFiltering>
+        <requestLimits maxAllowedContentLength="1000000" />
+      </requestFiltering>
+    </security>
+    <rewrite>
+      <rules>
+        <clear />
+        <rule name="AOD HTTPS origin" stopProcessing="true">
+          <match url=".*" />
+          <conditions logicalGrouping="MatchAny">
+            <add input="{HTTPS}" pattern="^on$" negate="true" />
+            <add input="{HTTP_HOST}" pattern="^@@HOST@@$" negate="true" />
+          </conditions>
+          <action type="CustomResponse" statusCode="403" statusReason="Forbidden" statusDescription="Use the configured HTTPS site." />
+        </rule>
+        <rule name="AOD loopback" stopProcessing="true">
+          <match url="^[a-zA-Z0-9./_-]*$" />
+          <conditions>
+            <add input="{REQUEST_METHOD}" pattern="^(GET|POST)$" />
+          </conditions>
+          <serverVariables>
+            <set name="HTTP_X_REAL_IP" value="{REMOTE_ADDR}" replace="true" />
+          </serverVariables>
+          <action type="Rewrite" url="http://127.0.0.1:@@PORT@@/{R:0}" appendQueryString="true" />
+        </rule>
+        <rule name="No file fallback" stopProcessing="true">
+          <match url=".*" />
+          <action type="CustomResponse" statusCode="404" statusReason="Not Found" statusDescription="Unknown endpoint." />
+        </rule>
+      </rules>
+    </rewrite>
+  </system.webServer>
+</configuration>

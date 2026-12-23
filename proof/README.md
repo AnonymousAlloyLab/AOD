@@ -103,6 +103,12 @@ OS scheduling, crash recovery, TLS, randomness or resistance to stolen
 credentials. Answering a registration question cannot establish that a user
 is human.
 
+The portable launcher and account file helper are pinned in the manifest.
+Their platform-specific behavior, including Windows access control lists,
+is trusted. The proof starts at the parsed request. The
+[IIS acceptance test](../tests/native-iis.ps1) checks HTTPS proxy behavior
+separately on Windows. Replay the formal proof on Linux.
+
 ## Reproduce the proof offline
 
 Use Python 3.10 or later on Linux x86-64 and the official Lean release in

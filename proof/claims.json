@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "closure_id": "aod-auth-2",
+  "closure_id": "aod-auth-3",
   "domain": "Arbitrary parsed HTTP method/path strings and Boolean session outcomes. Finite histories from an empty database, arbitrary accounts and sessions, nonnegative integer clock samples, a fixed positive daily limit and any interleaving in Concurrent.Reach. The single-row Quota module separately fixes one UTC day.",
   "required_clean_builds": 2,
   "determinism": "Exact theorem inventory and axiom sets, generated policy, use sites, claim and provenance records and .olean digests. Exclude time, environment metadata and replay log ordering.",
@@ -16,6 +16,7 @@
     "http": "Correct HTTP and URL parsing, stable module bindings, public configuration with an origin, independent requests and normal Python evaluation. Erased validation, payload, logging and application helpers can reject or stop but have no session requirements or AI provider side effects.",
     "verifier": "check.py, Python standard library and SHA-256 integrity binding.",
     "platform": "Operating system, CPU and filesystem execution of the pinned tools.",
+    "deployment": "The launcher, account_storage helper, private configuration and operating system permissions are trusted. IIS, ARR and other HTTPS frontends are outside the Lean model. The public origin, proxy headers, cookie and private database must identify the configured site.",
     "credentials": "Trusted answer and credential comparisons, canonical identifiers, fresh session tokens never reused, correct mapping from cookies to stored identities.",
     "storage": "SQLite implements the checked keyed SQL operations, constraints, isolated reads and exclusive writer from successful BEGIN IMMEDIATE through atomic commit or rollback. CPython connection contexts commit on normal exit and roll back on failure. One database, exact schema, no other writers or triggers. Sampling time never moves backwards.",
     "scheduling": "One HTTP invocation consumes at most one claim result. Reader observations come from committed snapshots. Threads can stall or stop. Work with no projected effect is omitted, including the separate attempts table. Requests that stop after committing a reservation can leave that reservation outstanding."

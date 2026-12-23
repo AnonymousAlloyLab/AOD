@@ -21,6 +21,7 @@ import routes
 import sql_extract
 
 FILES = ['auth_policy.py','accounts.py','server.py','ai_config.py','explanations.py',
+         'account_storage.py','run.py',
          'proof/claims.json','proof/check.py','proof/extract.py','proof/lean-toolchain',
          'proof/Enforcement.lean','proof/AuthTrace.lean','proof/Quota.lean',
          'proof/routes.py','proof/sql_extract.py','proof/Routes.lean',

@@ -109,7 +109,6 @@ def extract(folder):
     same(ctor.body[1], 'self.accounts=None')
     same(ctor.body[2], """if self.config.origin:
  c=self.config
- c.account_db.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
  self.accounts=Accounts(c.account_db,c.question,c.answers,c.daily_limit)""")
     same(ctor.body[3], 'super().__init__(addr,Handler)')
     handler, = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'Handler']

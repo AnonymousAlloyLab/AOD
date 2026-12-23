@@ -1,5 +1,6 @@
 """Server configuration tests never load the operator's private settings."""
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -45,6 +46,25 @@ class AIConfigTests(unittest.TestCase):
         config = self.config(providers)
         self.assertNotIn(SOL, config.models)
         self.assertNotIn('fixture-value', repr(config))
+
+    def test_utf8_bom_from_windows_editors(self):
+        (self.path.parent / 'private example').write_bytes(b'\xef\xbb\xbffixture-value\r\n')
+        data = {'deployment': 'local', 'providers': {'openai': {
+            'token_file': 'private example', 'models': [SOL]}}}
+        self.path.write_text(json.dumps(data), encoding='utf-8-sig')
+        self.assertEqual(load_config(self.path).models[SOL].credential(None), 'fixture-value')
+
+    def test_default_database_separates_origins_and_accepts_custom_paths(self):
+        options = dict(deployment='public', public_origin='https://host.test:8744',
+                       verification={'question':'Example?', 'answers':['fixture-answer']})
+        first = self.config({}, **options).account_db
+        self.assertTrue(first.is_absolute())
+        self.assertEqual(first.name, 'accounts.sqlite3')
+        self.assertEqual(first.parent.name, 'site-host.test_8744' if os.name == 'nt' else 'host.test:8744')
+        custom = self.config({}, account_db='private state/test.db', **options).account_db
+        self.assertEqual(custom, self.path.parent / 'private state' / 'test.db')
+        options['public_origin'] = 'https://host.test'
+        self.assertNotEqual(first, self.config({}, **options).account_db)
 
     def test_custom_gateway_alias_and_credentials_are_server_only(self):
         entry = {'name':'Teaching AI','base_url':'https://gateway.example.com/v1/',

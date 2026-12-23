@@ -4,9 +4,9 @@ import collections
 import gzip
 import hashlib
 import json
+import os
 import random
 import re
-import select
 import subprocess
 import threading
 from functools import lru_cache
@@ -19,6 +19,7 @@ from recovery import Targets
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
+CLASSPATH = os.pathsep.join(('lib/*', '.cache/classes'))
 DEMO = re.compile(r'(lone|one|some) File - Trash')
 
 def key(x):
@@ -29,6 +30,35 @@ def key(x):
 def short(body):
     return ' '.join(body.split())
 
+def _exchange(proc, payload, limit):
+    """Bound both writes and complete-line reads, including on Windows pipes."""
+    expired = threading.Event()
+
+    def interrupt():
+        expired.set()
+        proc.kill()
+
+    deadline = threading.Timer(limit, interrupt)
+    deadline.start()
+    try:
+        proc.stdin.write(payload)
+        proc.stdin.flush()
+        line = proc.stdout.readline()
+    except OSError:
+        # A timed-out write may report a broken pipe as the process exits.
+        if not expired.is_set():
+            raise
+        line = b''
+    finally:
+        deadline.cancel()
+        # Finish cancellation before another request can reuse this process.
+        deadline.join()
+    if expired.is_set():
+        raise TimeoutError('Alloy reached the time limit. The result remains unresolved.')
+    if not line.endswith(b'\n'):
+        raise ValueError('Alloy stopped before returning a complete response.')
+    return json.loads(line)
+
 class Worker:
     def __init__(self):
         self.lock = threading.Lock()
@@ -37,11 +67,15 @@ class Worker:
 
     def stop(self):
         if self.proc:
-            self.proc.kill()
-            self.proc.wait()
-            self.proc.stdin.close()
-            self.proc.stdout.close()
-            self.proc = None
+            proc, self.proc = self.proc, None
+            proc.kill()
+            proc.wait()
+            try:
+                proc.stdin.close()
+            except OSError:
+                # The child may have closed its pipe with pending input.
+                pass
+            proc.stdout.close()
 
     def call(self, request, limit=20):
         with self.lock:
@@ -49,15 +83,10 @@ class Worker:
                 self.stop()
                 self.proc = subprocess.Popen(
                     ['java','-Xmx800m','-XX:ActiveProcessorCount=3','-Dfile.encoding=UTF-8',
-                     '-Dorg.slf4j.simpleLogger.defaultLogLevel=error','-cp','lib/*:.cache/classes','Evaluate'],
-                    cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf-8')
-            p=self.proc
+                     '-Dorg.slf4j.simpleLogger.defaultLogLevel=error','-cp',CLASSPATH,'Evaluate'],
+                    cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
             try:
-                p.stdin.write(json.dumps(request,ensure_ascii=False)+'\n')
-                p.stdin.flush()
-                if not select.select([p.stdout],[],[],limit)[0]:
-                    raise TimeoutError('Alloy reached the time limit. The result remains unresolved.')
-                result=json.loads(p.stdout.readline())
+                result = _exchange(self.proc, json.dumps(request,ensure_ascii=False).encode('utf-8')+b'\n', limit)
             except (OSError,ValueError):
                 self.stop()
                 raise
@@ -72,11 +101,11 @@ class Catalog:
     def __init__(self):
         self.worker=Worker()
         self.verifier=Worker()
-        self.report=json.loads((DATA/'replay.json').read_text())
+        self.report=json.loads((DATA/'replay.json').read_bytes())
         for path,digest in self.report['sha256'].items():
             if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=digest:
                 raise ValueError('Data hash mismatch for '+path)
-        self.schemas=json.loads((DATA/'schemas.json').read_text())
+        self.schemas=json.loads((DATA/'schemas.json').read_bytes())
         with gzip.open(DATA/'study.json.gz') as src:
             self.study=json.load(src)
         self.targets = Targets()

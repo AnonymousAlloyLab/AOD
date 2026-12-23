@@ -1,6 +1,7 @@
 """Read administrator-controlled AI settings once, never from a browser request."""
 from dataclasses import dataclass, field
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -97,7 +98,7 @@ def _token(provider, parent):
              'Set either token or token_file for each AI provider.')
     if path:
         try:
-            token = (parent / Path(path).expanduser()).read_text(encoding='utf-8').strip()
+            token = (parent / Path(path).expanduser()).read_text(encoding='utf-8-sig').strip()
         except (OSError, UnicodeError):
             raise ValueError('Cannot read an AI token_file.') from None
         _require(token, 'An AI token_file is empty.')
@@ -151,12 +152,22 @@ def _unique(pairs):
     return result
 
 
+def _default_db(origin):
+    site = urlsplit(origin).netloc
+    if os.name == 'nt':
+        # A prefix avoids Windows device names. An underscore cannot appear
+        # in an accepted hostname, so a nonstandard port stays unambiguous.
+        root = os.environ.get('LOCALAPPDATA') or Path.home()/'AppData'/'Local'
+        return Path(root)/'AOD'/('site-' + site.replace(':', '_'))/'accounts.sqlite3'
+    return Path.home()/'.local'/'state'/'aod'/site/'accounts.sqlite3'
+
+
 def load_config(path=None):
     if path is None:
         path = DEFAULT_CONFIG if DEFAULT_CONFIG.exists() else ROOT/'aod.config.example.json'
     path = Path(path)
     try:
-        raw = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=_unique)
+        raw = json.loads(path.read_text(encoding='utf-8-sig'), object_pairs_hook=_unique)
     except (OSError, UnicodeError, json.JSONDecodeError):
         raise ValueError('Cannot read the AI configuration as UTF-8 JSON.') from None
     _object(raw, {'deployment','public_origin','account_db','verification','daily_ai_limit','providers'})
@@ -173,6 +184,10 @@ def load_config(path=None):
              'Set a registration question and accepted answers for public deployment.')
     daily = raw.get('daily_ai_limit', 20)
     _require(type(daily) is int and 0 < daily < 2**63, 'Set a positive daily_ai_limit.')
-    db = raw.get('account_db', '~/.local/state/aod/'+urlsplit(origin).netloc+'/accounts.sqlite3')
-    _require(isinstance(db, str) and db, 'Set an account_db path.')
-    return Config(origin, models, path.parent / Path(db).expanduser(), question, tuple(answers), daily)
+    if 'account_db' in raw:
+        db = raw['account_db']
+        _require(isinstance(db, str) and db.strip(), 'Set an account_db path.')
+        db = path.parent / Path(db).expanduser()
+    else:
+        db = _default_db(origin)
+    return Config(origin, models, db, question, tuple(answers), daily)

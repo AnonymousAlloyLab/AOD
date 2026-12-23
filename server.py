@@ -57,7 +57,6 @@ class AODServer(ThreadingHTTPServer):
         self.accounts=None
         if self.config.origin:
             c=self.config
-            c.account_db.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
             self.accounts=Accounts(c.account_db,c.question,c.answers,c.daily_limit)
         super().__init__(addr,Handler)
         self.catalog=Catalog()
@@ -223,17 +222,34 @@ class Handler(BaseHTTPRequestHandler):
     do_POST=do_GET
     def log_message(self,*args):pass
 
-if __name__=='__main__':
+def main(prepare=None):
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=8791)
     parser.add_argument('--config',help='Path to the private AOD JSON configuration')
+    parser.add_argument('--require-public-origin',metavar='HTTPS_ORIGIN',
+                        help='Refuse to start unless the public profile has exactly this origin')
     args=parser.parse_args()
     try:
         config=load_config(args.config)
+        if args.require_public_origin is not None and (
+                not config.origin or config.origin != args.require_public_origin):
+            parser.error('Expected public mode with the specified HTTPS origin.')
+        if not 1 <= args.port <= 65535:
+            parser.error('Choose a port between 1 and 65535.')
+        if prepare:
+            prepare()
     except ValueError as e:
         parser.error(str(e))
-    with AODServer(('127.0.0.1',args.port),config) as server:
+    try:
+        server = AODServer(('127.0.0.1',args.port),config)
+    except OSError as e:
+        parser.error(str(e))
+    with server:
         origin=config.origin or f'http://127.0.0.1:{server.server_port}'
         print(f'Loaded {len(server.catalog.index):,} submissions. Open {origin}/',flush=True)
         try:server.serve_forever()
         except KeyboardInterrupt:pass
+
+
+if __name__=='__main__':
+    main()

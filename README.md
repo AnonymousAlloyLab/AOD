@@ -15,15 +15,24 @@ In [submission 6](http://127.0.0.1:8791/#6), filter both trees to
 
 ## Start
 
-Use Linux with Python 3.10 or newer, a JDK with `java` and `javac` (tested
-on JDK 17), and a modern browser. From the repository root, run
+Use **Windows, macOS or Linux** with a modern browser and Java 17+.
+Install Python 3.13+ on Windows or Python 3.10+ on macOS and Linux.
 
-```sh
-./run.sh
-```
+| Platform | Start from the AOD folder |
+| --- | --- |
+| Windows | Double-click `run.cmd` or use `.\run.cmd` in PowerShell |
+| macOS and Linux | `sh run.sh` |
+
+The [portable ZIP](docs/portable.md) needs only a Java runtime.
+Get the **AOD-portable** artifact from a successful
+[portable build](https://github.com/AnonymousAlloyLab/AOD/actions/workflows/portable.yml)
+and extract the enclosed `AOD.zip` to a new folder. The source checkout
+requires a JDK with `javac`. Both launchers work from either distribution.
+For [Windows IIS](docs/iis.md), run the public profile behind HTTPS
+and use a dedicated IIS site root.
 
 Open [AOD](http://127.0.0.1:8791/). To change the loopback port, use
-`./run.sh --port 8792`. Stop the server with Ctrl+C. The app needs no package
+the option `--port 8792`. Stop the server with Ctrl+C. The app needs no package
 installation or access to the original study directories. The first evaluation
 starts a Java worker and can take a few seconds.
 
@@ -372,6 +381,14 @@ not determine the labels or guide question selection.
 
 ## Verification
 
+Build the portable archive with `python tools/package.py` from the checkout.
+This creates `dist/AOD.zip` and `dist/AOD.zip.sha256` using a new Java build,
+the bundled libraries and an explicit list of runtime files. To test an
+extracted copy, run `python tests/package_smoke.py PATH/TO/AOD`.
+The [portable workflow](.github/workflows/portable.yml) tests the same
+archive on each platform and provisions a temporary Windows Server IIS
+site with ARR, HTTPS and no providers.
+
 The [authentication proof](proof/README.md) checks all 34 HTTP routes.
 Only public `POST /api/explain` needs a session. The proof follows the
 SQLite transactions through concurrent registration, login, logout,
@@ -425,6 +442,12 @@ screenshots in `.cache/visual-review/`. Each run uploads them as
 
 The corpus checks run independently of the server and update the replay reports.
 The first two checks use five workers.
+
+The published study manifests retain their original hashes. For historical
+experiment reruns use the [pre-portability sources](https://github.com/AnonymousAlloyLab/AOD/tree/183a607f746b1a80dd3e6a26e3fc7dc8cd0dab9e)
+on Linux. The offline experiment scripts and pinned Lean verifier retain
+their Linux environment. The portable ZIP contains the interactive app,
+solver, data and report exports.
 
 ```sh
 ./compile.sh

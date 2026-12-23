@@ -2,13 +2,16 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import hashlib
+import os
 from pathlib import Path
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from accounts import AccountError, Accounts
+from account_storage import _private_windows_acl
 
 
 QUESTION = 'Which number follows 6?'
@@ -51,7 +54,10 @@ class AccountTests(unittest.TestCase):
         self.assertEqual(name, 'learner-1')
         self.accounts.register('OTHER', PASSWORD, '7', IP)
         self.rejected(409, self.accounts.register, 'LEARNER-1', PASSWORD, '7', IP)
-        self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
+        if os.name == 'nt':
+            _private_windows_acl(self.path)
+        else:
+            self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         with closing(sqlite3.connect(self.path)) as db:
             first, second = db.execute('SELECT salt,password_hash FROM users').fetchall()
             self.assertNotEqual(first[0], second[0])
@@ -59,6 +65,60 @@ class AccountTests(unittest.TestCase):
             self.assertEqual(len(first[1]), 32)
         for secret in [PASSWORD, token, 'seven', IP]:
             self.assertNotIn(secret.encode(), self.path.read_bytes())
+
+    def test_creates_private_state_directory_with_unicode_and_spaces(self):
+        self.path = self.path.parent / 'AOD school' / 'α' / 'accounts.sqlite3'
+        _, token = self.reopen().register('student', PASSWORD, '7', IP)
+        self.assertEqual(self.reopen().user(token), 'student')
+        if os.name == 'nt':
+            _private_windows_acl(self.path.parent, directory=True)
+        else:
+            self.assertEqual(self.path.parent.stat().st_mode & 0o077, 0)
+
+    def test_rejects_linked_database_or_sidecars(self):
+        target = self.path.with_name('original')
+        target.write_bytes(b'fixture')
+        self.path = self.path.with_name('other.db')
+        for suffix in ('', '-journal', '-wal', '-shm'):
+            with self.subTest(suffix=suffix):
+                linked = self.path.with_name(self.path.name + suffix)
+                os.link(target, linked)
+                try:
+                    with self.assertRaises(OSError):
+                        self.reopen()
+                    self.assertEqual(target.read_bytes(), b'fixture')
+                finally:
+                    linked.unlink()
+
+    @unittest.skipUnless(os.name == 'nt', 'NTFS ACLs and junctions')
+    def test_windows_requires_private_directory_and_file(self):
+        root = self.path.parent
+        shared = root / 'shared'
+        shared.mkdir(mode=0o700)
+        self.path = shared / 'test.db'
+        subprocess.run(['icacls.exe', str(shared), '/grant', '*S-1-1-0:(OI)(CI)R'],
+                       check=True, capture_output=True)
+        with self.assertRaisesRegex(PermissionError, 'private account_db folder'):
+            self.reopen()
+        self.assertFalse(self.path.exists())
+        self.path = root / 'shared.db'
+        self.path.touch()
+        subprocess.run(['icacls.exe', str(self.path), '/grant', '*S-1-1-0:R'],
+                       check=True, capture_output=True)
+        with self.assertRaisesRegex(PermissionError, 'private account_db folder'):
+            self.reopen()
+        self.assertEqual(self.path.stat().st_size, 0)
+
+    @unittest.skipUnless(os.name == 'nt', 'NTFS junctions')
+    def test_windows_rejects_junction_before_creating_directories(self):
+        root = self.path.parent
+        (root / 'destination').mkdir(mode=0o700)
+        subprocess.run(['cmd.exe', '/d', '/c', 'mklink', '/J', 'link', 'destination'],
+                       cwd=root, check=True, capture_output=True)
+        self.path = root / 'link' / 'state' / 'test.db'
+        with self.assertRaisesRegex(OSError, 'junctions'):
+            self.reopen()
+        self.assertFalse((root / 'destination' / 'state').exists())
 
     def test_generic_login_errors_and_password_work(self):
         self.accounts.register('reader', PASSWORD, '7', IP)
