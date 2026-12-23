@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Loopback-only AOD. Only an explicit BYOK explanation contacts a provider."""
+"""AOD on loopback, optionally behind a trusted HTTPS reverse proxy."""
+from http.cookies import SimpleCookie, CookieError
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from ipaddress import ip_address
 from urllib.parse import urlsplit,parse_qs
 import argparse,csv,json,threading,traceback
 from engine import ROOT,Catalog
 from validate import _FIELD_MULT
 from explanation_data import build_evidence
-from explanations import explain,preview,ExplanationError
+from accounts import Accounts, AccountError, SESSION_SECONDS
+from ai_config import load_config
+from explanations import explain_model, instructions, ExplanationError
+
+COOKIE = '__Host-AODSession'
 
 FILES={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/editor.css':'editor.css',
        '/recovery':'recovery.html','/recovery.js':'recovery.js','/recovery.css':'recovery.css',
@@ -45,7 +51,13 @@ def editor_case(case):
 
 
 class AODServer(ThreadingHTTPServer):
-    def __init__(self,addr):
+    def __init__(self,addr,config=None):
+        self.config=config or load_config()
+        self.accounts=None
+        if self.config.origin:
+            c=self.config
+            c.account_db.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+            self.accounts=Accounts(c.account_db,c.question,c.answers,c.daily_limit)
         super().__init__(addr,Handler)
         self.catalog=Catalog()
         self.catalogs={'aod':self.catalog}
@@ -63,22 +75,90 @@ class AODServer(ThreadingHTTPServer):
             return self.catalogs[mode]
 
 class Handler(BaseHTTPRequestHandler):
-    def send(self,body,status=200,kind='application/json'):
+    timeout=30
+
+    def send(self,body,status=200,kind='application/json',cookie=None):
         if not isinstance(body,bytes):body=json.dumps(body,ensure_ascii=False,separators=(',',':')).encode()
         self.send_response(status)
         self.send_header('Content-Type',kind+'; charset=utf-8')
         self.send_header('Content-Length',str(len(body)))
         self.send_header('Cache-Control','no-store')
+        if cookie is not None:
+            age=SESSION_SECONDS if cookie else 0
+            self.send_header('Set-Cookie',f'{COOKIE}={cookie}; Max-Age={age}; Path=/; HttpOnly; Secure; SameSite=Strict')
+        self.send_header('Referrer-Policy','no-referrer')
         self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         self.end_headers()
         self.wfile.write(body)
+
+    def session_token(self):
+        try:
+            cookie=SimpleCookie(self.headers.get('Cookie','')).get(COOKIE)
+            return cookie.value if cookie else None
+        except CookieError:
+            return None
+
+    def account(self,action,obj):
+        accounts=self.server.accounts
+        fields={'login':{'username','password'},'register':{'username','password','answer'},'logout':set()}
+        if not accounts or action not in fields:
+            return self.send({'error':'Unknown endpoint'},404)
+        if obj.keys()!=fields[action]:
+            return self.send({'error':'Check the sign-in fields.'},400)
+        if action=='logout':
+            accounts.logout(self.session_token())
+            return self.send({'username':None},cookie='')
+        # The HTTPS proxy must replace X-Real-IP with its actual peer.
+        try:
+            ip=str(ip_address(self.headers.get('X-Real-IP', self.client_address[0])))
+        except ValueError:
+            return self.send({'error':'Invalid proxy address.'},400)
+        if action=='register':
+            name,token=accounts.register(obj['username'],obj['password'],obj['answer'],ip)
+        else:
+            name,token=accounts.login(obj['username'],obj['password'],ip)
+        return self.send({'username':name},cookie=token)
+
+    def explanation(self,obj,generate):
+        config,accounts=self.server.config,self.server.accounts
+        token=self.session_token() if accounts else None
+        # Guests can inspect the complete preview and use every non-provider API.
+        username=accounts.user(token) if token else None
+        if generate and accounts and not username:
+            raise AccountError('Sign in to request an AI explanation.',401)
+        expected={'id','kind','instance'} | ({'model'} if generate else set())
+        if obj.keys()!=expected or type(obj['id']) is not int:
+            return self.send({'error':'Expected a submission and a single example.'},400)
+        evidence=build_evidence(self.server.catalog.case(obj['id']),obj['kind'],obj['instance'])
+        if not generate:
+            kind=evidence['kind']
+            return self.send({
+                'evidence':evidence,'instructions':instructions(kind),
+                'compatibleInstructions':instructions(kind,'compatible'),
+                'models':[m.menu_item() for m in config.models.values()],
+                'defaultModel':config.default_model,
+                'account':{'username':username,'question':accounts.question,
+                           'dailyLimit':accounts.daily_limit} if accounts else None,
+            })
+        choice=obj['model']
+        if not isinstance(choice,str) or choice not in config.models:
+            raise ExplanationError('Select one of the listed models.',400)
+        model=config.models[choice]
+        key=model.credential(self.headers.get('X-AOD-Key'))
+        if accounts:
+            accounts.claim(token)
+        return self.send(explain_model(evidence,choice,key,protocol=model.protocol,
+                                       upstream=model.upstream,base_url=model.base_url))
 
     def process(self):
         cat=self.server.catalog
         port=self.server.server_port
-        if self.headers.get('Host') not in (f'127.0.0.1:{port}',f'localhost:{port}'):
-            return self.send({'error':'Loopback only'},403)
+        public=self.server.config.origin
+        hosts=(urlsplit(public).netloc,) if public else (f'127.0.0.1:{port}',f'localhost:{port}')
+        if len(self.headers.get_all('Host',[]))!=1 or self.headers['Host'] not in hosts:
+            return self.send({'error':'Unexpected host'},403)
+        origin=public or 'http://'+self.headers['Host']
         path=urlsplit(self.path)
         if self.command=='GET':
             params={k:v[-1] for k,v in parse_qs(path.query).items()}
@@ -97,26 +177,21 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(cat.search(page=max(0,int(params.get('page',0))),**{k:params.get(k,'') for k in
                         ('q','group','predicate','status','basis')}))
         if self.command=='POST':
-            if self.headers.get('Origin') not in (None,'http://'+self.headers['Host']) or self.headers.get_content_type()!='application/json':
+            if (self.headers.get_all('Origin',[]) not in ([],[origin])
+                    or self.headers.get_content_type()!='application/json'):
                 return self.send({'error':'Same-origin JSON required'},403)
+            sensitive=path.path.startswith(('/api/auth/','/api/explain'))
+            if sensitive and (path.query or self.headers.get('Origin')!=origin):
+                return self.send({'error':'Open this page on the configured AOD site.'},403)
             n=int(self.headers.get('Content-Length',0))
-            if not 0<n<1_000_000:return self.send({'error':'Request too large or empty'},413)
+            limit=8192 if path.path.startswith('/api/auth/') else 1_000_000
+            if not 0<n<limit:return self.send({'error':'Request too large or empty'},413)
             obj=json.loads(self.rfile.read(n))
             if not isinstance(obj,dict):raise ValueError('Expected a JSON object')
+            if path.path.startswith('/api/auth/'):
+                return self.account(path.path.removeprefix('/api/auth/'),obj)
             if path.path in ('/api/explain/preview','/api/explain'):
-                generate=path.path=='/api/explain'
-                if path.query or self.headers.get('Origin')!='http://'+self.headers['Host']:
-                    return self.send({'error':'Open AOD on this computer to explain an instance.'},403)
-                expected={'id','kind','instance'} | ({'model'} if generate else set())
-                if obj.keys()!=expected or type(obj['id']) is not int:
-                    return self.send({'error':'Expected a submission and a single example.'},400)
-                evidence=build_evidence(cat.case(obj['id']),obj['kind'],obj['instance'])
-                if not generate:return self.send(preview(evidence))
-                try:
-                    result=explain(evidence,obj['model'],self.headers.get('X-AOD-Key'))
-                except ExplanationError as error:
-                    return self.send({'error':str(error)},error.status)
-                return self.send(result)
+                return self.explanation(obj,path.path=='/api/explain')
             mode=obj.get('mode','aod')
             cat=self.server.catalog_for(mode)
             if path.path=='/api/analyze':
@@ -135,6 +210,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:self.process()
         except (BrokenPipeError,ConnectionResetError):return
+        except (AccountError,ExplanationError) as e:self.send({'error':str(e)},e.status)
         except TimeoutError as e:self.send({'error':str(e)},503)
         except (ValueError,TypeError,KeyError,IndexError) as e:self.send({'error':str(e)},400)
         except Exception:
@@ -146,8 +222,14 @@ class Handler(BaseHTTPRequestHandler):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=8791)
+    parser.add_argument('--config',help='Path to the private AOD JSON configuration')
     args=parser.parse_args()
-    with AODServer(('127.0.0.1',args.port)) as server:
-        print(f'Loaded {len(server.catalog.index):,} submissions. Open http://127.0.0.1:{server.server_port}/',flush=True)
+    try:
+        config=load_config(args.config)
+    except ValueError as e:
+        parser.error(str(e))
+    with AODServer(('127.0.0.1',args.port),config) as server:
+        origin=config.origin or f'http://127.0.0.1:{server.server_port}'
+        print(f'Loaded {len(server.catalog.index):,} submissions. Open {origin}/',flush=True)
         try:server.serve_forever()
         except KeyboardInterrupt:pass

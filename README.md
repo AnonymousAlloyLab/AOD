@@ -30,10 +30,22 @@ starts a Java worker and can take a few seconds.
 ## Explain an example in plain language
 
 Open [the worked example](http://127.0.0.1:8791/#59861) and choose
-**Explain example**. AOD shows a local summary. For an AI explanation,
-select a model, enter your own OpenAI or Gemini API key and review the
-data. **Send to OpenAI** or **Send to Gemini** makes one request that
-your provider may charge for. All other features work offline.
+**Explain example**. AOD shows a summary. Review the data and choose
+**Send** to make one provider request, which may incur a charge.
+Browsing, editing, answering questions, inspecting the preview and
+running recovery are open to everyone. They make no AI requests.
+
+- **Local use** needs no account. Enter a key in the dialog or set one
+  in the private root file `aod.config.json`. The app uses a configured
+  key automatically when you choose **Send**. GPT-6.2 Sol is the default
+  when OpenAI is configured and Sol is enabled.
+- **Public sites** require sign-in only for provider calls. Choose
+  **Create account** in the explanation dialog and answer the site's
+  registration question. The site supplies the API keys.
+
+See [AI setup and public deployment](docs/ai-setup.md) and the
+[example configuration](aod.config.example.json) for the enabled model
+lists, OpenAI, Anthropic, Gemini, DeepSeek and other OpenAI-compatible gateways.
 
 Try **GPT-6.2 Sol** for an explanation of the rule or **Gemini Helium**
 for a faster walkthrough. **Explain question** asks for a hint and leaves
@@ -57,10 +69,9 @@ You can also start in the diagram. Select an object or arrow to scroll
 to its mentions in the explanation. Use **‹** and **›** to step through
 matches, then **↓ Back to diagram** to resume where you were.
 
-AOD keeps keys in tab memory until **Forget keys** or reload. The local
-server forwards the selected key to its provider for that request.
-Keep credentials out of the project directory. Saved dialogues exclude
-keys and AI explanations.
+Keys entered in the local dialog stay in tab memory until **Forget keys**
+or reload. The server keeps configured keys out of the browser.
+Saved dialogues exclude credentials and AI explanations.
 [See an example, model comparison and data-sharing details](docs/explanations.md).
 
 ## View instances and recovery
@@ -361,8 +372,11 @@ not determine the labels or guide question selection.
 
 ## Verification
 
-Run the following from the repository root. The smoke and browser tests need
-a running server. The diagram corpus check uses Node.js (tested on v26).
+Run the following from the repository root. In a separate terminal start
+`./run.sh --config aod.config.example.json` for the smoke and browser tests.
+The blank keys exercise local key entry independently of your private config.
+The account test creates temporary local and public servers and replaces
+the provider transport with a fixture. The diagram corpus check uses Node.js (tested on v26).
 The browser tests use Playwright with Chromium. Set `CHROMIUM` to use
 an existing browser executable. For a fresh test environment, run
 `npm install --no-save --no-package-lock playwright@1.62.1` and
@@ -372,6 +386,7 @@ an existing browser executable. For a fresh test environment, run
 python3 -m unittest discover -s tests
 python3 tools/smoke.py --port 8791
 node tests/browser.cjs
+node tests/account-browser.cjs
 node tests/explanation-browser.cjs
 node tests/explanation-hover-browser.cjs
 node tests/explanation-touch-browser.cjs

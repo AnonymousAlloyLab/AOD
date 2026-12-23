@@ -1,0 +1,31 @@
+{
+  "deployment": "local",
+  "public_origin": "",
+  "verification": {"question": "", "answers": []},
+  "daily_ai_limit": 20,
+  "providers": {
+    "openai": {
+      "token": "",
+      "models": ["gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"]
+    },
+    "anthropic": {
+      "token": "",
+      "models": ["claude-haiku-5-5"]
+    },
+    "gemini": {
+      "token": "",
+      "models": ["gemini-helium", "gemini-3.5-flash-lite"]
+    },
+    "deepseek": {
+      "token": "",
+      "models": ["deepseek-flash", "deepseek-v4-pro"]
+    },
+    "my_gateway": {
+      "enabled": false,
+      "name": "My gateway",
+      "base_url": "https://gateway.example.com/v1",
+      "token": "",
+      "models": [{"id": "gateway-demo", "model": "vendor/model-name", "label": "Demo model"}]
+    }
+  }
+}

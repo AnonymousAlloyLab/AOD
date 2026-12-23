@@ -1,10 +1,11 @@
-"""Optional, single-request BYOK explanations. Credentials never enter the model input."""
+"""Single-request explanations. Credentials stay in provider headers."""
 import http.client
 import json
 import re
+from urllib.parse import urlsplit
 
 
-# IDs are allowlisted here, never used as caller-supplied URLs or API paths.
+# The original BYOK menu. Configured model IDs resolve on the server.
 MODELS = {
     'gpt-6.1-terra': ('OpenAI', 'GPT-6.1 Terra'),
     'gpt-6-luna': ('OpenAI', 'GPT-6 Luna'),
@@ -79,8 +80,17 @@ class ExplanationError(Exception):
         self.status = status
 
 
-def instructions(kind):
-    return _COMMON + (_PAIR if kind == 'pair' else _NEUTRAL) + _LINKS
+def instructions(kind, protocol=None):
+    rules = _COMMON + (_PAIR if kind == 'pair' else _NEUTRAL) + _LINKS
+    if protocol == 'compatible':
+        # JSON mode only enforces a valid object. Supply its shape explicitly.
+        world = 'original' if kind == 'pair' else 'instance'
+        rules += '\nReturn only JSON. Replace these placeholders with facts about the example.\n' + json.dumps({
+            'scene': '...', 'details': '...', 'check': '...?',
+            'links': [{'part': 'details', 'phrase': '...', 'world': world, 'frame': 1,
+                       'relation': '...', 'row': ['...', '...']}],
+        })
+    return rules
 
 
 def preview(evidence):
@@ -89,39 +99,68 @@ def preview(evidence):
                        for mid, (provider, label) in MODELS.items()]}
 
 
-def _request(provider, model, key, evidence):
-    rules = instructions(evidence['kind'])
+def _request(protocol, model, key, evidence, base_url):
+    rules = instructions(evidence['kind'], protocol)
     data = json.dumps(evidence, ensure_ascii=False, separators=(',', ':'))
-    if provider == 'OpenAI':
-        return 'api.openai.com', '/v1/responses', {'Authorization': 'Bearer ' + key}, {
+    if protocol == 'openai':
+        body = {
             'model': model, 'store': False, 'instructions': rules, 'input': data,
-            'reasoning': {'effort': 'low'}, 'max_output_tokens': 1400,
+            'max_output_tokens': 1400,
             'text': {'format': {'type': 'json_schema', 'name': 'alloy_explanation',
                                 'strict': True, 'schema': _SCHEMA}},
         }
-    return 'generativelanguage.googleapis.com', '/v1beta/models/'+model+':generateContent', {
-        'x-goog-api-key': key
-    }, {
-        'systemInstruction': {'parts': [{'text': rules}]},
-        'contents': [{'role': 'user', 'parts': [{'text': data}]}],
-        'generationConfig': {
-            'responseMimeType': 'application/json', 'responseJsonSchema': _SCHEMA,
-            'thinkingConfig': {'thinkingLevel': 'minimal'}, 'maxOutputTokens': 1400,
-        },
-    }
+        if model in MODELS:
+            body['reasoning'] = {'effort': 'low'}
+        return 'api.openai.com', '/v1/responses', {'Authorization': 'Bearer ' + key}, body
+    if protocol == 'gemini':
+        if not re.fullmatch(r'[A-Za-z0-9._-]+', model):
+            raise ExplanationError('Invalid Gemini model ID.', 400)
+        config = {'responseMimeType': 'application/json', 'responseJsonSchema': _SCHEMA,
+                  'maxOutputTokens': 1400}
+        if model in MODELS:
+            config['thinkingConfig'] = {'thinkingLevel': 'minimal'}
+        return 'generativelanguage.googleapis.com', '/v1beta/models/'+model+':generateContent', {
+            'x-goog-api-key': key
+        }, {
+            'systemInstruction': {'parts': [{'text': rules}]},
+            'contents': [{'role': 'user', 'parts': [{'text': data}]}],
+            'generationConfig': config,
+        }
+    if protocol == 'anthropic':
+        return 'api.anthropic.com', '/v1/messages', {
+            'x-api-key': key, 'anthropic-version': '2026-10-21'
+        }, {
+            'model': model, 'system': rules, 'max_tokens': 1400,
+            'messages': [{'role': 'user', 'content': data}],
+            'output_config': {'format': {'type': 'json_schema', 'schema': _SCHEMA}},
+        }
+    if protocol == 'compatible':
+        endpoint = urlsplit(base_url or '')
+        if (endpoint.scheme != 'https' or not endpoint.hostname or endpoint.username is not None
+                or endpoint.query or endpoint.fragment):
+            raise ExplanationError('Check the configured provider URL.', 400)
+        body = {
+            'model': model, 'max_tokens': 1400, 'response_format': {'type': 'json_object'},
+            'messages': [{'role': 'system', 'content': rules}, {'role': 'user', 'content': data}],
+        }
+        if endpoint.hostname == 'api.deepseek.com':
+            body['thinking'] = {'type': 'disabled'}
+        path = endpoint.path.rstrip('/') + '/chat/completions'
+        return endpoint.netloc, path, {'Authorization': 'Bearer ' + key}, body
+    raise ExplanationError('Unsupported provider protocol.', 400)
 
 
 def _post(host, path, headers, body):
-    # A fixed HTTPS destination and no redirects, SDK retries or proxy logging.
+    # One HTTPS destination per provider. Never follow redirects or retry.
     connection = http.client.HTTPSConnection(host, timeout=35)
     try:
         connection.request('POST', path, json.dumps(body, ensure_ascii=False).encode(),
                            {'Content-Type': 'application/json', **headers})
         res = connection.getresponse()
         if res.status in (401, 403):
-            raise ExplanationError('Check your API key and its access to this model.', 403)
+            raise ExplanationError('The provider denied access. Check the API key and model permissions.', 403)
         if res.status == 429:
-            raise ExplanationError('Provider limit reached. Check your quota or try again later.', 429)
+            raise ExplanationError('Provider limit reached. Check the quota or try again later.', 429)
         if res.status != 200:
             raise ExplanationError('The provider could not complete this request. Check the model and key.')
         return json.loads(res.read(512_000))
@@ -129,16 +168,25 @@ def _post(host, path, headers, body):
         connection.close()
 
 
-def _text(provider, response):
-    if provider == 'OpenAI':
+def _text(protocol, response):
+    if protocol == 'openai':
         if response['status'] != 'completed':
             raise ValueError
         return ''.join(c['text'] for m in response['output'] if m['type'] == 'message'
                        for c in m['content'] if c['type'] == 'output_text')
-    candidate = response['candidates'][0]
-    if candidate['finishReason'] != 'STOP':
+    if protocol == 'gemini':
+        candidate = response['candidates'][0]
+        if candidate['finishReason'] != 'STOP':
+            raise ValueError
+        return ''.join(p['text'] for p in candidate['content']['parts'] if not p.get('thought'))
+    if protocol == 'anthropic':
+        if response['stop_reason'] != 'end_turn':
+            raise ValueError
+        return ''.join(block['text'] for block in response['content'] if block['type'] == 'text')
+    choice = response['choices'][0]
+    if choice['finish_reason'] != 'stop' or choice['message'].get('refusal'):
         raise ValueError
-    return ''.join(p['text'] for p in candidate['content']['parts'] if not p.get('thought'))
+    return choice['message']['content']
 
 
 def _verified_links(items, prose, evidence):
@@ -186,14 +234,21 @@ def explain(evidence, model, key):
     if (not isinstance(key, str) or not re.fullmatch(r'[A-Za-z0-9._-]{16,512}', key)
             or not key.startswith('sk-' if provider == 'OpenAI' else ('AIza', 'AQ.'))):
         raise ExplanationError('Enter your '+provider+' API key for this model.', 400)
+    return explain_model(evidence, model, key, protocol=provider.lower(), upstream=model)
+
+
+def explain_model(evidence, model_id, key, *, protocol, upstream, base_url=None):
+    """Use a server-resolved route. Only the local model ID returns to the browser."""
+    if not isinstance(key, str) or not re.fullmatch(r'[!-~]{1,4096}', key):
+        raise ExplanationError('Check the provider API key.', 400)
     try:
-        response = _post(*_request(provider, model, key, evidence))
-        result = json.loads(_text(provider, response))
+        response = _post(*_request(protocol, upstream, key, evidence, base_url))
+        result = json.loads(_text(protocol, response))
         if not isinstance(result, dict):
             raise ValueError
         items = result.pop('links', [])
         if (result.keys() != set(_PARTS)
-                or any(not isinstance(v, str) or not 1 <= len(v.strip()) <= 600 or key in v
+                or any(not isinstance(v, str) or not 1 <= len(v.strip()) <= 600 or (len(key) >= 8 and key in v)
                        for v in result.values())):
             raise ValueError
         text = ' '.join(result.values())
@@ -210,7 +265,7 @@ def explain(evidence, model, key):
             if (any(re.search(answer, v, re.I) for v in result.values())
                     or not result['check'].strip().endswith('?')):
                 raise ExplanationError('The explanation went beyond a neutral hint. Try another model.')
-        reply = {'model': model, 'explanation': result}
+        reply = {'model': model_id, 'explanation': result}
         links = _verified_links(items, result, evidence)
         if links:
             reply['links'] = links

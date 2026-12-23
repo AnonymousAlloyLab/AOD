@@ -123,12 +123,12 @@
     <div id="explainSettings" hidden>
       <div class="explainInputs">
         <label>Model<select id="explainModel" autocomplete="off"></select></label>
-        <label><span id="explainKeyLabel">Your API key</span>
+        <label id="explainKeyField"><span id="explainKeyLabel">Your API key</span>
           <input id="explainKey" type="password" placeholder="Paste your key" autocomplete="off"
                  spellcheck="false" autocapitalize="none" maxlength="512" aria-describedby="keyInfo">
         </label>
       </div>
-      <div class="row spread wrap keyRow">
+      <div id="explainKeyRow" class="row spread wrap keyRow">
         <p class="small" id="keyInfo">Keys stay in this tab until reload.</p>
         <button class="link" id="explainForget">Forget keys</button>
       </div>
@@ -139,9 +139,36 @@
           <pre id="explainData" tabindex="0"></pre>
         </details>
       </div>
+      <div id="aiAccess" hidden>
+        <form id="aiAccount" method="post" hidden>
+          <div class="row spread wrap">
+            <h3 id="aiHeading">Sign in for AI</h3>
+            <button type="button" class="link" id="aiToggle">Create account</button>
+          </div>
+          <p class="small">Only requests to an AI provider need an account.</p>
+          <div class="explainInputs">
+            <label>Username<input id="aiUsername" name="username" required autocomplete="username" autocapitalize="none"
+              spellcheck="false" minlength="3" maxlength="32" aria-describedby="aiRules"></label>
+            <label>Password<input type="password" id="aiPassword" name="password" required
+              autocomplete="current-password" minlength="15" maxlength="128" aria-describedby="aiRules"></label>
+          </div>
+          <div id="aiVerify" hidden>
+            <p class="small" id="aiRules">Use 3–32 letters, digits, underscores or hyphens for your username. Start with a letter or digit. Use 15–128 characters for your password.</p>
+            <label><span id="aiQuestion"></span>
+              <input id="aiAnswer" autocomplete="off" maxlength="256" placeholder="Your answer" disabled>
+            </label>
+          </div>
+          <button type="submit" class="primary" id="aiSubmit">Sign in</button>
+        </form>
+        <div id="aiSignedIn" class="row spread wrap" hidden>
+          <span>Signed in as <strong id="aiUser"></strong></span>
+          <button class="link" id="aiLogout">Sign out</button>
+        </div>
+        <p id="aiError" role="alert" hidden></p>
+      </div>
       <p id="explainError" role="alert" hidden></p>
       <div class="row spread wrap explainBottom">
-        <span class="small">Your provider may charge per request.</span>
+        <span class="small" id="explainCost">Your provider may charge per request.</span>
         <button id="explainSend" class="primary" disabled>Explain</button>
       </div>
     </div>
@@ -180,7 +207,7 @@
   <p>Open Repairs for any of the 42,820 incorrect submissions. Compare the remaining formulas or enter a repair of your own. AOD derives token edits from the nearest v3.8 references, including helper declarations. Count, locations and exact edits are scored against the first ranked reference. Each score requires agreement across every surviving formula. Other tied references can also be inspected.</p>
   <p>The original 2,236 archived operator repairs have a separate historical score. The derived edits describe a way to reach a reference. They cannot establish what the learner changed.</p>
   <h3>Read an example in plain language</h3>
-  <p>Choose <b>Explain example</b> or <b>Explain question</b> for a local overview. For an optional AI explanation, select a model, enter your own API key and review the data before sending. Questions leave the decision to you. AI explanations can make mistakes and never affect grading.</p>
+  <p>Choose <b>Explain example</b> or <b>Explain question</b> for a summary. You can review the data without an account. For AI help, choose a model and select <b>Send</b>. On a public site, sign in or create an account first. Local installations use a configured key or ask for yours. AI explanations can make mistakes and never affect grading.</p>
   <p>Hover over an underlined phrase to highlight the matching object or arrow. Hover over the diagram to see its matching words. If the match is out of view, a preview appears beside the pointer. Moving away clears the preview and keeps your selection.</p>
   <p>On a touch screen, hold a phrase, object or arrow for half a second. Keep your finger down and slide between the diagram and underlined words to preview each match. Lift to dismiss. A quick tap still jumps to the match.</p>
   <p>Select an underlined name or phrase in an explanation to find the object or arrow in both trees or in the matching question. A dashed outline marks a missing item. Choose <b>↑ Explanation</b> to return to the sentence. Following a link is free and keeps your edits and answers intact.</p>

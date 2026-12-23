@@ -42,7 +42,7 @@ jobs:
           fi
       - name: Exercise the local app and capture screenshots
         run: |
-          python3 -B server.py &
+          python3 -B server.py --config aod.config.example.json &
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 30 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8791/ -o /dev/null

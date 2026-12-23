@@ -73,6 +73,20 @@
 .explainInputs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin-top:16px; }
 .explainInputs label { font-size:13px; font-weight:600; }
 .explainInputs :is(input,select) { display:block; width:100%; margin-top:4px; font-weight:400; height:40px; }
+.explainInputs:has(#explainKeyField[hidden]) { grid-template-columns:minmax(0,1fr); margin-bottom:12px; }
+#aiAccess { margin-top:16px; }
+#aiAccount {
+  padding:14px 16px; border:1px solid #bcdfd6; border-radius:10px; background:#f1fbf7;
+}
+#aiHeading { margin:0; }
+#aiAccount .explainInputs { margin-top:12px; }
+#aiAccount input { font-size:16px; }
+#aiRules { margin-top:7px; }
+#aiVerify label { display:block; margin-top:12px; font-size:14px; font-weight:600; }
+#aiAnswer { display:block; width:100%; margin-top:5px; font-weight:400; }
+#aiSubmit { margin-top:14px; min-width:112px; }
+#aiError { color:#903313; margin-top:8px; }
+#aiSignedIn { font-size:13px; color:var(--green); }
 .keyRow { margin:4px 0 12px; gap:2px; }
 .explainConsent { background:var(--bg); border-radius:9px; padding:12px 14px; }
 #explainPreview { margin-top:7px; }
@@ -95,5 +109,6 @@
   .keyRow .small { font-size:12px; }
   .keyRow .link { font-size:12px; }
   .explainBottom { gap:6px; margin-top:9px; }
-  #explainSend { width:100%; }
+  #explainSend,#aiSubmit { width:100%; }
+  #aiAccount { padding:12px; }
 }

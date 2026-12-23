@@ -5,9 +5,11 @@ a file. There is only one file, and it sits outside the trash. The submitted
 rule counts files **outside** the trash and allows up to one. That is why
 the rule lets this example through even though the trash is empty.
 
-Choose **Explain example** above the diagrams for a local summary. To get
-a walkthrough like the one below, select a model and enter your own API
-key. Expand **Review what will be shared** to inspect the teaching
+Choose **Explain example** above the diagrams for a summary. To get
+a walkthrough like the one below, select a model. On a public site, sign
+in or create an account to send a request. Local installations use a
+[configured key](ai-setup.md) or ask for your key in the dialog.
+Expand **Review what will be shared** to inspect the teaching
 instructions and structured data. The send button names the provider.
 Sending can cost money. Close the dialog to read the explanation
 alongside the diagrams. Editing the instance clears the old explanation.
@@ -180,7 +182,7 @@ Those checks are excluded from the table.
 
 ## What leaves the computer
 
-The browser requests a preview from the loopback server. AOD reconstructs
+The browser requests a preview from the AOD server. AOD reconstructs
 the evidence from the catalog and the single instance in view. A generation
 request sends that snapshot to the selected provider with the instructions
 and a schema for three paragraphs and a list of diagram links.
@@ -199,12 +201,13 @@ you browse, edit, answer or open the preview.
   affected 100 of the 61,598 bundled pairs. A missing sample row does not
   establish that a connection is absent.
 
-Use a trusted local installation. The browser holds a key per provider in
-memory after sending. **Forget keys** clears both. AOD sends the selected
-key to its loopback server in a request header and forwards it only to the
-corresponding HTTPS API. AOD does not write it to disk, include it in
-model input, or export it with a dialogue. No external API address can be
-supplied by a client. Provider retention policies still apply.
+On local installations the browser can hold a key per provider in
+memory after sending. **Forget keys** clears them. AOD sends a typed key
+to its loopback server in a request header and forwards it only to the
+corresponding HTTPS API. Configured keys stay on the server. Provider
+credentials, passwords and session tokens are excluded from model input
+and saved dialogues. Only the server configuration can set a gateway
+address. Provider retention policies still apply.
 OpenAI requests use the [Responses API](https://developers.openai.com/api/docs/guides/structured-outputs)
 with `store: false`. Gemini uses
 [generateContent](https://aistudio.google.com/docs/structured-output?generate-content=true).

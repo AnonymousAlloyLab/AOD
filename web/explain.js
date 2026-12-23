@@ -5,9 +5,10 @@ import {explanationPreview} from './explanation-preview.js';
 const $=id=>document.getElementById(id);
 const dialog=$('explainDialog'), model=$('explainModel'), key=$('explainKey');
 const send=$('explainSend'), forget=$('explainForget'), output=$('explainResult');
+const form=$('aiAccount'), password=$('aiPassword'), answer=$('aiAnswer');
 const keys=new Map();
 const notes=new WeakMap();
-let selected='gpt-6.2-sol', active;
+let selected,active;
 
 function element(tag,text,cls=''){
   const node=document.createElement(tag);
@@ -21,6 +22,8 @@ function stop(){
   active?.request.abort();
   active=null;
   key.value='';
+  form.reset();
+  $('aiUser').textContent='';
   output.replaceChildren();
   $('explainData').textContent='';
   $('explainSettings').hidden=true;
@@ -42,7 +45,7 @@ export function clearExplanation(){
 function forgetKeys(){
   keys.clear();
   key.value='';
-  if(active) controls();
+  if(active?.models?.length)controls();
 }
 window.addEventListener('pagehide',()=>{close();forgetKeys()});
 dialog.onclose=()=>{if(!dialog.open)stop()};
@@ -52,27 +55,92 @@ forget.onclick=()=>{forgetKeys();key.focus()};
 async function post(path,data,signal,secret){
   const headers={'Content-Type':'application/json'};
   if(secret) headers['X-AOD-Key']=secret;
-  const response=await fetch('/api/explain'+path,{
+  const response=await fetch('/api/'+path,{
     method:'POST',body:JSON.stringify(data),headers,signal,redirect:'error',mode:'same-origin'
   });
-  return response.json();
+  const result=await response.json();
+  if(response.status===401)result.signIn=true;
+  return result;
 }
 
 function controls(){
-  const {provider}=active.models.find(m=>m.id===selected);
-  const busy=!!active.busy;
-  send.disabled=busy||!key.value.trim();
-  model.disabled=key.disabled=busy;
+  const {provider,managed}=active.models.find(m=>m.id===selected);
+  const {account}=active;
+  const busy=!!(active.busy||active.authBusy);
+  const guest=account && !account.username;
+  send.disabled=busy||!!guest||(!managed&&!key.value.trim());
+  send.parentElement.hidden=!!guest;
+  model.disabled=busy;
+  key.disabled=busy||!!managed;
+  $('explainKeyField').hidden=!!managed;
+  $('explainKeyRow').hidden=!!managed&&!keys.size;
   forget.disabled=busy||(!keys.size&&!key.value);
-  send.classList.toggle('busy',busy);
-  send.textContent=busy?'Explaining…':'Send to '+provider;
+  send.classList.toggle('busy',!!active.busy);
+  send.textContent=active.busy?'Explaining…':'Send to '+provider;
+  $('aiAccess').hidden=!account;
+  form.hidden=!guest;
+  $('aiSignedIn').hidden=!account?.username;
+  $('aiUser').textContent=account?.username||'';
+  for(const id of ['aiToggle','aiSubmit','aiLogout'])$(id).disabled=busy;
+  $('explainCost').textContent=account ? 'Up to '+account.dailyLimit+' requests per day · Resets at midnight UTC' :
+    'Your provider may charge per request.';
   $('explainKeyLabel').textContent=provider+' API key';
   const content=active.input.kind==='pair'?
     'the exercise, submitted rule, original example with its labels and your current edit':
     'the exercise and the displayed example, without answers or predictions';
   $('explainDisclosure').textContent=provider+' receives '+content+
-    '. The local server forwards your key for this request.';
+    (managed?'. AOD uses its configured '+provider+' key.':'. AOD forwards your key for this request.');
 }
+
+function accountError(message=''){
+  $('aiError').textContent=message;
+  $('aiError').hidden=!message;
+}
+
+function registration(create){
+  accountError();
+  $('aiHeading').textContent=create?'Create an AI account':'Sign in for AI';
+  $('aiToggle').textContent=create?'Sign in':'Create account';
+  $('aiSubmit').textContent=create?'Create account':'Sign in';
+  password.autocomplete=create?'new-password':'current-password';
+  $('aiVerify').hidden=answer.disabled=!create;
+  answer.required=create;
+  answer.value='';
+}
+
+async function authenticate(action){
+  const session=active;
+  if(!session?.account||session.authBusy||session.busy)return;
+  const fields=action==='logout'?{}:{username:$('aiUsername').value,password:password.value};
+  if(action==='register')fields.answer=answer.value;
+  accountError();
+  error();
+  session.authBusy=true;
+  controls();
+  try {
+    const result=await post('auth/'+action,fields,session.request.signal);
+    if(active!==session)return;
+    if(result.error){accountError(result.error);return}
+    session.account.username=result.username;
+    form.reset();
+    registration(false);
+  } catch {
+    if(active===session)accountError('Could not reach the account service. Try again.');
+  } finally {
+    if(active===session){
+      session.authBusy=false;
+      controls();
+      if(!$('aiError').hidden)$('aiError').scrollIntoView({block:'nearest'});
+      else (session.account.username?send:$('aiUsername')).focus();
+    }
+  }
+}
+$('aiToggle').onclick=()=>{registration($('aiVerify').hidden);$('aiUsername').focus()};
+form.onsubmit=event=>{
+  event.preventDefault();
+  authenticate($('aiVerify').hidden?'login':'register');
+};
+$('aiLogout').onclick=()=>authenticate('logout');
 
 function error(message){
   $('explainError').hidden=!message;
@@ -82,7 +150,9 @@ function error(message){
 model.onchange=()=>{
   selected=model.value;
   const choice=active.models.find(m=>m.id===selected);
-  key.value=keys.get(choice.provider)||'';
+  key.value=choice.managed?'':keys.get(choice.provider)||'';
+  const rules=choice.compatible?active.compatibleInstructions:active.instructions;
+  $('explainData').textContent=rules+'\n\n'+JSON.stringify(active.evidence,null,2);
   error();
   controls();
 };
@@ -252,14 +322,20 @@ send.onclick=async()=>{
   const session=active;
   if(!session||send.disabled)return;
   const choice=session.models.find(m=>m.id===selected);
-  const secret=key.value.trim();
-  keys.set(choice.provider,secret);
+  const secret=choice.managed?null:key.value.trim();
+  if(secret)keys.set(choice.provider,secret);
   session.busy=true;
   error();
   controls();
   try {
-    const res=await post('',{...session.input,model:selected},session.request.signal,secret);
+    const res=await post('explain',{...session.input,model:selected},session.request.signal,secret);
     if(active!==session)return;
+    if(res.signIn && session.account){
+      session.account.username=null;
+      registration(false);
+      accountError('Your session expired. Sign in again to send this request.');
+      return;
+    }
     if(res.error){error(res.error);return}
     if(res.model!==selected||!res.explanation) throw Error();
     render(res.explanation,choice,res.links);
@@ -290,19 +366,24 @@ export async function explainExample(id,kind,instance,note,diagram){
   dialog.showModal();
   dialog.scrollTop=0;
   try {
-    const preview=await post('/preview',session.input,session.request.signal);
+    const preview=await post('explain/preview',session.input,session.request.signal);
     if(active!==session)return;
     if(preview.error){$('explainFacts').textContent=preview.error;return}
-    session.models=preview.models;
-    session.evidence=preview.evidence;
-    model.replaceChildren(...preview.models.map(m=>new Option(
-      m.label+(m.id==='gpt-6.2-sol'?' · Recommended':''),m.id)));
-    model.value=selected;
-    model.onchange();
     overview(preview.evidence);
-    $('explainData').textContent=preview.instructions+'\n\n'+JSON.stringify(preview.evidence,null,2);
+    if(!preview.models.length){
+      $('explainFacts').append(element('p','AI requests are disabled on this installation.','small'));
+      return;
+    }
+    const {models,evidence,instructions,compatibleInstructions,account}=preview;
+    Object.assign(session,{models,evidence,instructions,compatibleInstructions,account});
+    registration(false);
+    $('aiQuestion').textContent=preview.account?.question||'';
+    model.replaceChildren(...preview.models.map(m=>new Option(
+      m.label+(m.id===preview.defaultModel?' · Default':''),m.id)));
+    model.value=preview.models.some(m=>m.id===selected)?selected:preview.defaultModel;
+    model.onchange();
     $('explainSettings').hidden=false;
   } catch {
-    if(session===active)$('explainFacts').textContent='Could not prepare this example. Check the local AOD server.';
+    if(session===active)$('explainFacts').textContent='Could not prepare this example. Check the AOD server.';
   }
 }

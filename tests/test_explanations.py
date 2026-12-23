@@ -1,11 +1,11 @@
-"""Exercise the BYOK adapters entirely offline with synthetic replies and keys."""
+"""Exercise the explanation adapters offline with synthetic replies and keys."""
 
 from http.client import HTTPException
 import json
 import unittest
 from unittest.mock import patch
 
-from explanations import ExplanationError, MODELS, explain, preview
+from explanations import ExplanationError, MODELS, explain, explain_model, instructions, preview
 
 
 OPENAI = "gpt-6.1-terra"
@@ -102,6 +102,74 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(fmt["type"], "json_schema")
         self.assertIs(fmt["strict"], True)
         self.check_schema(fmt["schema"])
+
+    def test_anthropic_messages_use_structured_output_and_only_return_verified_text(self):
+        text = json.dumps(dict(HINT, links=[EDGE, dict(EDGE, row=[])]))
+        self.reply({"stop_reason": "end_turn", "content": [
+            {"type": "thinking", "thinking": PLACEHOLDER}, {"type": "text", "text": text}]})
+        actual = explain_model(QUESTION, "tutor", PLACEHOLDER, protocol="anthropic", upstream="claude-haiku-5-5")
+        self.assertEqual(actual, {"model": "tutor", "explanation": HINT, "links": [EDGE]})
+        body = self.request("api.anthropic.com", "/v1/messages",
+                            {"x-api-key": PLACEHOLDER, "anthropic-version": "2026-10-21"})
+        self.assertEqual(body["model"], "claude-haiku-5-5")
+        self.assertEqual(body["system"], instructions("question", "anthropic"))
+        self.assertEqual(json.loads(body["messages"][0]["content"]), QUESTION)
+        self.assertEqual(body["output_config"]["format"]["type"], "json_schema")
+        self.check_schema(body["output_config"]["format"]["schema"])
+
+    def test_compatible_chat_completion_uses_server_route_and_json_instructions(self):
+        for host, prefix, model in [("api.deepseek.com", "", "deepseek-flash"),
+                                    ("example.invalid:9443", "/openai/v1", "group/model")]:
+            with self.subTest(host=host):
+                self.https.reset_mock()
+                self.reply({"choices": [{"finish_reason": "stop", "message": {
+                    "content": json.dumps(dict(HINT, links=[EDGE])), "reasoning_content": PLACEHOLDER}}]})
+                actual = explain_model(QUESTION, "tutor", PLACEHOLDER, protocol="compatible",
+                                       upstream=model, base_url="https://" + host + prefix)
+                self.assertEqual(actual, {"model": "tutor", "explanation": HINT, "links": [EDGE]})
+                body = self.request(host, prefix + "/chat/completions", {"Authorization": "Bearer " + PLACEHOLDER})
+                self.assertEqual(body["model"], model)
+                self.assertEqual(body["response_format"], {"type": "json_object"})
+                self.assertEqual(body.get("thinking"), {"type": "disabled"} if host == "api.deepseek.com" else None)
+                system, user = body["messages"]
+                self.assertEqual(system, {"role": "system", "content": instructions("question", "compatible")})
+                self.assertIn('"links"', system["content"])
+                self.assertEqual(user["role"], "user")
+                self.assertEqual(json.loads(user["content"]), QUESTION)
+
+    def test_configured_provider_fails_before_transport_for_invalid_inputs(self):
+        for params in [dict(key=key, protocol="anthropic") for key in
+                       (None, "", "bad key", "x" * 4097, "key\n", "key\x7f", "key\u200b")] + [
+            dict(key=PLACEHOLDER, protocol="unlisted"),
+            dict(key=PLACEHOLDER, protocol="compatible", base_url="http://example.invalid/v1"),
+            dict(key=PLACEHOLDER, protocol="compatible", base_url="https://u:p@example.invalid/v1"),
+            dict(key=PLACEHOLDER, protocol="compatible", base_url="https://example.invalid/?key=x"),
+        ]:
+            with self.subTest(params=params), self.assertRaises(ExplanationError) as caught:
+                explain_model(QUESTION, "tutor", upstream="tutor", **params)
+            self.assertEqual(caught.exception.status, 400)
+        self.https.assert_not_called()
+
+    def test_new_adapters_reject_partial_refused_and_unsafe_answers(self):
+        text = json.dumps(HINT)
+        for protocol, response in [
+            ("anthropic", {"stop_reason": "max_tokens", "content": [{"type": "text", "text": text}]}),
+            ("anthropic", {"stop_reason": "refusal", "content": [{"type": "text", "text": text}]}),
+            ("compatible", {"choices": [{"finish_reason": "length", "message": {"content": text}}]}),
+            ("compatible", {"choices": [{"finish_reason": "stop", "message": {"content": "   "}}]}),
+            ("compatible", {"choices": [{"finish_reason": "stop", "message": {
+                "content": text, "refusal": PLACEHOLDER}}]}),
+            ("compatible", {"choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps(dict(HINT, details=PLACEHOLDER))}}]}),
+            ("compatible", {"choices": [{"finish_reason": "stop", "message": {
+                "content": json.dumps(dict(HINT, details="Accept it."))}}]}),
+        ]:
+            self.reply(response)
+            with self.subTest(response=response), self.assertRaises(ExplanationError) as caught:
+                explain_model(QUESTION, "tutor", PLACEHOLDER, protocol=protocol, upstream="tutor",
+                              base_url="https://example.invalid/v1")
+            self.assertEqual(caught.exception.status, 502)
+            self.assertNotIn(PLACEHOLDER, str(caught.exception))
 
     def test_gemini_pair_can_explain_original_verdict(self):
         pair = {"kind": "pair", "original": dict(WORLD, referenceAccepts=False, studentAccepts=True),
