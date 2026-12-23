@@ -213,7 +213,7 @@ function render(data,choice,links=[]){
     }
   }
   const help=matchMedia('(any-pointer: coarse)').matches ?
-    'Touch and hold an underlined phrase, object or arrow to preview the match. Lift to dismiss or tap to jump.' :
+    'Hold an underlined phrase, object or arrow. Slide to preview other matches. Lift to dismiss or tap to jump.' :
     'Hover over an underlined phrase, object or arrow to preview the match. Select it to jump between the explanation and diagram.';
   card.append(element('p',(targets.length ? help : 'Check the details against the diagram.')+' AI can make mistakes.','small'));
   let release,clearMatches;

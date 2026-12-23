@@ -46,13 +46,23 @@ Moving away clears the preview. Hovering leaves your selection, scroll
 position, zoom, filters and frame in place. It makes no model request.
 
 **On a touch screen**, hold an underlined phrase, object, arrow or arrow
-label still for about half a second. Keep your finger down to see the
-match. Lift to dismiss it. Your selection stays in place, even in the
-editable tree. A quick tap still jumps to the match.
+label still for about half a second. Once the blue outline appears, slide
+your finger to preview each item you pass over. You can move between the
+diagram and any visible underlined words. Crossing a gap clears the
+outline until you reach another item. Lift your finger to finish.
 
-In this question, holding **Teaches** shows the matching sentence
-without scrolling back to the explanation. To scroll or draw an arrow,
-start moving your finger before the preview appears.
+Try holding **teaches** in the explanation, then sliding down to
+`Class$1` in the diagram. Both mentions of the class light up. Passing
+over **Accept** or **Reject** leaves the question unanswered.
+
+| Hold **teaches** | Slide to `Class$1` |
+| --- | --- |
+| ![The word teaches and its matching arrow are outlined](screenshots/slide-start.png) | ![The class and its two mentions are outlined at the same scroll position](screenshots/slide-end.png) |
+
+Your selection, edits and scroll position stay in place. A quick tap
+still jumps to the match. To scroll or draw an arrow, start moving your
+finger before the preview appears. If the explanation is out of view,
+the preview shows the matching sentence.
 
 ![The teaching arrow and both endpoints stay visible below the matching sentence on a phone](screenshots/touch-preview.png)
 

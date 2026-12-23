@@ -45,7 +45,8 @@ Hover over an object or arrow to highlight its mentions in the explanation.
 If the match is out of view, a small preview appears beside the pointer.
 Moving away clears the preview and leaves your selection in place.
 On a touch screen, [hold the name, phrase, object or arrow](docs/explanations.md#preview-a-match-without-scrolling)
-for about half a second. Lift to dismiss the preview. Tap to jump.
+for about half a second. Slide between objects, arrows and underlined
+words to preview each match without scrolling. Lift to dismiss or tap to jump.
 
 Select an underlined name such as `Person$1` or a connection such as
 **teaches** to center and highlight it in both trees. In a follow-up,

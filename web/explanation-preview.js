@@ -1,5 +1,5 @@
 import {matchingMentions} from './explanation-links.js';
-import {holdPreview} from './touch-preview.js';
+import {bindTouchPreview} from './touch-preview.js';
 
 // Test the label, not the bounding box of a long routed arrow. Hit
 // testing also accounts for scrolled canvases, sticky bars and dialogs.
@@ -128,11 +128,12 @@ export function explanationPreview(card,targets,evidence,diagram){
       const button=event.target.closest('button[data-target]');
       if(button && event.pointerType!=='touch' && !event.buttons)enter(event,button);
     };
-    note.onpointerdown=event=>{
-      const button=event.target.closest('button[data-target]');
-      if(button)holdPreview(event,button,()=>enter(event,button),clear);
+    for(const button of note.querySelectorAll('button[data-target]')){
+      bindTouchPreview(button,event=>enter(event,button),clear);
+    }
+    note.onpointerout=note.onpointercancel=event=>{
+      if(event.pointerType!=='touch')clear();
     };
-    note.onpointerout=note.onpointercancel=clear;
   }
   function hover(group){
     clear();
