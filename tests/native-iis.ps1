@@ -2,7 +2,10 @@
 #Requires -RunAsAdministrator
 # Provision a disposable CI machine. ARR settings below are server-wide.
 [CmdletBinding()]
-param([string]$AppRoot = (Join-Path $PSScriptRoot '..'))
+param(
+    [string]$AppRoot = (Join-Path $PSScriptRoot '..'),
+    [switch]$Bundled
+)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -52,7 +55,12 @@ function Install-AodExtension([string]$Name, [string]$Url, [string]$Digest) {
 
 try {
     New-Item -ItemType Directory -Path $fixture | Out-Null
-    $python = (Get-Command python.exe -CommandType Application | Select-Object -First 1).Path
+    if ($Bundled) {
+        $python = (Get-Item -LiteralPath (Join-Path $AppRoot 'runtime\python\python.exe')).FullName
+        $java = (Get-Item -LiteralPath (Join-Path $AppRoot 'runtime\java\bin\java.exe')).FullName
+    } else {
+        $python = (Get-Command python.exe -CommandType Application | Select-Object -First 1).Path
+    }
     $report.stage = 'install IIS and proxy extensions'
     $features = Install-WindowsFeature Web-Server, Web-Static-Content, Web-Default-Doc, Web-Http-Errors, Web-Filtering, Web-Scripting-Tools -IncludeManagementTools
     Assert-AodCheck ($features.Success -and [string]$features.RestartNeeded -eq 'No') 'IIS prerequisites'
@@ -98,9 +106,26 @@ try {
         providers = @{}
     }
     [IO.File]::WriteAllText($config, ($settings | ConvertTo-Json -Depth 4))
-    $launcher = Join-Path $AppRoot 'run.py'
-    $backend = Start-Process -FilePath $python -WorkingDirectory $fixture -NoNewWindow -PassThru `
-        -ArgumentList @('-B', '-u', ('"' + $launcher + '"'), '--port', '18791', '--config', ('"' + $config + '"'), '--require-public-origin', $origin)
+    $options = @('--port', '18791', '--config', ('"' + $config + '"'), '--require-public-origin', $origin)
+    if ($Bundled) {
+        # The Unicode app path travels as a working directory, never as batch text.
+        # Give the launcher only Windows system directories, even on a developer image.
+        $oldPath = $env:Path
+        $oldJavaHome = $env:JAVA_HOME
+        try {
+            $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
+            $env:JAVA_HOME = $null
+            $backend = Start-Process -FilePath $env:ComSpec -WorkingDirectory $AppRoot -NoNewWindow -PassThru `
+                -ArgumentList (@('/d', '/c', 'call', 'run.cmd') + $options)
+        } finally {
+            $env:Path = $oldPath
+            $env:JAVA_HOME = $oldJavaHome
+        }
+    } else {
+        $launcher = Join-Path $AppRoot 'run.py'
+        $backend = Start-Process -FilePath $python -WorkingDirectory $fixture -NoNewWindow -PassThru `
+            -ArgumentList (@('-B', '-u', ('"' + $launcher + '"')) + $options)
+    }
     $deadline = [DateTime]::UtcNow.AddSeconds(120)
     do {
         Start-Sleep -Milliseconds 500
@@ -108,11 +133,20 @@ try {
         $listeners = @(Get-NetTCPConnection -LocalPort 18791 -State Listen -ErrorAction SilentlyContinue)
     } until ($listeners.Count -gt 0 -or [DateTime]::UtcNow -gt $deadline)
     Assert-AodCheck ($listeners.Count -eq 1 -and $listeners[0].LocalAddress -eq '127.0.0.1') 'Loopback-only Python listener'
+    if ($Bundled) {
+        $serverId = $listeners[0].OwningProcess
+        $server = Get-CimInstance Win32_Process -Filter "ProcessId = $serverId"
+        Assert-AodCheck ($server.ExecutablePath -eq $python) 'HTTPS backend runs bundled Python'
+    }
 
     $report.stage = 'test HTTPS routes, solver and accounts'
     $checks = @(& $python -I -B (Join-Path $PSScriptRoot 'native_iis.py') $fixture)
     $report.checks += $checks
     Assert-AodCheck ($LASTEXITCODE -eq 0 -and $checks.Count -gt 0) 'End-to-end HTTPS checks'
+    if ($Bundled) {
+        $workers = @(Get-CimInstance Win32_Process -Filter "ParentProcessId = $serverId AND Name = 'java.exe'")
+        Assert-AodCheck ($workers.Count -gt 0 -and @($workers | Where-Object { $_.ExecutablePath -ne $java }).Count -eq 0) 'Alloy workers run bundled Java'
+    }
     $report.stage = 'complete'
     $report.status = 'PASS'
 } finally {

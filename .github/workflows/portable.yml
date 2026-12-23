@@ -44,8 +44,79 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-  native:
+  bundle:
     needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        target: >-
+          ${{ inputs.macos == 'macos-15-intel' && fromJSON('["macos-x64"]')
+              || inputs.macos && fromJSON('["macos-arm64"]')
+              || fromJSON('["linux-x64","windows-x64","macos-arm64","macos-x64"]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: AOD-portable
+          path: dist
+      - name: Add pinned CPython and Temurin
+        run: python3 -B tools/bundle.py --target ${{ matrix.target }}
+      - name: Run Linux package in isolation
+        if: matrix.target == 'linux-x64'
+        run: |
+          (cd dist && sha256sum -c AOD-linux-x64.tar.gz.sha256)
+          mkdir "AOD bundle π"
+          tar -xzf dist/AOD-linux-x64.tar.gz -C "AOD bundle π"
+          python3 -B tests/package_smoke.py --bundled "AOD bundle π/AOD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AOD-${{ matrix.target }}
+          path: dist/AOD-${{ matrix.target }}.*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  windows-bundle:
+    needs: bundle
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      AOD_APP_ROOT: 'AOD bundle π/AOD'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: AOD-windows-x64
+          path: dist
+      - name: Check the Windows ZIP and launch with bundled runtimes
+        shell: pwsh
+        run: |
+          $zip = "dist/AOD-windows-x64.zip"
+          $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
+          Write-Host $expected
+          Expand-Archive $zip -DestinationPath "AOD bundle π" -ErrorAction Stop
+          & "$env:AOD_APP_ROOT/runtime/python/python.exe" -I -B -X utf8 tests/package_smoke.py --bundled $env:AOD_APP_ROOT
+      - name: Verify the packaged interpreters behind IIS 10 and ARR
+        shell: powershell
+        run: ./tests/native-iis.ps1 -AppRoot $env:AOD_APP_ROOT -Bundled
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: bundled-iis
+          path: .cache/native-iis.json
+          if-no-files-found: error
+          retention-days: 14
+
+  native:
+    needs: [package, bundle]
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +125,8 @@ jobs:
               || fromJSON('["windows-2022","macos-15-intel","macos-26"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
+    env:
+      MAC_PACKAGE: ${{ endsWith(matrix.os, '-intel') && 'AOD-macos-x64' || 'AOD-macos-arm64' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -78,6 +151,19 @@ jobs:
           java_arch=x86_64
           if [[ "$EXPECTED" == arm64 ]]; then java_arch=aarch64; fi
           java -XshowSettings:properties -version 2>&1 | grep -F "os.arch = $java_arch"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: runner.os == 'macOS'
+        with:
+          name: ${{ env.MAC_PACKAGE }}
+          path: dist
+      - name: Run the native Mac package with system runtimes off PATH
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          (cd dist && cat "$MAC_PACKAGE.tar.gz.sha256" && shasum -a 256 -c "$MAC_PACKAGE.tar.gz.sha256")
+          mkdir "AOD bundle π"
+          tar -xzf "dist/$MAC_PACKAGE.tar.gz" -C "AOD bundle π"
+          python -B tests/package_smoke.py --bundled "AOD bundle π/AOD"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: AOD-portable

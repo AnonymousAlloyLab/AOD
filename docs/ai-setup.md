@@ -1,7 +1,7 @@
 # AI explanations and sign-in
 
 Open **Explain example** or **Explain question** to read a summary and
-inspect [what the provider would receive](https://github.com/AnonymousAlloyLab/AOD/blob/v1.0.0/docs/explanations.md#what-leaves-the-computer).
+inspect [what the provider would receive](https://github.com/AnonymousAlloyLab/AOD/blob/v1.1.0/docs/explanations.md#what-leaves-the-computer).
 Only **Send to …** contacts the provider and may incur a charge. Browsing,
 editing, answering questions, solving and previews stay open to everyone.
 

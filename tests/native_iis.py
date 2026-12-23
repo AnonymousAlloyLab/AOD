@@ -47,7 +47,8 @@ def check(folder):
     require(b'<title>AOD' in page, 'HTTPS homepage')
     meta, _ = request('/api/meta')
     require(meta['total'] == 61598 and meta['targetCount'] == 42820, 'Full study catalog')
-    for path in ('/web.config', '/server.py', '/aod.config.json', '/public.json', '/state/accounts.sqlite3'):
+    for path in ('/web.config', '/server.py', '/aod.config.json', '/public.json', '/state/accounts.sqlite3',
+                 '/runtime/python/python.exe', '/runtime/java/bin/java.exe'):
         request(path, expected=(403, 404))
     print('Private paths unavailable')
     request('/api/meta', expected=(400, 403, 404), headers={'Host': 'other.invalid'})

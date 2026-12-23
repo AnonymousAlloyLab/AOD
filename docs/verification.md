@@ -4,9 +4,25 @@ Run these checks at the root of a **source checkout** with JDK 17+
 (`java` and `javac` on PATH). Examples use Linux and Python 3.10+.
 On Windows, use `python` 3.13+ for package checks.
 
-[Platform quick starts](portable.md) · [IIS deployment](iis.md) · [Recovery measures](recovery.md)
+[Platform quick starts](standalone.md) · [IIS deployment](iis.md) · [Recovery measures](recovery.md)
 
-## Build and test the ZIP
+## Build a self-contained package
+
+First build the shared app ZIP. Then choose a target from
+`linux-x64`, `windows-x64`, `macos-arm64` or `macos-x64`.
+
+```sh
+python3 -B tools/package.py
+python3 -B tools/bundle.py --target linux-x64
+```
+
+The [bundle builder](../tools/bundle.py) checks the Python and Java downloads
+against the [pinned versions and hashes](../tools/runtimes.json).
+Use the [quick start](standalone.md) for your target to check and extract
+the archive from `dist/`. On the target platform, test the extraction with
+`python3 -B tests/package_smoke.py --bundled /path/to/extracted/AOD`.
+
+## Build and test the shared ZIP
 
 Use a fresh extraction directory so the test can detect unexpected files.
 

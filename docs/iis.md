@@ -9,9 +9,11 @@ generated `web.config`.** Keep the app, keys and database outside it.
 - Use Windows Server with IIS 10, Windows PowerShell 5.1 or newer,
   [URL Rewrite 2.1](https://www.iis.net/downloads/microsoft/url-rewrite) and
   [Application Request Routing 3](https://www.iis.net/downloads/microsoft/application-request-routing).
-- Put CPython 3.13+ and 64-bit Java 17+ on the backend account's PATH.
-  Extract the [release ZIP](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.0.0)
-  to `C:\Apps` so that `C:\Apps\AOD\run.py` exists.
+- Download [AOD-windows-x64.zip](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-windows-x64.zip)
+  and compare its `Get-FileHash` SHA-256 with the
+  [release checksums](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.1.0).
+  Extract the entire archive to `C:\Apps` so that `C:\Apps\AOD\run.cmd`
+  exists. The Windows x64 bundle includes Python and Java.
 - Use a dedicated hostname with a valid certificate. Browsers must connect
   directly to IIS. Replace `https://aod.example.org` everywhere with your
   lowercase origin, including any nonstandard port. Omit the path, trailing
@@ -42,7 +44,7 @@ leave the window open. The origin check prevents startup with a local or
 mismatched profile.
 
 ```powershell
-python.exe -B -X utf8 C:\Apps\AOD\run.py --port 8791 --config C:\AOD-private\public.json --require-public-origin https://aod.example.org
+C:\Apps\AOD\run.cmd --port 8791 --config C:\AOD-private\public.json --require-public-origin https://aod.example.org
 ```
 
 ### 2. Set up the HTTPS proxy
@@ -80,16 +82,19 @@ curl.exe -i https://aod.example.org/api/explain -H "Origin: https://aod.example.
 curl.exe -i https://aod.example.org/public.json
 ```
 
-To offer AI, [configure a provider](https://github.com/AnonymousAlloyLab/AOD/blob/v1.0.0/docs/ai-setup.md)
+To offer AI, [configure a provider](https://github.com/AnonymousAlloyLab/AOD/blob/v1.1.0/docs/ai-setup.md)
 in the private JSON and restart AOD. Verify **Create account** enables
 sending and **Sign out** hides it again. Neither action calls a provider.
 
 <details>
 <summary>Unattended startup, upgrades and troubleshooting</summary>
 
-- In Task Scheduler use **At startup**, the backend account, absolute paths
-  to Python and the arguments above. Keep Java on PATH. Disable the time
-  limit, restart on failure and prevent overlapping runs.
+- In Task Scheduler use **At startup** and the backend account. Set the
+  program to `C:\Windows\System32\cmd.exe`, **Start in** to `C:\Apps\AOD`
+  and arguments to `/d /c call run.cmd --port 8791 --config C:\AOD-private\public.json --require-public-origin https://aod.example.org`.
+  Disable the time limit, restart on failure and prevent overlapping runs.
+- If using the smaller [v1.0.0 portable ZIP](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.0.0),
+  put Python 3.13+ and 64-bit Java 17+ on the backend account's PATH.
 - Preserve the private config and database across upgrades. Protect backups.
   AOD checks database and journal permissions and rejects links and junctions.
 - The [ARR proxy](https://learn.microsoft.com/en-us/iis/extensions/url-rewrite-module/reverse-proxy-with-url-rewrite-v2-and-application-request-routing)

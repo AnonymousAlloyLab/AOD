@@ -4,21 +4,19 @@ Edit an Alloy instance, answer follow-up questions and see which repairs
 still fit your examples. AOD runs locally with 61,598 paired submissions
 from ACGN v3.8. Browsing, editing and the Alloy solver work offline.
 
-**[Download AOD.zip](https://github.com/AnonymousAlloyLab/AOD/releases/latest/download/AOD.zip)**
-· [SHA-256](https://github.com/AnonymousAlloyLab/AOD/releases/latest/download/AOD.zip.sha256)
-· [Release notes and checksums](https://github.com/AnonymousAlloyLab/AOD/releases/latest)
-
 ## Start
 
-Install 64-bit Java 17+ and Python. Follow your platform guide to verify
-and extract the ZIP, then start AOD from the extracted folder.
+**Python and Java are included.** Choose your download, extract it to a fresh
+folder and start AOD from the extracted `AOD` directory. You only need a browser.
 
-| Quick start | Python | Launch |
+| Quick start | Download | Launch |
 | --- | --- | --- |
-| [Windows](docs/portable.md#windows) | 3.13+ | Double-click `run.cmd` |
-| [macOS · Apple silicon and Intel](docs/portable.md#macos) | 3.10+ | `sh run.sh` |
-| [Linux](docs/portable.md#linux) | 3.10+ | `sh run.sh` |
-| [Windows Server · IIS](docs/iis.md) | 3.13+ | Run AOD behind the IIS HTTPS proxy |
+| [Windows · x64](docs/standalone.md#windows) | [AOD-windows-x64.zip](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-windows-x64.zip) | Double-click `run.cmd` |
+| [macOS · Apple silicon](docs/standalone.md#macos) | [AOD-macos-arm64.tar.gz](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-macos-arm64.tar.gz) | Double-click `run.command` |
+| [macOS · Intel](docs/standalone.md#macos) | [AOD-macos-x64.tar.gz](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-macos-x64.tar.gz) | Double-click `run.command` |
+| [Linux · x64 with glibc](docs/standalone.md#linux) | [AOD-linux-x64.tar.gz](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-linux-x64.tar.gz) | `sh run.sh` |
+
+[Release notes and checksums](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.1.0) · [Windows IIS deployment](docs/iis.md) · [Smaller v1.0.0 ZIP using installed Python and Java](docs/portable.md)
 
 Open [submission 6](http://127.0.0.1:8791/#6) and choose **Diagrams ↓**.
 Select `Person$0` to compare its arrows in both trees. Click a change to

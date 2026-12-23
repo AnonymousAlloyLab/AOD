@@ -57,17 +57,20 @@ def check_template(data):
         raise ValueError('Package requires a blank local configuration template.')
 
 
+def public_names(jars):
+    return sorted([*FILES_TO_COPY, *('web/'+f for f in set(FILES.values())),
+                   *('results/'+f for f in REPORTS.values()), *('lib/'+f for f in jars)])
+
+
 def build():
     jars = json.loads((ROOT/'lib/dependencies.json').read_bytes())
-    names = [*FILES_TO_COPY, *('web/'+f for f in set(FILES.values())),
-             *('results/'+f for f in REPORTS.values()), *('lib/'+f for f in jars)]
     out = ROOT/'dist'
     out.mkdir(exist_ok=True)
     archive = out/'AOD.zip'
     with TemporaryDirectory(dir=out) as tmp:
         pending = Path(tmp)/archive.name
         with ZipFile(pending,'w') as package:
-            for name in sorted(names):
+            for name in public_names(jars):
                 path = ROOT/name
                 if path.is_symlink() or not path.resolve().is_relative_to(ROOT):
                     raise ValueError('Expected a regular file inside AOD: '+name)

@@ -1,0 +1,25 @@
+Bundled Python runtime
+
+AOD uses CPython 3.13.18 from Astral's python-build-standalone release
+20261215. The LICENSE.*.txt files reproduce the notices distributed in
+python/licenses/ in the corresponding full archives, with normalized
+line endings. The full set covers multiple platforms. For the components
+in a particular build, see python/PYTHON.json in its full archive.
+
+Build scripts, patches and source download manifest
+https://github.com/astral-sh/python-build-standalone/tree/20261215
+https://github.com/astral-sh/python-build-standalone/blob/20261215/pythonbuild/downloads.json
+
+Prebuilt distributions and full archives
+https://github.com/astral-sh/python-build-standalone/releases/tag/20261215
+
+CPython 3.13.18 source
+https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tar.xz
+SHA-256 abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68
+
+Berkeley DB 6.0.19 source for the Linux Python _dbm extension
+https://ftp.osuosl.org/pub/blfs/conglomeration/db/db-6.0.19.tar.gz
+SHA-256 2917c28f60903908c2ca4587ded1363b812c4e830a5326aaa77c9879d13ae18e
+
+AOD source and packaging scripts
+https://github.com/AnonymousAlloyLab/AOD

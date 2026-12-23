@@ -8,6 +8,7 @@ import os
 import random
 import re
 import subprocess
+import sys
 import threading
 from functools import lru_cache
 from pathlib import Path
@@ -20,6 +21,13 @@ from recovery import Targets
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data'
 CLASSPATH = os.pathsep.join(('lib/*', '.cache/classes'))
+JAVA = 'java'
+if (ROOT / 'runtime/versions.json').is_file():
+    # Windows searches system directories before PATH for a bare executable name.
+    home = ROOT / 'runtime/java'
+    if sys.platform == 'darwin':
+        home = home / 'Contents/Home'
+    JAVA = str(home / 'bin' / ('java.exe' if os.name == 'nt' else 'java'))
 DEMO = re.compile(r'(lone|one|some) File - Trash')
 
 def key(x):
@@ -82,7 +90,7 @@ class Worker:
             if not self.proc or self.proc.poll() is not None:
                 self.stop()
                 self.proc = subprocess.Popen(
-                    ['java','-Xmx800m','-XX:ActiveProcessorCount=3','-Dfile.encoding=UTF-8',
+                    [JAVA,'-Xmx800m','-XX:ActiveProcessorCount=3','-Dfile.encoding=UTF-8',
                      '-Dorg.slf4j.simpleLogger.defaultLogLevel=error','-cp',CLASSPATH,'Evaluate'],
                     cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
             try:

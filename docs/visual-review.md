@@ -1,6 +1,6 @@
 # Visual walkthrough
 
-[Start AOD](portable.md), open an example below and choose **Diagrams ↓**.
+[Start AOD](standalone.md), open an example below and choose **Diagrams ↓**.
 The [editing guide](using-aod.md) explains the controls. These examples
 use Chromium and the bundled v3.8 data.
 
