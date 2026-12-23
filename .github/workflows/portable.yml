@@ -68,7 +68,11 @@ jobs:
       - name: Test the ZIP behind IIS 10 and ARR over HTTPS
         if: always() && runner.os == 'Windows' && steps.unpack.outcome == 'success'
         shell: powershell
-        run: ./tests/native-iis.ps1 -AppRoot "AOD test π/AOD"
+        # Windows PowerShell 5.1 reads BOM-less command files as ANSI.
+        # Pass the Unicode installation path as a native environment string.
+        env:
+          AOD_APP_ROOT: 'AOD test π/AOD'
+        run: ./tests/native-iis.ps1 -AppRoot $env:AOD_APP_ROOT
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && runner.os == 'Windows'
         with:
