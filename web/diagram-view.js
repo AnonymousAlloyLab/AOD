@@ -373,7 +373,7 @@ export function indexChanges(entries) {
 
 // A pair links visible projections only. An arrow can represent several
 // fields and several middle atoms, even when its endpoints do not change.
-export function diagramHighlights(camera,refocus) {
+export function diagramHighlights(camera,refocus,selection) {
   const groups = new Map();
   const lists = [], neighbors = [], available = [];
   let lookup, scope, direction, filtered=false;
@@ -492,9 +492,11 @@ export function diagramHighlights(camera,refocus) {
     }
     marks[mode] = active;
     if (mode==="selected") {
+      selection(null);
       if (!item?.entry) camera.endLocate();
       missing?.remove();
       missing=null;
+      if (!captions.length) return; // Read-only question, no comparison or changes.
       showRows(item,expand);
       if (expand && item && !item.reference && lists[item.side ?? 1]) revealSelection(item.side ?? 1);
       for (const [side,caption] of captions.entries()) {
@@ -536,6 +538,30 @@ export function diagramHighlights(camera,refocus) {
     }
   }
 
+  // Only explicit diagram selections can send the reader to the prose.
+  // A forwarded explanation link, redraw, hover or focus must never bounce.
+  function selected(side) {
+    const group=marks.selected.find(g=>g.side===side);
+    if (!group) return;
+    const {element,rows}=group;
+    const figure=element.closest(".ie-diagram");
+    const expanded=figure.closest("dialog[open]");
+    // Returning to an edit should preserve its inspector, zoom and source
+    // side. Following the prose link would redraw and dismiss the edit.
+    function back(reset=false) {
+      if (!element.isConnected) return;
+      if (expanded) figure.querySelector(".ie-expand")?.click();
+      if (reset) clear();
+      const editor=figure.querySelector(".ie-inspector:not([hidden])");
+      const focus=editor?.querySelector("select:enabled, button:enabled") || element;
+      focus.focus({preventScroll:true});
+      element.querySelector(".ie-box,.ie-edge-label").scrollIntoView({block:"nearest",inline:"nearest"});
+      figure.querySelector(".ie-canvas").scrollIntoView({block:"center",inline:"nearest"});
+      if (editor) focus.scrollIntoView({block:"nearest",inline:"nearest"});
+    }
+    selection({side,atom:element.dataset.atom,rows,expanded,back});
+  }
+
   function edit(item) {
     pinned = null;
     const id=identity(item);
@@ -545,10 +571,12 @@ export function diagramHighlights(camera,refocus) {
         const inspector=captions[1].closest(".ie-diagram").querySelector(".ie-inspector");
         inspector.scrollIntoView({block:"nearest"});
         inspector.querySelector("select:enabled, button:enabled")?.focus({preventScroll:true});
+        selected(1);
       }
       return true;
     }
     mark("selected",id,true);
+    if (id) selected(1);
   }
 
   function pin(id, side) {
@@ -559,9 +587,11 @@ export function diagramHighlights(camera,refocus) {
       const node=marks.selected.find(g=>g.side===side)?.element;
       node?.focus({preventScroll:true});
       if (lists[side]) revealSelection(side);
+      selected(side);
       return;
     }
     mark("selected",pinned,!id.entry);
+    if (!id.entry && !id.reference) selected(side);
   }
 
   function change(entry,changeIndex,side,redraw) {
@@ -596,11 +626,12 @@ export function diagramHighlights(camera,refocus) {
     for (const mode in marks) marks[mode]=[];
     if (reset || editState || pinned?.entry) pinned=null;
     if (direction && !editState) pinned={key:direction.atom,side:direction.side};
-    captions=figures.map(figure=>figure.querySelector(".ie-selection"));
+    const paired=figures.length===2;
+    captions=paired ? figures.map(figure=>figure.querySelector(".ie-selection")) : [];
     figures.forEach((figure,side)=>{
       const canvas = figure.querySelector(".ie-canvas");
       const chart = canvas.querySelector(".ie-graph");
-      figure.querySelector(".ie-peer").onclick=()=>{
+      if (paired) figure.querySelector(".ie-peer").onclick=()=>{
         const peer = figures[1-side].querySelector(".ie-canvas");
         const selection = peer.querySelector("g.ie-linked-selected");
         const target = selection?.querySelector(".ie-edge-label") || selection || peer;
@@ -613,7 +644,8 @@ export function diagramHighlights(camera,refocus) {
       const overlays = chart.querySelectorAll("use");
       if (!side) {
         chart.setAttribute("role","listbox");
-        chart.setAttribute("aria-label","Original atoms and connections. Select to highlight in both trees.");
+        chart.setAttribute("aria-label",paired ? "Original atoms and connections. Select to highlight in both trees." :
+          "Example atoms and connections. Select to find mentions in the explanation.");
       }
 
       function watch(element, item, name, hit, overlay) {
@@ -635,10 +667,9 @@ export function diagramHighlights(camera,refocus) {
           return;
         }
 
-        // The original offers selection and keyboard navigation only. It
-        // has no editor callback and never changes the instance or answers.
+        // Originals and standalone examples have no editor callback.
         element.setAttribute("role","option");
-        element.setAttribute("aria-label","Compare "+name);
+        element.setAttribute("aria-label",(paired ? "Compare " : "Select ")+name);
         element.setAttribute("aria-selected","false");
         element.setAttribute("tabindex",options.length ? "-1" : "0");
         const index = options.push(element)-1;
@@ -669,8 +700,10 @@ export function diagramHighlights(camera,refocus) {
         watch(node,{kind:"atom",atom},atom);
       });
       const edges=chart.querySelectorAll(".ie-edge");
-      neighbors[side]=neighborView(chart,scenes[side].pairs,{nodes,edges,hits,overlays});
-      available[side]=scenes[side].pairs===scenes[side].available ? null : indexNeighbors(scenes[side].available);
+      if (paired) {
+        neighbors[side]=neighborView(chart,scenes[side].pairs,{nodes,edges,hits,overlays});
+        available[side]=scenes[side].pairs===scenes[side].available ? null : indexNeighbors(scenes[side].available);
+      }
       edges.forEach((edge,i)=>{
         const {from,to,rows}=scenes[side].pairs[i];
         const fields=[...new Set(rows.map(r=>r.field))].join(", ");

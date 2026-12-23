@@ -698,7 +698,7 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
     const linked=html("div","linked",gesture+" to compare · Drag to pan");
     canvas.before(linked);
   }
-  if (links) {
+  if (links && diff) {
     const footer=html("div","comparison");
     const selection=html("span","selection");
     selection.setAttribute("role","status");
@@ -781,7 +781,7 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   };
   tools.append(expand);
   if (wide) expanded(wide);
-  const chart=picture(data,box,diff || actions);
+  const chart=picture(data,box,links || actions);
   if (scene.direction) chart.classList.add("ie-directional");
   canvas.append(chart);
   if (!data.nodes.length) {

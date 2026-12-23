@@ -1,4 +1,4 @@
-import {describeReference,references} from './explanation-links.js';
+import {describeReference,matchingMentions,references} from './explanation-links.js';
 
 // Keep credentials outside the dialogue, DOM attributes and browser storage.
 const $=id=>document.getElementById(id);
@@ -108,12 +108,79 @@ function copyNote(card){
   // The dialog and inline copy share one set of validated targets. Keep
   // the link handler when reopening a previously generated explanation.
   const copy=card.cloneNode(true);
+  copy.querySelector('.explainMatches')?.remove();
   copy.onclick=card.onclick;
   return copy;
 }
 
+function showMentions(card,targets,selection){
+  const {indices,first}=matchingMentions(targets,selection);
+  if (!indices.length) return;
+  const buttons=card.querySelectorAll('button[data-target]');
+  const matches=indices.map(i=>buttons[i]);
+  const {expanded,back}=selection;
+  const bar=element('div','','explainMatches');
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Matching mentions');
+  const status=element('span','');
+  status.setAttribute('role','status');
+  function control(text,cls,label,click){
+    const b=element('button',text,cls);
+    b.type='button';
+    b.setAttribute('aria-label',label);
+    b.title=label;
+    b.onclick=click;
+    return b;
+  }
+
+  function escape(event){
+    if(event.key!=='Escape')return;
+    event.preventDefault();
+    back(true);
+  }
+  card.addEventListener('keydown',escape);
+  const returnButton=control('↓ Back to diagram','explainBack','Back to diagram',()=>back());
+  bar.append(returnButton,status);
+  if (matches.length>1) {
+    bar.append(control('‹','explainPrevious','Previous mention',()=>show(-1)),
+      control('›','explainNext','Next mention',()=>show(1)));
+  }
+  card.prepend(bar);
+  for(const match of matches)match.classList.add('is-mentioned');
+  let current=first, pending;
+  function show(step){
+    matches[current].removeAttribute('aria-current');
+    current=(current+step+matches.length)%matches.length;
+    const match=matches[current];
+    match.setAttribute('aria-current','true');
+    status.textContent=matches.length===1?'1 mention':(current+1)+' of '+matches.length;
+    // Diagram selection can open change lists and the edit inspector in
+    // this frame. Scroll after those handlers, only for the latest click.
+    cancelAnimationFrame(pending);
+    pending=requestAnimationFrame(()=>{
+      if(!match.isConnected || !bar.isConnected)return;
+      if(!step)returnButton.focus({preventScroll:true});
+      match.scrollIntoView({block:'center',inline:'nearest'});
+    });
+  }
+  function start(){show(0)}
+  if(expanded){
+    // The page outside a modal diagram is inert until its figure returns.
+    expanded.addEventListener('close',start,{once:true});
+    expanded.close();
+  }else start();
+  return ()=>{
+    card.removeEventListener('keydown',escape);
+    expanded?.removeEventListener('close',start);
+    cancelAnimationFrame(pending);
+    bar.remove();
+    matches[current].removeAttribute('aria-current');
+    for(const match of matches)match.classList.remove('is-mentioned');
+  };
+}
+
 function render(data,choice,links=[]){
-  const {note,evidence,locate}=active;
+  const {note,evidence,diagram}=active;
   const card=element('section','','explainNote');
   const targets=[];
   function button(text,ref){
@@ -142,8 +209,9 @@ function render(data,choice,links=[]){
       card.append(arrows);
     }
   }
-  card.append(element('p',targets.length?'Select an underlined name or connection to find it in the diagram. AI can make mistakes.':
+  card.append(element('p',targets.length?'Select an underlined phrase to find it in the diagram. Select an object or arrow to find its mentions here. AI can make mistakes.':
     'Check the details against the diagram. AI can make mistakes.','small'));
+  let release,clearMatches;
   card.onclick=event=>{
     const link=event.target.closest('button[data-target]');
     if(!link)return;
@@ -151,13 +219,22 @@ function render(data,choice,links=[]){
     const origin=note.querySelectorAll('button[data-target]')[index];
     if(!origin)return;
     close();
-    const release=locate(targets[index],origin);
-    if(release)unlink.set(note.firstChild,release);
-    else origin.focus();
+    release=diagram.locate(targets[index],origin);
+    if(!release)origin.focus();
   };
   output.replaceChildren(card);
   unlink.get(note.firstChild)?.();
-  note.replaceChildren(copyNote(card));
+  const inline=copyNote(card);
+  note.replaceChildren(inline);
+  const detach=diagram.onSelection(selection=>{
+    clearMatches?.();
+    clearMatches=selection && showMentions(inline,targets,selection);
+  });
+  unlink.set(inline,()=>{
+    detach();
+    clearMatches?.();
+    if(release)release();
+  });
 }
 
 send.onclick=async()=>{
@@ -187,11 +264,11 @@ send.onclick=async()=>{
   }
 };
 
-export async function explainExample(id,kind,instance,note,locate){
+export async function explainExample(id,kind,instance,note,diagram){
   close();
   // Freeze exactly the example the user previews. A new case, question
   // or edit invalidates the request, including a response already in flight.
-  const session={input:{id,kind,instance:structuredClone(instance)},note,locate,request:new AbortController()};
+  const session={input:{id,kind,instance:structuredClone(instance)},note,diagram,request:new AbortController()};
   active=session;
   $('explainTitle').textContent={pair:'Understand the example',question:'Read the question',witness:'Read the counterexample'}[kind];
   $('explainContext').textContent='#'+id+' · Optional AI help';

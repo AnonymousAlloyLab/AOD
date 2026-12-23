@@ -17,7 +17,7 @@ const DEMO=59861;
 const saved=new Map();
 const sessionKey=(id,mode)=>id+':'+mode;
 const fileStem=s=>'aod-'+s.r.id+(s.mode==='aod'?'':'-'+s.mode);
-let meta, page=0, searchId=0, openId=0, current, timer, locatePair, locateQuestion;
+let meta, page=0, searchId=0, openId=0, current, timer, pairDiagram, questionDiagram;
 function error(e) {
   $('error').hidden=!e;
   $('error').textContent=e?.message||'';
@@ -158,7 +158,7 @@ function showCase(){
 }
 function editor(){
   const s=current;
-  locatePair=renderPair($('before'),$('after'),s.r.schema,s.r.original,s.edited,x=>{s.edited=x;invalidate()});
+  pairDiagram=renderPair($('before'),$('after'),s.r.schema,s.r.original,s.edited,x=>{s.edited=x;invalidate()});
   editStatus();
 }
 function invalidate(){
@@ -291,7 +291,7 @@ function draw(){
     $('practice').hidden=!!viewing.solver||!!(yes && yes<s.pool.length);
     $('round').textContent='Follow-up '+(s.answers.length+1)+(viewing.solver?' · Alloy witness':
         !yes||yes===s.pool.length?' · Extra example':'');
-    locateQuestion=renderInstance($('witness'),s.r.schema,viewing.instance);
+    questionDiagram=renderInstance($('witness'),s.r.schema,viewing.instance);
   } else result(s);
   recoveryPanel(s);
   history(s);
@@ -310,8 +310,8 @@ function result(s){
       more('Reference label · '+label(s.verdict.reference));
       const note=el('div');
       const world=el('div');
-      panel.append(btn('Explain this counterexample',()=>explainExample(s.r.id,'witness',s.verdict.instance,note,locate)),note,world);
-      const locate=renderInstance(world,s.r.schema,s.verdict.instance);
+      panel.append(btn('Explain this counterexample',()=>explainExample(s.r.id,'witness',s.verdict.instance,note,diagram)),note,world);
+      const diagram=renderInstance(world,s.r.schema,s.verdict.instance);
     }
     panel.append(el('h3','Exercise reference'),el('pre',s.r.oracle.trim()));
   }else if(!s.pool.length){
@@ -507,9 +507,9 @@ function history(s){
     const d=el('details','','answer');
     d.append(el('summary','Q'+(i+1)+' · '+label(a.accept)+' · '+s.rounds[i+1].length+' left'));
     const v=el('div'),note=el('div');
-    let locate;
-    d.append(btn('Explain this question',()=>explainExample(s.r.id,'question',a.question.instance,note,locate)),note,v);
-    d.ontoggle=()=>{if(d.open&&!locate)locate=renderInstance(v,s.r.schema,a.question.instance)};
+    let diagram;
+    d.append(btn('Explain this question',()=>explainExample(s.r.id,'question',a.question.instance,note,diagram)),note,v);
+    d.ontoggle=()=>{if(d.open&&!diagram)diagram=renderInstance(v,s.r.schema,a.question.instance)};
     h.append(d);
   }
 }
@@ -609,8 +609,8 @@ $('modal').onpointerdown=e=>{
 };
 $('modal').onclick=()=>{if(outside)$('modal').close();outside=false};
 $('save').onclick=exportJSON;
-$('explainPair').onclick=()=>explainExample(current.r.id,'pair',current.edited,$('pairNote'),locatePair);
-$('explainQuestion').onclick=()=>explainExample(current.r.id,'question',current.question.instance,$('questionNote'),locateQuestion);
+$('explainPair').onclick=()=>explainExample(current.r.id,'pair',current.edited,$('pairNote'),pairDiagram);
+$('explainQuestion').onclick=()=>explainExample(current.r.id,'question',current.question.instance,$('questionNote'),questionDiagram);
 $('group').onchange=()=>{tasks();search()};
 for(const id of ['predicate','status','basis'])$(id).onchange=()=>search();
 $('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>search(),170)};

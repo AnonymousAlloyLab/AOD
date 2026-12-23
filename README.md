@@ -45,6 +45,10 @@ Select an underlined name such as `Person$1` or a connection such as
 the link opens the matching spot in that question's diagram. Choose
 **↑ Explanation** to return to the sentence. These jumps work locally.
 
+You can also start in the diagram. Select an object or arrow to scroll
+to its mentions in the explanation. Use **‹** and **›** to step through
+matches, then **↓ Back to diagram** to resume where you were.
+
 AOD keeps keys in tab memory until **Forget keys** or reload. The local
 server forwards the selected key to its provider for that request.
 Keep credentials out of the project directory. Saved dialogues exclude
@@ -362,6 +366,7 @@ python3 tools/smoke.py --port 8791
 node tests/browser.cjs
 node tests/explanation-browser.cjs
 node tests/explanation-links-browser.cjs
+node tests/explanation-mentions-browser.cjs
 node tests/studio-browser.cjs
 node tests/layout-browser.cjs
 node tests/diagram-edit-browser.cjs

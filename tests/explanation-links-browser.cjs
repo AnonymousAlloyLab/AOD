@@ -167,6 +167,16 @@ async function exercise(browser) {
   await page.locator('#before').getByRole('button',{name:'View frame 1'}).click();
   await edge(pair,'links to itself').press('Enter');
   await centered({'#before':'File$1 → File$1','#after':'File$1 → File$1'});
+  const loop=page.locator('#after .ie-edge[data-from="File$1"][data-to="File$1"]');
+  // The same self-loop stays in the edit, but the sentence refers to
+  // the original's second frame. Its mention must follow the timeline.
+  await loop.press('Enter');
+  assert.equal(await pair.locator('.is-mentioned').innerText(),'links to itself');
+  await page.locator('#before').getByRole('button',{name:'View frame 1'}).click();
+  await loop.press('Enter');
+  assert.equal(await pair.locator('.is-mentioned,.explainBack').count(),0);
+  await edge(pair,'links to itself').click();
+  await centered({'#before':'File$1 → File$1','#after':'File$1 → File$1'});
   // Replacing a note must release the return buttons bound to its old text.
   await explain('#explainPair',{
     scene:'Frame 1 is empty.',details:'Check the next frame too.',
@@ -187,6 +197,8 @@ async function exercise(browser) {
   },[]);
   await atom(dialog,name).click();
   await centered({'#resultCard':name});
+  await page.locator('#resultCard .ie-node.ie-linked-selected').press('Enter');
+  assert.equal(await page.locator('#resultCard .is-mentioned').innerText(),name);
 
   // A sampled transition can be hidden by the default source. Show the
   // full caption even when the same arrow has other events in the edit.

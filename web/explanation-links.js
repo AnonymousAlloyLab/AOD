@@ -11,6 +11,21 @@ export function describeReference(ref){
   return where+" · Frame "+ref.frame+" · "+name;
 }
 
+// A single arrow can bundle many fields or rows. Use only rows in the
+// selected tree. An identical row on its peer may be described there too.
+export function matchingMentions(targets,{world,frames,atom,rows}){
+  const indices=[];
+  for (const [i,ref] of targets.entries()){
+    if (frames[ref.world]!==ref.frame) continue;
+    const match=ref.relation ?
+      rows?.some(r=>r.field===ref.relation && same(r.row,ref.row)) :
+      atom===ref.row[0];
+    if (match) indices.push(i);
+  }
+  const first=indices.findIndex(i=>targets[i].world===world);
+  return {indices,first:Math.max(0,first)};
+}
+
 // Prefer the frame named near this occurrence, then the frame evaluated
 // by Alloy. A model can point to another frame explicitly via its link.
 function states(evidence,part,context){

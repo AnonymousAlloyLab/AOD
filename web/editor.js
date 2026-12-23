@@ -45,13 +45,21 @@ export function renderPair(before, after, schema, original, edited, onChange) {
 }
 
 // A pair shares a layout and a camera. Standalone questions and history
-// entries each own a separate camera. Return a locator bound to this
-// rendering, so an explanation cannot select a similarly named object
-// in an unrelated question or the hidden comparison.
+// entries each own a separate camera. Bind both directions of explanation
+// navigation to this rendering, never to a name elsewhere on the page.
 function renderViews(schema, bindings) {
   const camera = diagramView();
-  const links = bindings.length===2 ? diagramHighlights(camera,refocus) : null;
+  const worlds=bindings.length===2 ? ["original","edited"] : ["instance"];
+  let listener;
+  const standaloneEditor = bindings.length===1 && bindings[0][2];
+  const links = standaloneEditor ? null : diagramHighlights(camera,refocus,selection);
   const views = bindings.map(([container,data,change]) => instanceView(container,schema,data,change,refresh));
+  function selection(group) {
+    if (!listener) return;
+    if (!group) return listener(null);
+    listener({...group,world:worlds[group.side],
+      frames:Object.fromEntries(worlds.map((world,i)=>[world,views[i].active+1]))});
+  }
   function refocus(atom,direction,reveal=false) {
     // A newly selected neighbor may be outside the saved source branch.
     if (reveal) for (const view of views) revealChange(schema,view,{atom});
@@ -84,52 +92,25 @@ function renderViews(schema, bindings) {
     const figures = views.map((v,i)=>v.draw({
       scene:scenes[i],diff,camera,refresh,links,visit:row=>visit(row,i)
     }));
-    links?.mount(figures,scenes,right.view.edit,index!=null,diff.entries);
+    links?.mount(figures,scenes,right?.view.edit,index!=null,diff?.entries || []);
     camera.mount(figures,focus);
-    return figures;
   }
   refresh();
-  return ({world,frame,relation,row},origin)=>{
-    const side=world==="edited" ? 1 : 0;
+  function locate({world,frame,relation,row},origin) {
+    const side=worlds.indexOf(world);
     const index=frame-1;
-    if (!views[side]?.contains(index,relation,row)) return false;
+    if (!links || !views[side]?.contains(index,relation,row)) return false;
     const entry=relation ? {field:relation,row} : {atom:row[0]};
-    const figures=refresh(index,undefined,null,null,entry);
+    refresh(index,undefined,null,null,entry);
     const label=relation ? relation+" · "+row.join(" → ") : row[0];
-    const target=links ? links.reference(entry,side,label) :
-      locateInQuestion(figures[0],entry,camera);
+    const target=links.reference(entry,side,label);
     if (!target) return false;
     return camera.showReference(target,origin,label);
-  };
-}
-
-// Read-only questions have no edit or comparison controller. The visible
-// arrow and its overlay label need the same highlight as the paired trees.
-function locateInQuestion(figure,{atom,row},camera) {
-  const canvas=figure.querySelector(".ie-canvas");
-  const edges=[...canvas.querySelectorAll(".ie-edge")];
-  const index=row && edges.findIndex(e=>e.dataset.from===row[0] && e.dataset.to===row.at(-1));
-  const target=row ? edges[index] : [...canvas.querySelectorAll(".ie-node")].find(n=>n.dataset.atom===atom);
-  if (!target) return;
-  const overlay=row && canvas.querySelectorAll("use")[index];
-  function clear() {
-    target.classList.remove("ie-linked-selected");
-    overlay?.classList.remove("ie-linked-selected");
-    camera.endLocate();
-    canvas.removeEventListener("click",clear);
-    figure.removeEventListener("keydown",escape);
   }
-  function escape(event) {
-    if (event.key!=="Escape") return;
-    event.preventDefault();
-    clear();
-    canvas.focus({preventScroll:true});
-  }
-  target.classList.add("ie-linked-selected");
-  overlay?.classList.add("ie-linked-selected");
-  figure.addEventListener("keydown",escape);
-  canvas.addEventListener("click",clear);
-  return target;
+  return {locate, onSelection(handler) {
+    listener=handler;
+    return ()=>{ if (listener===handler) listener=null; };
+  }};
 }
 
 function instanceView(container, schema, instance, onChange, refresh) {

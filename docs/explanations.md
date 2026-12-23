@@ -53,6 +53,33 @@ names and direct arrows in plain text. Mentions it cannot match stay
 plain text. A link confirms that the item exists in the example. You
 still need to check what the explanation says about it.
 
+## Find a mention from the diagram
+
+Once you have an explanation, select an object or arrow in either tree.
+AOD scrolls to the matching words. In the example below, selecting
+`Person$1` finds two mentions. The current one is purple and the other
+is gold. Use **‹** and **›** to step through them.
+
+![Person$1 highlighted twice in the explanation with the first mention selected](screenshots/explanation-mentions.png)
+
+If the same object or connection appears on both sides, AOD starts with
+the passage about the side you selected. For an arrow, the relation,
+direction and every value must match. For example, a different person
+assigned to the same group in the same class counts as a different
+assignment. Only mentions from the displayed frames qualify. If nothing
+matches, you stay in the diagram.
+
+The same controls work on a question, a previous answer or a remaining
+counterexample. Each diagram searches only its own explanation. Here,
+selecting the arrow from `Person$0` to `Class$1` finds **teaches**.
+
+![A teaching arrow located in a follow-up hint on a phone](screenshots/explanation-question-mention.png)
+
+Choose **↓ Back to diagram** to return to the selection, including an
+open editor or expanded view. Press **Escape** in the highlighted note
+to return and clear the selection. Looking up mentions never sends an
+API request, edits the instance or answers a question.
+
 ## Choosing a model
 
 Start with **GPT-6.2 Sol** for a concise explanation of why the submitted
