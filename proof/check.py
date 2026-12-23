@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -16,10 +17,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from extract import require, sites, translate
+import routes
+import sql_extract
 
 FILES = ['auth_policy.py','accounts.py','server.py','ai_config.py','explanations.py',
          'proof/claims.json','proof/check.py','proof/extract.py','proof/lean-toolchain',
-         'proof/Enforcement.lean','proof/AuthTrace.lean','proof/Quota.lean']
+         'proof/Enforcement.lean','proof/AuthTrace.lean','proof/Quota.lean',
+         'proof/routes.py','proof/sql_extract.py','proof/Routes.lean',
+         'proof/Transactions.lean','proof/Concurrent.lean']
 LOCK = HERE/'manifest.json'
 
 
@@ -58,13 +63,21 @@ def build(folder, inputs, spec, tools):
         target.write_bytes(data)
     code, mapping = translate((folder/'auth_policy.py').read_text())
     calls = sites(folder)
+    http, handlers = routes.extract(folder)
+    sql, programs = sql_extract.extract(folder)
+    sql_run = sql_extract.check_sql(folder)
+    for name, program in programs.items():
+        program['theorem'] = spec['transaction_links'][name]
+    require(programs.keys()==spec['transaction_links'].keys(), 'Missing transaction program')
     work = folder/'proof'
-    (work/'AuthPolicy.lean').write_text(code)
+    generated = {'AuthPolicy':code, 'HttpPolicy':http, 'SqlPolicy':sql}
+    for mod, text in generated.items():
+        (work/(mod+'.lean')).write_text(text)
     symbols = {}
-    modules = ['AuthPolicy', *spec['proofs']]
+    modules = [*generated, *spec['proofs']]
     for mod in modules:
         src = (work/(mod+'.lean')).read_text()
-        if mod != 'AuthPolicy':
+        if mod not in generated:
             ids = spec['proofs'][mod]
             declarations = re.findall(r'^theorem (\w+)',src,re.M)
             require([i.split('.')[-1] for i in ids]==declarations, 'UNMAPPED_IMPLEMENTATION_OBJECT')
@@ -75,7 +88,7 @@ def build(folder, inputs, spec, tools):
         command([tools/'lean','-j1','-DwarningAsError=true','-o',mod+'.olean',mod+'.lean'],work)
     replay = command([tools/'leanchecker','-v',*modules],work)
     require(sorted(replay.splitlines())==sorted('replaying '+m for m in modules), 'Incomplete kernel replay')
-    inventory = 'import Enforcement\n'+''.join('#print axioms '+k+'\n' for k in symbols)
+    inventory = 'import Concurrent\n'+''.join('#print axioms '+k+'\n' for k in symbols)
     (work/'Inventory.lean').write_text(inventory)
     lines = command([tools/'lean','-j1','-DwarningAsError=true','Inventory.lean'],work).splitlines()
     require(len(lines)==len(symbols), 'VERIFIER_NOT_RUN')
@@ -89,12 +102,20 @@ def build(folder, inputs, spec, tools):
             require(not axioms, 'WITNESS_INVALID: '+name)
         records[name] = dict(module=mod, axioms=axioms)
     require(set(spec['witnesses']) <= symbols.keys(),'MISSING_WITNESS')
-    require(all(m['theorem'] in records for m in mapping.values()), 'UNMAPPED_IMPLEMENTATION_OBJECT')
-    records['python.guards'] = mapping
+    links = {'python.guards':mapping, 'http.routes':handlers, 'sqlite.programs':programs}
+    require({k:len(v) for k,v in links.items()}==spec['object_counts'], 'UNMAPPED_IMPLEMENTATION_OBJECT')
+    require(all(m['theorem'] in records and m['source'] in inputs and m['line'] > 0
+                for group in links.values() for m in group.values()), 'UNMAPPED_IMPLEMENTATION_OBJECT')
+    # Check that every generated symbol referenced by a link actually exists.
+    names = sorted({m['definition'] for group in links.values() for m in group.values()})
+    (work/'Links.lean').write_text('import Concurrent\n' + ''.join('#check '+k+'\n' for k in names))
+    command([tools/'lean','-j1','-DwarningAsError=true','Links.lean'],work)
+    records.update(links)
     records['python.sites'] = calls
+    records['sqlite.execution'] = sql_run
     provenance = spec['public_claims']
     require(all(provenance.values()) and set(sum(provenance.values(),[]))==records.keys(), 'ORPHAN_CLAIM')
-    return dict(evidence=records, provenance=provenance, policy=code, replay=sorted(modules),
+    return dict(evidence=records, provenance=provenance, generated=generated, replay=sorted(modules),
                 artifacts={m:digest((work/(m+'.olean')).read_bytes()) for m in modules})
 
 
@@ -126,14 +147,17 @@ def verify(report, inputs, spec, tools):
     require(inputs==snapshot() and manifest(inputs)==json.loads(LOCK.read_bytes()),'INPUT_MUTATION')
     # Evidence records share the report's closure ID, input root and environment.
     for name, result in raw.pop('evidence').items():
-        verifier='V-AST' if name.startswith('python.') else 'V-LEAN'
+        verifier='V-LEAN' if name.startswith('AOD.') else spec['checks'][name]
+        require(verifier in registry, 'UNDECLARED_DEPENDENCY: '+verifier)
         report['evidence'][name]=dict(verifier=verifier,exit_code=0,status='PASS',raw_result=result)
     total=len(report['evidence'])
     report.update(raw)
     report['provenance_counts']=dict(public_claims=len(raw['provenance']),
                                      fully_bound=len(raw['provenance']),orphan_claims=0)
+    counts = spec['object_counts']
     report.update(status='VERIFIED', determinism='PASS', claims=dict(total=total,passed=total,blocked=0,unresolved=0),
-                  correspondence=dict(required_objects=7,mapped_objects=len(report['evidence']['python.guards']['raw_result']),
+                  correspondence=dict(required_objects=sum(counts.values()),by_group=counts,
+                                      mapped_objects=sum(len(report['evidence'][k]['raw_result']) for k in counts),
                                       unmapped_objects=0,ambiguous_objects=0),
                   witnesses=dict(required=len(spec['witnesses']),valid=len(spec['witnesses']),invalid=0),
                   dependencies=dict(verified=list(report['evidence']),trusted=spec['trusted'],undeclared=[]))
@@ -160,14 +184,15 @@ def main():
     tools=args.bin or Path(os.getenv('ELAN_HOME',Path.home()/'.elan'))/'toolchains'/pin/'bin'
     report=dict(schema_version='1.0',closure_id=spec['closure_id'],input_root_hash=digest(canonical(lock)),
                 timestamp=datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                environment=dict(os=platform.system(),architecture=platform.machine(),python=platform.python_version()),
+                environment=dict(os=platform.system(),architecture=platform.machine(),python=platform.python_version(),
+                                 sqlite=sqlite3.sqlite_version),
                 builds={},evidence={},blocking_reasons=[],infrastructure_errors=[],
                 decision=dict(valid_states=['VERIFIED','BLOCKED','INFRASTRUCTURE_FAILURE'],manual_override_allowed=False),
                 closure_boundary=dict(verified_surface=list(spec['public_claims']),trusted_surface=list(spec['trusted']),
                                       excluded_surface=spec['excluded'],interpretation='Only the frozen finite claims under the declared trusted computing base.'))
     try:
         verify(report, inputs, spec, tools.resolve())
-    except (ValueError,KeyError,SyntaxError,AttributeError,TypeError) as error:
+    except (ValueError,KeyError,SyntaxError,AttributeError,TypeError,IndexError) as error:
         report.update(status='BLOCKED',blocking_reasons=[str(error)])
     except (OSError,subprocess.TimeoutExpired) as error:
         report.update(status='INFRASTRUCTURE_FAILURE',infrastructure_errors=[str(error)])

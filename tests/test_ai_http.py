@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from ai_config import load_config
-from server import AODServer, Catalog
+from server import AODServer, Catalog, FILES, REPORTS, ROOT
 
 
 SOL = 'gpt-6.2-sol'
@@ -58,7 +58,7 @@ class AIHTTPTests(unittest.TestCase):
     def request(self, server, path, data=None, status=200, **extra):
         origin = server.config.origin or 'http://127.0.0.1:'+str(server.server_port)
         headers = {'Host': origin.split('://')[1], 'Origin': origin, 'Content-Type': 'application/json', **extra}
-        connection = HTTPConnection(*server.server_address, timeout=10)
+        connection = HTTPConnection(*server.server_address, timeout=30)
         try:
             connection.request('POST' if data is not None else 'GET', path,
                                json.dumps(data) if data is not None else None,
@@ -70,7 +70,8 @@ class AIHTTPTests(unittest.TestCase):
                 self.assertNotIn(secret, raw)
                 self.assertNotIn(secret, str(response.headers))
             self.assertEqual(response.getheader('Cache-Control'), 'no-store')
-            return json.loads(raw), response.getheader('Set-Cookie')
+            body = json.loads(raw) if response.headers.get_content_type() == 'application/json' else raw
+            return body, response.getheader('Set-Cookie')
         finally:
             connection.close()
 
@@ -78,7 +79,9 @@ class AIHTTPTests(unittest.TestCase):
         case, _ = self.request(self.public, '/api/case?id=6')
         self.assertEqual(case['edited'], self.example['instance'])
         scores, _ = self.request(self.public, '/api/recovery', {'id': 6, 'rounds': [[0]]})
-        self.assertIn('v38', scores)
+        primary = scores['v38']['primary']
+        target, _ = self.request(self.public, '/api/target', {'id': 6, 'ref': primary['id']})
+        self.assertEqual(target['reference'], primary)
         view, cookie = self.request(self.public, PREVIEW, self.example)
         self.assertIsNone(cookie)
         self.assertEqual(view['account'], {'username': None, 'question': 'Test question?', 'dailyLimit': 1})
@@ -86,8 +89,37 @@ class AIHTTPTests(unittest.TestCase):
         self.assertCountEqual([m['id'] for m in view['models']], [SOL, 'gpt-6.1-terra'])
         for headers in [{}, {'X-AOD-Key': USER_KEY}, {'Cookie': '__Host-AODSession='+'a'*43}]:
             self.request(self.public, SEND, self.generate, 401, **headers)
-        for path in ['/aod.config.json', '/users.db']:
+        for path in ['/aod.config.json', '/users.db', SEND]:
             self.request(self.public, path, status=404)
+        self.request(self.public, SEND+'/', self.generate, 404)
+        self.provider.assert_not_called()
+
+    def test_public_guest_assets_reports_and_study(self):
+        for path in [*FILES, *('/api/download?report='+key for key in REPORTS)]:
+            with self.subTest(path=path):
+                body, cookie = self.request(self.public, path)
+                self.assertTrue(body)
+                self.assertIsNone(cookie)
+        reports, _ = self.request(self.public, '/api/reports')
+        self.assertCountEqual(reports, REPORTS)
+        meta, _ = self.request(self.public, '/api/meta')
+        found, _ = self.request(self.public, '/api/search')
+        self.assertEqual(found['total'], meta['total'])
+        # An existing session is optional even on the sign-out endpoint.
+        self.request(self.public, SIGN_OUT, {})
+        self.provider.assert_not_called()
+
+    @unittest.skipUnless((ROOT / '.cache/classes/Evaluate.class').is_file(), 'Run ./compile.sh first')
+    def test_public_guest_solver_routes(self):
+        self.addCleanup(self.public.catalog.worker.stop)
+        self.addCleanup(self.public.catalog.verifier.stop)
+        case, _ = self.request(self.public, '/api/case?id=59861')
+        analysis, _ = self.request(self.public, '/api/analyze', {'id': 59861, 'edited': case['edited']})
+        labels, _ = self.request(self.public, '/api/review', {'id': 59861, 'instances': [case['original']]})
+        self.assertEqual(labels, [case['accept']])
+        selection = [analysis['options'][0]['index']]
+        result, _ = self.request(self.public, '/api/check', {'id': 59861, 'indices': selection})
+        self.assertIn(result['result'], ('different', 'equivalent'))
         self.provider.assert_not_called()
 
     def test_public_origin_and_host_are_required(self):

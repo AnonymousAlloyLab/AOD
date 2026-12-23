@@ -372,8 +372,10 @@ not determine the labels or guide question selection.
 
 ## Verification
 
-The [authentication proof](proof/README.md) covers public AI requests, session
-expiry, logout, daily limits and registration-free local use. Run
+The [authentication proof](proof/README.md) checks all 34 HTTP routes.
+Only public `POST /api/explain` needs a session. The proof follows the
+SQLite transactions through concurrent registration, login, logout,
+reservation, rollback and provider dispatch. Run
 `python3 -I -B proof/check.py` with the pinned Lean toolchain to replay it
 offline. The [live API results](results/ai-access/live.json) come from a
 separate opt-in test with temporary settings. CI never uses provider keys.

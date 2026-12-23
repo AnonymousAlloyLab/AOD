@@ -1,9 +1,20 @@
 # Who can request an AI explanation?
 
-Anyone can preview the example and question, edit an instance and use the
-rest of AOD. Local users can also request explanations without signing in.
-On a public site, AOD checks the session when a request arrives and checks
-again when it reserves one use of the account's daily allowance.
+**Only public `POST /api/explain` requires an existing session.** Local
+users can request explanations without signing in. Anyone can preview an
+example, edit it, answer questions, run the solver and download results.
+
+| Request | Public site | Local app |
+| --- | --- | --- |
+| All 24 GET routes, including static files and reports | Open | Open |
+| POST analyze, review, recovery, target and check | Open | Open |
+| POST /api/explain/preview | Open | Open |
+| POST /api/auth/register, login and logout | No prior session required | Unavailable |
+| POST /api/explain | Session and quota required | No account required |
+
+“Open” describes the login check. Invalid inputs can still fail. Login
+checks a password and registration checks the configured answer. A wrong
+password can return 401 even though attempting login needs no session.
 
 **The reservation decides whether the call may proceed.** If logout wins
 the race, the request fails. If the reservation commits first, the request
@@ -11,9 +22,17 @@ can finish after logout. A failed provider call still consumes that slot.
 
 ## What Lean proves
 
-The main theorem [`AOD.publicSendIff`](Enforcement.lean) characterizes the
-public authorization decision for every finite account history starting
-from an empty store. It permits generation exactly when all these hold.
+[`AOD.Http.guestIff`](Routes.lean) covers every parsed HTTP method and
+URL path, including unknown strings. The session gate rejects a guest
+exactly for public `POST /api/explain`. The companion theorems show that
+no other method and path can select the provider branch and the login
+gate never rejects local use.
+
+[`AOD.Concurrent.publicDispatchIff`](Concurrent.lean) connects this
+route to the SQL reservation and the [session history](AuthTrace.lean).
+Subject to ordinary validation, a public request can dispatch exactly
+when it selects the generation route, passes the initial session check,
+commits its reservation and meets the following conditions.
 
 1. The presented session exists and came from a successful registration
    or login. Registration required an accepted answer and an unused name.
@@ -22,32 +41,67 @@ from an empty store. It permits generation exactly when all these hold.
    clock is strictly before its 12-hour deadline.
 3. The account has a slot left for the current UTC day.
 
-[AuthTrace.lean](AuthTrace.lean) proves that logout and expiry permanently
-retire that session identifier. It also proves that the access check permits
-previews and local use without a session. [Quota.lean](Quota.lean) proves
-the daily bound for any sequence of serialized requests for one account on
-one UTC day, across any number of sessions, with a fixed positive limit.
-Other checks such as input validation and provider availability can still
-prevent a response.
+[Transactions.lean](Transactions.lean) proves that cleaning up expired
+session rows preserves the live lookup result. It also handles the gap
+between reading a password and issuing a session. The login lookup
+can observe an earlier committed state because subsequent writes preserve
+an existing account's password. The quota update uses the owner read
+from the live session in the same write transaction.
+
+### Concurrent requests
+
+[Concurrent.lean](Concurrent.lean) covers arbitrary finite schedules in
+`Reach`, starting empty. A writer acquires the lock, stages its changes
+and commits or aborts. Earlier HTTP requests can dispatch during any
+of those phases and in any order. The initial session result can be stale.
+The model omits work that has no effect on access, including waiting for a
+lock and requests rejected before reservation.
+
+- `serializable` constructs a sequential history with the same committed
+  database and the same reservations, including requests awaiting dispatch.
+- `rollbackSafe` shows that aborting a staged transaction preserves the
+  database and the lists of outstanding and dispatched requests.
+- `dispatchSafe` proves that every dispatched request was authorized
+  for its own account at reservation time.
+- `concurrentBound` and `exactAccounting` bound outstanding plus dispatched
+  requests for every account and UTC reservation day. Today's total equals
+  the stored usage, even across sessions and midnight. A request that
+  reserves at 23:59 and sends at 00:01 uses the earlier day's allowance.
 
 ## Connection to the running server
 
-[extract.py](extract.py) translates the six pure decisions and the session
-lifetime from [auth_policy.py](../auth_policy.py) into Lean. It checks the
-structure and arguments of the corresponding guards in
-[accounts.py](../accounts.py) and [server.py](../server.py), including the
-final guard before dispatch. The [report](verification.json) records the
-generated definitions, source locations, 29 public theorems, two structural
-checks and four concrete examples among those theorems.
+The [verification report](verification.json) records 51 public Lean
+theorems, including seven examples with no axioms, four source checks
+and one SQLite execution check. Its `generated` field contains the Lean
+definitions extracted from the frozen source files.
 
-The [scope and assumptions](claims.json) include correct password and answer
-comparisons, fresh session identifiers, correct cookie and account lookups,
-a clock that never moves backwards and serialized database commits. The
-translator, verifier, Lean toolchain and host are trusted. The proof does
-not establish the correctness of Python, SQLite, TLS, password hashing or
-randomness. Answering the registration question does not prove someone is
-human. [HTTP tests](../tests/test_auth_boundary.py) exercise logout and
-expiry around the reservation using SQLite and a simulated provider.
+| Source check | What the verifier follows |
+| --- | --- |
+| [Policy and guard sites](extract.py) | Typed decisions in [auth_policy.py](../auth_policy.py) and their arguments and denial branches |
+| [HTTP routes](routes.py) | The method and path branches in [server.py](../server.py), both session checks, the preview return and the call through [explanations.py](../explanations.py) |
+| [SQLite programs](sql_extract.py) | Schema, SQL text, parameter bindings, transaction contexts and control flow for registration, login, logout, lookup and reservation in [accounts.py](../accounts.py) |
+
+The verifier also executes all 13 SQL call sites on an in-memory database.
+Separate [HTTP tests](../tests/test_ai_http.py) and
+[concurrency tests](../tests/test_auth_boundary.py) use the actual server,
+SQLite and a simulated provider. They exercise session-free access, competing
+registrations and claims, logout during login, expiration, midnight and
+deferred constraint failures at commit.
+
+### Trust boundary
+
+The [declared assumptions](claims.json) include the restricted source
+translators, stable bindings, correct request parsing, credential checks,
+fresh session identifiers, a nondecreasing clock and one database with the
+specified schema. Omitted payload and validation helpers must be free of
+login gates and AI calls. The proof trusts the Lean toolchain, host,
+[SQLite isolation](https://www.sqlite.org/isolation.html),
+[`BEGIN IMMEDIATE`](https://www.sqlite.org/lang_transaction.html) and
+[Python's connection context](https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager)
+for atomic commit and rollback. It does not verify their implementations,
+OS scheduling, crash recovery, TLS, randomness or resistance to stolen
+credentials. Answering a registration question cannot establish that a user
+is human.
 
 ## Reproduce the proof offline
 

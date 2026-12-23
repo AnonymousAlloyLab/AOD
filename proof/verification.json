@@ -2,8 +2,13 @@
   "artifacts": {
     "AuthPolicy": "52120bfe2b5d4ae5acc4b7056e7d635048d9a8a1199cb877ecf54b3895ee5bc5",
     "AuthTrace": "668a07474d3a383003757e25fcbaf26e4c79b4e5c02fb342ddf04aa2f050c79a",
+    "Concurrent": "0488de846838f024b70808a918a4ef1c15cfed97be0f26570ca3afd7cf74e5c2",
     "Enforcement": "984ca31f28b389bf85d0bcbac15dbb6e4900c2f663e0c1871c01783567702850",
-    "Quota": "729a8f0c58b84a3fe330fc00ef73489015446dd51ac9b9e3f120130e732b7a8a"
+    "HttpPolicy": "a2a5e63da077da55116ce8496ac7a5a4002a08715669b88d9e8bc255d0d8c06e",
+    "Quota": "729a8f0c58b84a3fe330fc00ef73489015446dd51ac9b9e3f120130e732b7a8a",
+    "Routes": "dd8a0732ba808e951b2855878683e20249d6f2b3e2b364b9e472303ae58d6448",
+    "SqlPolicy": "cfae978e84120d693d5a38a723a8ebe4f7278e1028ccfa44e666bec79a0415ae",
+    "Transactions": "e1230710db8165b1287e327202d18e085c1eed64bd722c915db53faf96847b72"
   },
   "blocking_reasons": [],
   "build_policy": {
@@ -12,27 +17,28 @@
   },
   "builds": {
     "clean-A": {
-      "digest": "05a33a619a2ed48f4bd1881d9cedd9aadc57a5a38810a334f1210001c7ceca9f",
+      "digest": "b26a9a764f86c2d87bc5931010d6d61ae8689844fe2c1d61f1998ba325699247",
       "status": "PASS"
     },
     "clean-B": {
-      "digest": "05a33a619a2ed48f4bd1881d9cedd9aadc57a5a38810a334f1210001c7ceca9f",
+      "digest": "b26a9a764f86c2d87bc5931010d6d61ae8689844fe2c1d61f1998ba325699247",
       "status": "PASS"
     },
     "verifier": {
-      "digest": "05a33a619a2ed48f4bd1881d9cedd9aadc57a5a38810a334f1210001c7ceca9f",
+      "digest": "b26a9a764f86c2d87bc5931010d6d61ae8689844fe2c1d61f1998ba325699247",
       "status": "PASS"
     }
   },
   "claims": {
     "blocked": 0,
-    "passed": 31,
-    "total": 31,
+    "passed": 56,
+    "total": 56,
     "unresolved": 0
   },
   "closure_boundary": {
     "excluded_surface": [
-      "End-to-end semantic verification of Python, database, SQL, concurrency, session transport, proxies or client code",
+      "Internals of Python, SQLite, OS locking, filesystem durability, crash recovery, HTTP parsing, cookies, transport, reverse proxies and clients",
+      "Response content or availability, arbitrary SQL, unmodeled application code, thread fairness, denial of service and delivery of an authorized request",
       "Randomness, cryptographic security, resistance to guessing, stolen credentials, bot detection or rate limiter correctness",
       "Production deployment, provider behavior, availability, future revisions and cancellation after a committed reservation"
     ],
@@ -40,10 +46,12 @@
     "trusted_surface": [
       "lean",
       "translator",
+      "http",
       "verifier",
       "platform",
       "credentials",
-      "storage"
+      "storage",
+      "scheduling"
     ],
     "verified_surface": [
       "Policy translation and structural call sites",
@@ -53,14 +61,24 @@
       "No login condition on local use or previews",
       "Quota across sessions",
       "Individual decisions",
+      "HTTP session gate for public generation only",
+      "Extracted account transactions",
+      "SQLite fixture execution",
+      "Only authorized public calls across concurrent requests",
+      "Concurrent per-account accounting by UTC reservation day",
       "Concrete witnesses"
     ]
   },
-  "closure_id": "aod-auth-1",
+  "closure_id": "aod-auth-2",
   "correspondence": {
     "ambiguous_objects": 0,
-    "mapped_objects": 7,
-    "required_objects": 7,
+    "by_group": {
+      "http.routes": 37,
+      "python.guards": 7,
+      "sqlite.programs": 5
+    },
+    "mapped_objects": 49,
+    "required_objects": 49,
     "unmapped_objects": 0
   },
   "decision": {
@@ -74,10 +92,12 @@
   "dependencies": {
     "trusted": {
       "credentials": "Trusted answer and credential comparisons, canonical identifiers, fresh session tokens never reused, correct mapping from cookies to stored identities.",
+      "http": "Correct HTTP and URL parsing, stable module bindings, public configuration with an origin, independent requests and normal Python evaluation. Erased validation, payload, logging and application helpers can reject or stop but have no session requirements or AI provider side effects.",
       "lean": "Official Lean 4.37.1 Linux x86_64 toolchain and Init. Allowed kernel axioms are propext and Quot.sound.",
       "platform": "Operating system, CPU and filesystem execution of the pinned tools.",
-      "storage": "Correct SQLite lookups and serialized committed mutations on a consistent store with a nondecreasing nonnegative clock. Failed transactions do not issue sessions or authorizations.",
-      "translator": "CPython 3.10+ parser and restricted expression translator in extract.py. Bool operators have Bool operands. Nonnegative Python integers use Lean Nat semantics.",
+      "scheduling": "One HTTP invocation consumes at most one claim result. Reader observations come from committed snapshots. Threads can stall or stop. Work with no projected effect is omitted, including the separate attempts table. Requests that stop after committing a reservation can leave that reservation outstanding.",
+      "storage": "SQLite implements the checked keyed SQL operations, constraints, isolated reads and exclusive writer from successful BEGIN IMMEDIATE through atomic commit or rollback. CPython connection contexts commit on normal exit and roll back on failure. One database, exact schema, no other writers or triggers. Sampling time never moves backwards.",
+      "translator": "CPython 3.10+ and the restricted translations in extract.py, routes.py and sql_extract.py. Typed Boolean guards, nonnegative clocks and counts within the supported SQLite integer domain. Method/path strings use UTF-8 with ASCII path literals.",
       "verifier": "check.py, Python standard library and SHA-256 integrity binding."
     },
     "undeclared": [],
@@ -111,8 +131,33 @@
       "AOD.accessRule",
       "AOD.publicSendIff",
       "AOD.sendWitness",
+      "AOD.Http.generationIff",
+      "AOD.Http.guestIff",
+      "AOD.Http.providerIff",
+      "AOD.Http.otherUngated",
+      "AOD.Http.localUngated",
+      "AOD.Http.routeWitness",
+      "AOD.Sql.credentialsStable",
+      "AOD.Sql.lookupIff",
+      "AOD.Sql.claimIff",
+      "AOD.Sql.registerIff",
+      "AOD.Sql.loginIff",
+      "AOD.Sql.loginAfterWrites",
+      "AOD.Sql.logoutDeletes",
+      "AOD.Sql.sqlWitness",
+      "AOD.Concurrent.publicDispatchIff",
+      "AOD.Concurrent.committedIssue",
+      "AOD.Concurrent.serializable",
+      "AOD.Concurrent.dispatchSafe",
+      "AOD.Concurrent.concurrentBound",
+      "AOD.Concurrent.exactAccounting",
+      "AOD.Concurrent.rollbackSafe",
+      "AOD.Concurrent.overlapWitness",
       "python.guards",
-      "python.sites"
+      "http.routes",
+      "sqlite.programs",
+      "python.sites",
+      "sqlite.execution"
     ]
   },
   "determinism": "PASS",
@@ -120,9 +165,162 @@
     "architecture": "x86_64",
     "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
     "os": "Linux",
-    "python": "3.10.11"
+    "python": "3.10.11",
+    "sqlite": "3.41.2"
   },
   "evidence": {
+    "AOD.Concurrent.committedIssue": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.concurrentBound": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.dispatchSafe": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.exactAccounting": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.overlapWitness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.publicDispatchIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.rollbackSafe": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Concurrent.serializable": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Concurrent"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Http.generationIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Routes"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Http.guestIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Routes"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Http.localUngated": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Routes"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Http.otherUngated": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Routes"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Http.providerIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Routes"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Http.routeWitness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Routes"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
     "AOD.Quota.accepted_live": {
       "exit_code": 0,
       "raw_result": {
@@ -216,6 +414,92 @@
       "raw_result": {
         "axioms": [],
         "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.claimIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.credentialsStable": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.loginAfterWrites": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.loginIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.logoutDeletes": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.lookupIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.registerIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Transactions"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Sql.sqlWitness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Transactions"
       },
       "status": "PASS",
       "verifier": "V-LEAN"
@@ -434,6 +718,285 @@
       "status": "PASS",
       "verifier": "V-LEAN"
     },
+    "http.routes": {
+      "exit_code": 0,
+      "raw_result": {
+        "GET /": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 18,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /api/case": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 179,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /api/download": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 174,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /api/meta": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 178,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /api/reports": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 172,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /api/search": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 180,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /app.css": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 18,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /app.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 20,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /diagram-edit.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 25,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /diagram-view.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 25,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /diagram.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 25,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /dialogue.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 20,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /editor.css": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 18,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /editor.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 20,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /explain.css": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 21,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /explain.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 21,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /explanation-links.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 22,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /explanation-preview.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 23,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /favicon.svg": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 20,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /index.html": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 18,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /recovery": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 19,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /recovery.css": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 19,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /recovery.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 19,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "GET /touch-preview.js": {
+          "definition": "AOD.Http.route",
+          "kind": "asset",
+          "line": 24,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "Handler.explanation": {
+          "claim": 152,
+          "definition": "AOD.Http.gate",
+          "dispatch": 155,
+          "final": 153,
+          "line": 129,
+          "preview": 135,
+          "source": "server.py",
+          "theorem": "AOD.Http.providerIff"
+        },
+        "Handler.process": {
+          "cookie": 97,
+          "definition": "AOD.Http.route",
+          "deployment": 58,
+          "line": 166,
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "source": "server.py",
+          "theorem": "AOD.Http.generationIff"
+        },
+        "POST /api/analyze": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 201,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/auth/login": {
+          "definition": "AOD.Http.route",
+          "kind": "account",
+          "line": 105,
+          "selector": 195,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/auth/logout": {
+          "definition": "AOD.Http.route",
+          "kind": "account",
+          "line": 105,
+          "selector": 195,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/auth/register": {
+          "definition": "AOD.Http.route",
+          "kind": "account",
+          "line": 105,
+          "selector": 195,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/check": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 210,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/explain": {
+          "definition": "AOD.Http.route",
+          "kind": "generate",
+          "line": 198,
+          "selector": 197,
+          "source": "server.py",
+          "theorem": "AOD.Http.generationIff"
+        },
+        "POST /api/explain/preview": {
+          "definition": "AOD.Http.route",
+          "kind": "preview",
+          "line": 198,
+          "selector": 197,
+          "source": "server.py",
+          "theorem": "AOD.Http.generationIff"
+        },
+        "POST /api/recovery": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 206,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/review": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 204,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "POST /api/target": {
+          "definition": "AOD.Http.route",
+          "kind": "study",
+          "line": 208,
+          "source": "server.py",
+          "theorem": "AOD.Http.guestIff"
+        },
+        "explain_model \u2192 _post": {
+          "definition": "AOD.Http.Effect.provider",
+          "line": 245,
+          "send": 157,
+          "source": "explanations.py",
+          "theorem": "AOD.Http.providerIff"
+        }
+      },
+      "status": "PASS",
+      "verifier": "V-AST"
+    },
     "python.guards": {
       "exit_code": 0,
       "raw_result": {
@@ -533,23 +1096,394 @@
       },
       "status": "PASS",
       "verifier": "V-AST"
+    },
+    "sqlite.execution": {
+      "exit_code": 0,
+      "raw_result": {
+        "checks": [
+          "attemptLimit",
+          "nameConflict",
+          "credentialLookup",
+          "sessionOwner",
+          "commit",
+          "accountIsolation",
+          "duplicateTokenRollback",
+          "unknownOwnerRollback",
+          "expiryBoundary",
+          "logout"
+        ],
+        "database": ":memory:",
+        "sites": {
+          "beginImmediate": 83,
+          "clearAttempts": 106,
+          "deleteExpired": 120,
+          "deleteSession": 154,
+          "foreignKeys": 81,
+          "insertSession": 121,
+          "insertUser": 133,
+          "readPassword": 143,
+          "readQuota": 177,
+          "readSession": 157,
+          "schema": 62,
+          "tryAttempt": 109,
+          "updateQuota": 183
+        },
+        "source": "accounts.py",
+        "total": 13
+      },
+      "status": "PASS",
+      "verifier": "V-SQL"
+    },
+    "sqlite.programs": {
+      "exit_code": 0,
+      "raw_result": {
+        "Accounts.claim": {
+          "definition": "AOD.Sql.claimOps",
+          "line": 168,
+          "ops": [
+            {
+              "line": 170,
+              "op": "beginImmediate",
+              "sql": [
+                {
+                  "bindings": null,
+                  "line": 83,
+                  "text": "BEGIN IMMEDIATE"
+                }
+              ]
+            },
+            {
+              "line": 171,
+              "op": "clock"
+            },
+            {
+              "line": 157,
+              "op": "readSession",
+              "sql": [
+                {
+                  "bindings": "(_session_hash(token),)",
+                  "line": 157,
+                  "text": "SELECT name,expires FROM sessions WHERE digest=?"
+                }
+              ]
+            },
+            {
+              "line": 159,
+              "op": "requireLive"
+            },
+            {
+              "line": 175,
+              "op": "readQuota",
+              "sql": [
+                {
+                  "bindings": "(name,)",
+                  "line": 177,
+                  "text": "SELECT day,used FROM users WHERE name=?"
+                }
+              ]
+            },
+            {
+              "line": 178,
+              "op": "requireQuota"
+            },
+            {
+              "line": 183,
+              "op": "updateQuota",
+              "sql": [
+                {
+                  "bindings": "(day, next_use(same_day, used), name)",
+                  "line": 183,
+                  "text": "UPDATE users SET day=?, used=? WHERE name=?"
+                }
+              ]
+            },
+            {
+              "line": 185,
+              "op": "commit"
+            }
+          ],
+          "source": "accounts.py",
+          "theorem": "AOD.Sql.claimIff"
+        },
+        "Accounts.login": {
+          "attempts": [
+            {
+              "bindings": "(now,)",
+              "line": 106,
+              "text": "DELETE FROM attempts WHERE expires<=?"
+            },
+            {
+              "bindings": "(bucket, now + 600, limit)",
+              "line": 109,
+              "text": "INSERT INTO attempts VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=count+1 WHERE count<?"
+            }
+          ],
+          "definition": "AOD.Sql.loginOps",
+          "line": 139,
+          "ops": [
+            {
+              "line": 142,
+              "op": "readPassword",
+              "sql": [
+                {
+                  "bindings": "(name,)",
+                  "line": 143,
+                  "text": "SELECT salt,password_hash FROM users WHERE name=?"
+                }
+              ]
+            },
+            {
+              "line": 144,
+              "op": "requireLogin"
+            },
+            {
+              "line": 148,
+              "op": "beginImmediate",
+              "sql": [
+                {
+                  "bindings": null,
+                  "line": 83,
+                  "text": "BEGIN IMMEDIATE"
+                }
+              ]
+            },
+            {
+              "line": 119,
+              "op": "clock"
+            },
+            {
+              "line": 120,
+              "op": "deleteExpired",
+              "sql": [
+                {
+                  "bindings": "(now,)",
+                  "line": 120,
+                  "text": "DELETE FROM sessions WHERE expires<=?"
+                }
+              ]
+            },
+            {
+              "line": 121,
+              "op": "insertSession",
+              "sql": [
+                {
+                  "bindings": "(_session_hash(token), name, now + SESSION_SECONDS)",
+                  "line": 121,
+                  "text": "INSERT INTO sessions VALUES (?,?,?)"
+                }
+              ]
+            },
+            {
+              "line": 149,
+              "op": "commit"
+            }
+          ],
+          "source": "accounts.py",
+          "theorem": "AOD.Sql.loginIff"
+        },
+        "Accounts.logout": {
+          "definition": "AOD.Sql.logoutOps",
+          "line": 151,
+          "ops": [
+            {
+              "line": 153,
+              "op": "beginImmediate",
+              "sql": [
+                {
+                  "bindings": null,
+                  "line": 83,
+                  "text": "BEGIN IMMEDIATE"
+                }
+              ]
+            },
+            {
+              "line": 154,
+              "op": "deleteSession",
+              "sql": [
+                {
+                  "bindings": "(_session_hash(token),)",
+                  "line": 154,
+                  "text": "DELETE FROM sessions WHERE digest=?"
+                }
+              ]
+            },
+            {
+              "line": 154,
+              "op": "commit"
+            }
+          ],
+          "source": "accounts.py",
+          "theorem": "AOD.Sql.logoutDeletes"
+        },
+        "Accounts.register": {
+          "attempts": [
+            {
+              "bindings": "(now,)",
+              "line": 106,
+              "text": "DELETE FROM attempts WHERE expires<=?"
+            },
+            {
+              "bindings": "(bucket, now + 600, limit)",
+              "line": 109,
+              "text": "INSERT INTO attempts VALUES (?,1,?) ON CONFLICT(bucket) DO UPDATE SET count=count+1 WHERE count<?"
+            }
+          ],
+          "definition": "AOD.Sql.registerOps",
+          "foreign_keys": {
+            "bindings": null,
+            "line": 81,
+            "text": "PRAGMA foreign_keys=ON"
+          },
+          "line": 124,
+          "ops": [
+            {
+              "line": 127,
+              "op": "requireAnswer"
+            },
+            {
+              "line": 132,
+              "op": "beginImmediate",
+              "sql": [
+                {
+                  "bindings": null,
+                  "line": 83,
+                  "text": "BEGIN IMMEDIATE"
+                }
+              ]
+            },
+            {
+              "line": 133,
+              "op": "insertUser",
+              "sql": [
+                {
+                  "bindings": "(name, salt, digest)",
+                  "line": 133,
+                  "text": "INSERT INTO users(name,salt,password_hash) VALUES (?,?,?) ON CONFLICT(name) DO NOTHING"
+                }
+              ]
+            },
+            {
+              "line": 135,
+              "op": "requireRegistration"
+            },
+            {
+              "line": 119,
+              "op": "clock"
+            },
+            {
+              "line": 120,
+              "op": "deleteExpired",
+              "sql": [
+                {
+                  "bindings": "(now,)",
+                  "line": 120,
+                  "text": "DELETE FROM sessions WHERE expires<=?"
+                }
+              ]
+            },
+            {
+              "line": 121,
+              "op": "insertSession",
+              "sql": [
+                {
+                  "bindings": "(_session_hash(token), name, now + SESSION_SECONDS)",
+                  "line": 121,
+                  "text": "INSERT INTO sessions VALUES (?,?,?)"
+                }
+              ]
+            },
+            {
+              "line": 137,
+              "op": "commit"
+            }
+          ],
+          "schema": [
+            {
+              "bindings": null,
+              "line": 62,
+              "text": "CREATE TABLE IF NOT EXISTS users ( name TEXT PRIMARY KEY, salt BLOB NOT NULL, password_hash BLOB NOT NULL, day INTEGER DEFAULT -1, used INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS sessions ( digest BLOB PRIMARY KEY, name TEXT REFERENCES users(name) ON DELETE CASCADE, expires INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires); CREATE TABLE IF NOT EXISTS attempts ( bucket BLOB PRIMARY KEY, count INTEGER NOT NULL, expires INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS attempt_expiry ON attempts(expires);"
+            }
+          ],
+          "source": "accounts.py",
+          "theorem": "AOD.Sql.registerIff"
+        },
+        "Accounts.user": {
+          "definition": "AOD.Sql.userOps",
+          "line": 163,
+          "ops": [
+            {
+              "line": 165,
+              "op": "clock"
+            },
+            {
+              "line": 157,
+              "op": "readSession",
+              "sql": [
+                {
+                  "bindings": "(_session_hash(token),)",
+                  "line": 157,
+                  "text": "SELECT name,expires FROM sessions WHERE digest=?"
+                }
+              ]
+            },
+            {
+              "line": 159,
+              "op": "requireLive"
+            }
+          ],
+          "source": "accounts.py",
+          "theorem": "AOD.Sql.lookupIff"
+        }
+      },
+      "status": "PASS",
+      "verifier": "V-AST"
     }
   },
+  "generated": {
+    "AuthPolicy": "namespace AOD\ndef lifetime : Nat := 43200\ndef canRegister (answer_ok : Bool) (fresh_name : Bool) : Bool := (answer_ok && fresh_name)\ndef canLogin (known : Bool) (password_ok : Bool) : Bool := (known && password_ok)\ndef live (found : Bool) (now : Nat) (expires : Nat) : Bool := (found && (decide (now < expires)))\ndef quotaOK (same_day : Bool) (used : Nat) (limit : Nat) : Bool := ((!same_day) || (decide (used < limit)))\ndef nextUse (same_day : Bool) (used : Nat) : Nat := (if same_day then (used + 1) else 1)\ndef permit (public_mode : Bool) (generate : Bool) (claimed : Bool) : Bool := ((!generate) || (!public_mode) || claimed)\nend AOD\n",
+    "HttpPolicy": "import AuthPolicy\nnamespace AOD.Http\n\ninductive Route where\n  | ordinary | account | missing | explanation (generate : Bool)\n  deriving DecidableEq\n\ninductive Effect where\n  | ungated | denied | provider\n  deriving DecidableEq\n\ndef oneOf (path : String) : List String \u2192 Bool\n  | [] => false\n  | p :: rest => decide (path = p) || oneOf path rest\n\ndef route (method path : String) : Route :=\n  if method = \"GET\" then\n    if oneOf path [\"/\", \"/index.html\", \"/app.css\", \"/editor.css\", \"/recovery\", \"/recovery.js\", \"/recovery.css\", \"/favicon.svg\", \"/app.js\", \"/editor.js\", \"/dialogue.js\", \"/explain.js\", \"/explain.css\", \"/explanation-links.js\", \"/explanation-preview.js\", \"/touch-preview.js\", \"/diagram.js\", \"/diagram-edit.js\", \"/diagram-view.js\", \"/api/reports\", \"/api/download\", \"/api/meta\", \"/api/case\", \"/api/search\"] then .ordinary else .missing\n  else if method = \"POST\" then\n    if path.toUTF8.data.toList.take 10 = \"/api/auth/\".toUTF8.data.toList then\n      if oneOf path [\"/api/auth/login\", \"/api/auth/register\", \"/api/auth/logout\"] then .account else .missing\n    else if oneOf path [\"/api/explain/preview\", \"/api/explain\"] then .explanation (decide (path = \"/api/explain\"))\n    else if oneOf path [\"/api/analyze\", \"/api/review\", \"/api/recovery\", \"/api/target\", \"/api/check\"] then .ordinary else .missing\n  else .missing\n\ndef isGeneration (method path : String) : Bool :=\n  match route method path with\n  | .explanation generate => generate\n  | .ordinary | .missing | .account => false\n\ndef gate (r : Route) (hosted known claimed : Bool) : Effect :=\n  match r with\n  | .explanation generate =>\n    if !permit hosted generate known then .denied\n    else if !generate then .ungated\n    else if !permit hosted generate claimed then .denied\n    else .provider\n  | .ordinary | .missing | .account => .ungated\n\ndef flow (method path : String) (hosted known claimed : Bool) : Effect :=\n  gate (route method path) hosted known claimed\n\nend AOD.Http\n",
+    "SqlPolicy": "namespace AOD.Sql\ninductive Op where\n  | beginImmediate\n  | clock\n  | commit\n  | deleteExpired\n  | deleteSession\n  | insertSession\n  | insertUser\n  | readPassword\n  | readQuota\n  | readSession\n  | requireAnswer\n  | requireLive\n  | requireLogin\n  | requireQuota\n  | requireRegistration\n  | updateQuota\n  deriving DecidableEq, Repr\ndef claimOps : List Op := [.beginImmediate, .clock, .readSession, .requireLive, .readQuota, .requireQuota, .updateQuota, .commit]\ndef logoutOps : List Op := [.beginImmediate, .deleteSession, .commit]\ndef registerOps : List Op := [.requireAnswer, .beginImmediate, .insertUser, .requireRegistration, .clock, .deleteExpired, .insertSession, .commit]\ndef loginOps : List Op := [.readPassword, .requireLogin, .beginImmediate, .clock, .deleteExpired, .insertSession, .commit]\ndef userOps : List Op := [.clock, .readSession, .requireLive]\nend AOD.Sql\n"
+  },
   "infrastructure_errors": [],
-  "input_root_hash": "7cc55b3f39f36f84d9bf21a825218b91ea397a3d16c9db097056976ddd769cfe",
-  "policy": "namespace AOD\ndef lifetime : Nat := 43200\ndef canRegister (answer_ok : Bool) (fresh_name : Bool) : Bool := (answer_ok && fresh_name)\ndef canLogin (known : Bool) (password_ok : Bool) : Bool := (known && password_ok)\ndef live (found : Bool) (now : Nat) (expires : Nat) : Bool := (found && (decide (now < expires)))\ndef quotaOK (same_day : Bool) (used : Nat) (limit : Nat) : Bool := ((!same_day) || (decide (used < limit)))\ndef nextUse (same_day : Bool) (used : Nat) : Nat := (if same_day then (used + 1) else 1)\ndef permit (public_mode : Bool) (generate : Bool) (claimed : Bool) : Bool := ((!generate) || (!public_mode) || claimed)\nend AOD\n",
+  "input_root_hash": "f0bb1bdc26ec3e86d0db21ff00da5c0cc101ff864d81da13e01638a888c83b1b",
   "provenance": {
     "Concrete witnesses": [
       "AOD.permitWitness",
       "AOD.denialWitness",
       "AOD.Quota.two_sessions_witness",
-      "AOD.sendWitness"
+      "AOD.sendWitness",
+      "AOD.Http.routeWitness",
+      "AOD.Sql.sqlWitness",
+      "AOD.Concurrent.overlapWitness"
+    ],
+    "Concurrent per-account accounting by UTC reservation day": [
+      "AOD.Concurrent.concurrentBound",
+      "AOD.Concurrent.exactAccounting"
     ],
     "Credentials and registration history": [
       "AOD.acceptedExactly",
       "AOD.accountOrigin",
       "AOD.sessionOrigin",
       "AOD.publicPermitOrigin"
+    ],
+    "Extracted account transactions": [
+      "sqlite.programs",
+      "AOD.Sql.registerIff",
+      "AOD.Sql.loginIff",
+      "AOD.Sql.loginAfterWrites",
+      "AOD.Sql.credentialsStable",
+      "AOD.Sql.logoutDeletes",
+      "AOD.Sql.lookupIff",
+      "AOD.Sql.claimIff",
+      "AOD.Concurrent.committedIssue"
+    ],
+    "HTTP session gate for public generation only": [
+      "http.routes",
+      "AOD.Http.generationIff",
+      "AOD.Http.guestIff",
+      "AOD.Http.providerIff",
+      "AOD.Http.otherUngated",
+      "AOD.Http.localUngated"
     ],
     "Individual decisions": [
       "AOD.registrationRule",
@@ -562,6 +1496,12 @@
     "No login condition on local use or previews": [
       "AOD.localOpen",
       "AOD.previewOpen"
+    ],
+    "Only authorized public calls across concurrent requests": [
+      "AOD.Concurrent.publicDispatchIff",
+      "AOD.Concurrent.dispatchSafe",
+      "AOD.Concurrent.serializable",
+      "AOD.Concurrent.rollbackSafe"
     ],
     "Policy translation and structural call sites": [
       "python.guards",
@@ -585,29 +1525,38 @@
     "Revocation and expiry": [
       "AOD.logoutFinal",
       "AOD.expiryFinal"
+    ],
+    "SQLite fixture execution": [
+      "sqlite.execution"
     ]
   },
   "provenance_counts": {
-    "fully_bound": 8,
+    "fully_bound": 13,
     "orphan_claims": 0,
-    "public_claims": 8
+    "public_claims": 13
   },
   "replay": [
     "AuthPolicy",
     "AuthTrace",
+    "Concurrent",
     "Enforcement",
-    "Quota"
+    "HttpPolicy",
+    "Quota",
+    "Routes",
+    "SqlPolicy",
+    "Transactions"
   ],
   "schema_version": "1.0",
   "status": "VERIFIED",
-  "timestamp": "2026-12-23T02:21:19+00:00",
+  "timestamp": "2026-12-23T02:39:51+00:00",
   "verifier_hashes": {
-    "V-AST": "b7d7fd051b674f55f204dd10208efaf6d264073bef9ec55e2b4be6efc413e555",
-    "V-LEAN": "a6a1a02af5a9fd106f6805e3fd38b9f6fe819335f0f4e80c98549f2019b292b4"
+    "V-AST": "767eb634f96e542f12f9cddc8875f60fb12df1c48581aa9f5b64699af1e60350",
+    "V-LEAN": "8fac24f413e5f5437a21d2b649e564450f125cec7e67e6033a151c23f601611e",
+    "V-SQL": "4f531411c4b8800fd3b75b281db2e39dc98b38af4b2f89a628d0e5cc62f8d5fb"
   },
   "witnesses": {
     "invalid": 0,
-    "required": 4,
-    "valid": 4
+    "required": 7,
+    "valid": 7
   }
 }

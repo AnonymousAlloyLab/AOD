@@ -1,31 +1,36 @@
 {
   "schema_version": "1.0",
-  "closure_id": "aod-auth-1",
-  "domain": "Nonnegative integer clocks and counts, boolean guards, positive fixed daily limit, one account row per quota trace. Histories start at an empty store.",
+  "closure_id": "aod-auth-2",
+  "domain": "Arbitrary parsed HTTP method/path strings and Boolean session outcomes. Finite histories from an empty database, arbitrary accounts and sessions, nonnegative integer clock samples, a fixed positive daily limit and any interleaving in Concurrent.Reach. The single-row Quota module separately fixes one UTC day.",
   "required_clean_builds": 2,
   "determinism": "Exact theorem inventory and axiom sets, generated policy, use sites, claim and provenance records and .olean digests. Exclude time, environment metadata and replay log ordering.",
   "pass": {
     "V-LEAN": "All listed declarations compile warning-free, kernel replay succeeds, and each named theorem depends only on the allowed axioms. Witness theorems must have no axioms.",
-    "V-AST": "Each policy definition has exactly one generated counterpart and a checked specification theorem. Production calls and denial branches satisfy the structural checks in extract.py."
+    "V-AST": "Each policy definition, HTTP route and SQL program has a generated counterpart and checked theorem. All structural checks in extract.py, routes.py and sql_extract.py pass.",
+    "V-SQL": "All source SQL sites execute against a disposable in-memory SQLite database and pass the fixed checks in check_sql."
   },
   "block": "Any missing, changed, unknown, ambiguous, warning-bearing or failed required evidence blocks. A missing tool or host failure is an infrastructure failure.",
   "trusted": {
     "lean": "Official Lean 4.37.1 Linux x86_64 toolchain and Init. Allowed kernel axioms are propext and Quot.sound.",
-    "translator": "CPython 3.10+ parser and restricted expression translator in extract.py. Bool operators have Bool operands. Nonnegative Python integers use Lean Nat semantics.",
+    "translator": "CPython 3.10+ and the restricted translations in extract.py, routes.py and sql_extract.py. Typed Boolean guards, nonnegative clocks and counts within the supported SQLite integer domain. Method/path strings use UTF-8 with ASCII path literals.",
+    "http": "Correct HTTP and URL parsing, stable module bindings, public configuration with an origin, independent requests and normal Python evaluation. Erased validation, payload, logging and application helpers can reject or stop but have no session requirements or AI provider side effects.",
     "verifier": "check.py, Python standard library and SHA-256 integrity binding.",
     "platform": "Operating system, CPU and filesystem execution of the pinned tools.",
     "credentials": "Trusted answer and credential comparisons, canonical identifiers, fresh session tokens never reused, correct mapping from cookies to stored identities.",
-    "storage": "Correct SQLite lookups and serialized committed mutations on a consistent store with a nondecreasing nonnegative clock. Failed transactions do not issue sessions or authorizations."
+    "storage": "SQLite implements the checked keyed SQL operations, constraints, isolated reads and exclusive writer from successful BEGIN IMMEDIATE through atomic commit or rollback. CPython connection contexts commit on normal exit and roll back on failure. One database, exact schema, no other writers or triggers. Sampling time never moves backwards.",
+    "scheduling": "One HTTP invocation consumes at most one claim result. Reader observations come from committed snapshots. Threads can stall or stop. Work with no projected effect is omitted, including the separate attempts table. Requests that stop after committing a reservation can leave that reservation outstanding."
   },
   "excluded": [
-    "End-to-end semantic verification of Python, database, SQL, concurrency, session transport, proxies or client code",
+    "Internals of Python, SQLite, OS locking, filesystem durability, crash recovery, HTTP parsing, cookies, transport, reverse proxies and clients",
+    "Response content or availability, arbitrary SQL, unmodeled application code, thread fairness, denial of service and delivery of an authorized request",
     "Randomness, cryptographic security, resistance to guessing, stolen credentials, bot detection or rate limiter correctness",
     "Production deployment, provider behavior, availability, future revisions and cancellation after a committed reservation"
   ],
   "verifiers": {
-    "V-AST": {"sources":["proof/check.py","proof/extract.py"]},
+    "V-AST": {"sources":["proof/check.py","proof/extract.py","proof/routes.py","proof/sql_extract.py"]},
+    "V-SQL": {"sources":["proof/check.py","proof/sql_extract.py"]},
     "V-LEAN": {
-      "sources":["proof/check.py","proof/extract.py","proof/lean-toolchain"],
+      "sources":["proof/check.py","proof/extract.py","proof/routes.py","proof/sql_extract.py","proof/lean-toolchain"],
       "binaries": {
         "lean":"d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
         "leanchecker":"437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0"
@@ -33,6 +38,16 @@
     }
   },
   "allowed_axioms": ["propext","Quot.sound"],
+  "object_counts": {"python.guards":7, "http.routes":37, "sqlite.programs":5},
+  "checks": {
+    "python.guards":"V-AST", "python.sites":"V-AST", "http.routes":"V-AST",
+    "sqlite.programs":"V-AST", "sqlite.execution":"V-SQL"
+  },
+  "transaction_links": {
+    "Accounts.register":"AOD.Sql.registerIff", "Accounts.login":"AOD.Sql.loginIff",
+    "Accounts.logout":"AOD.Sql.logoutDeletes", "Accounts.user":"AOD.Sql.lookupIff",
+    "Accounts.claim":"AOD.Sql.claimIff"
+  },
   "proofs": {
     "AuthTrace": [
       "AOD.sessionLifetime", "AOD.acceptedExactly", "AOD.accountOrigin", "AOD.sessionOrigin",
@@ -47,9 +62,25 @@
     "Enforcement": [
       "AOD.registrationRule", "AOD.loginRule", "AOD.sessionRule", "AOD.quotaRule",
       "AOD.usageRule", "AOD.accessRule", "AOD.publicSendIff", "AOD.sendWitness"
+    ],
+    "Routes": [
+      "AOD.Http.generationIff", "AOD.Http.guestIff", "AOD.Http.providerIff",
+      "AOD.Http.otherUngated", "AOD.Http.localUngated", "AOD.Http.routeWitness"
+    ],
+    "Transactions": [
+      "AOD.Sql.credentialsStable", "AOD.Sql.lookupIff", "AOD.Sql.claimIff",
+      "AOD.Sql.registerIff", "AOD.Sql.loginIff", "AOD.Sql.loginAfterWrites",
+      "AOD.Sql.logoutDeletes", "AOD.Sql.sqlWitness"
+    ],
+    "Concurrent": [
+      "AOD.Concurrent.publicDispatchIff", "AOD.Concurrent.committedIssue",
+      "AOD.Concurrent.serializable", "AOD.Concurrent.dispatchSafe",
+      "AOD.Concurrent.concurrentBound", "AOD.Concurrent.exactAccounting",
+      "AOD.Concurrent.rollbackSafe", "AOD.Concurrent.overlapWitness"
     ]
   },
-  "witnesses": ["AOD.permitWitness","AOD.denialWitness","AOD.Quota.two_sessions_witness","AOD.sendWitness"],
+  "witnesses": ["AOD.permitWitness","AOD.denialWitness","AOD.Quota.two_sessions_witness","AOD.sendWitness",
+                "AOD.Http.routeWitness","AOD.Sql.sqlWitness","AOD.Concurrent.overlapWitness"],
   "public_claims": {
     "Policy translation and structural call sites": ["python.guards","python.sites"],
     "Public generation at reservation": ["AOD.publicSendIff", "AOD.publicPermitIff", "AOD.sessionLifetime"],
@@ -58,6 +89,11 @@
     "No login condition on local use or previews": ["AOD.localOpen","AOD.previewOpen"],
     "Quota across sessions": ["AOD.Quota.grants_iff","AOD.Quota.denial_preserves","AOD.Quota.first_grant_resets","AOD.Quota.grant_increments","AOD.Quota.reservations","AOD.Quota.day_bound","AOD.Quota.no_session_bypass","AOD.Quota.accepted_live"],
     "Individual decisions": ["AOD.registrationRule","AOD.loginRule","AOD.sessionRule","AOD.quotaRule","AOD.usageRule","AOD.accessRule"],
-    "Concrete witnesses": ["AOD.permitWitness","AOD.denialWitness","AOD.Quota.two_sessions_witness","AOD.sendWitness"]
+    "HTTP session gate for public generation only": ["http.routes","AOD.Http.generationIff","AOD.Http.guestIff","AOD.Http.providerIff","AOD.Http.otherUngated","AOD.Http.localUngated"],
+    "Extracted account transactions": ["sqlite.programs","AOD.Sql.registerIff","AOD.Sql.loginIff","AOD.Sql.loginAfterWrites","AOD.Sql.credentialsStable","AOD.Sql.logoutDeletes","AOD.Sql.lookupIff","AOD.Sql.claimIff","AOD.Concurrent.committedIssue"],
+    "SQLite fixture execution": ["sqlite.execution"],
+    "Only authorized public calls across concurrent requests": ["AOD.Concurrent.publicDispatchIff","AOD.Concurrent.dispatchSafe","AOD.Concurrent.serializable","AOD.Concurrent.rollbackSafe"],
+    "Concurrent per-account accounting by UTC reservation day": ["AOD.Concurrent.concurrentBound","AOD.Concurrent.exactAccounting"],
+    "Concrete witnesses": ["AOD.permitWitness","AOD.denialWitness","AOD.Quota.two_sessions_witness","AOD.sendWitness","AOD.Http.routeWitness","AOD.Sql.sqlWitness","AOD.Concurrent.overlapWitness"]
   }
 }
