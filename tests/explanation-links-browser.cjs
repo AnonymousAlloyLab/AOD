@@ -161,6 +161,11 @@ async function exercise(browser) {
   ]);
   assert.deepEqual(arrows(trace,'In frame 1, File$1 links to File$1.'),[]);
   assert.equal(arrows(trace,'In frame 2, File$1 links to File$1.')[0].frame,2);
+  await edge(dialog,'links to itself').hover();
+  await dialog.locator('.explainPreviewTip').waitFor({timeout:3000});
+  assert.match(await dialog.locator('.explainPreviewTip').innerText(),/frame 2/i);
+  assert.equal(await tab.getAttribute('aria-pressed'),'false');
+  assert.equal(await page.locator('g.ie-linked-hover').count(),0);
   await atom(dialog,'File$1').click();
   await centered({'#before':'File$1','#after':'File$1'});
   assert.equal(await tab.getAttribute('aria-pressed'),'true');
@@ -195,6 +200,8 @@ async function exercise(browser) {
   await explain('#resultCard button:text("Explain this counterexample")',{
     scene:'Look at '+name+'.',details:'Follow the arrows.',check:'What do they show?'
   },[]);
+  await atom(dialog,name).hover();
+  assert.equal(await page.locator('#resultCard .ie-node.ie-linked-hover').getAttribute('data-atom'),name);
   await atom(dialog,name).click();
   await centered({'#resultCard':name});
   await page.locator('#resultCard .ie-node.ie-linked-selected').press('Enter');
@@ -211,6 +218,11 @@ async function exercise(browser) {
     check:'What happens after this event?'
   },[link('scene','moves to','original','State.trans',transition)]);
   assert.equal(dense.original.frames[0].fields['State.trans'].complete,false);
+  await edge(dialog,'moves to').hover();
+  await dialog.locator('.explainPreviewTip').waitFor({timeout:3000});
+  assert.match(await dialog.locator('.previewField').textContent(),/Event\$10/);
+  assert.equal(await page.inputValue('#before .ie-source'),'State$0');
+  assert.equal(await page.locator('g.ie-linked-hover').count(),0);
   await edge(dialog,'moves to').click();
   await centered({'#before':'State$1 → State$0','#after':'State$1 → State$0'});
   assert.equal(await page.inputValue('#before .ie-source'),'State$1');

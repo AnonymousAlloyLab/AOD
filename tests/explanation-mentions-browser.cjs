@@ -137,6 +137,8 @@ async function exercise(browser){
   // without immediately jumping back to the prose.
   await current('#questionNote').tap();
   await page.waitForSelector('#witness .ie-return-note');
+  // The return button is added before showReference scrolls on the next frame.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
   assert.equal(await page.locator('#questionNote .is-mentioned,#questionNote .explainBack').count(),0);
   assert(await onScreen(node('#witness','Person$0')));
   assert(await page.isDisabled('#undo'));

@@ -1,11 +1,12 @@
 import {describeReference,matchingMentions,references} from './explanation-links.js';
+import {explanationPreview} from './explanation-preview.js';
 
 // Keep credentials outside the dialogue, DOM attributes and browser storage.
 const $=id=>document.getElementById(id);
 const dialog=$('explainDialog'), model=$('explainModel'), key=$('explainKey');
 const send=$('explainSend'), forget=$('explainForget'), output=$('explainResult');
 const keys=new Map();
-const unlink=new WeakMap();
+const notes=new WeakMap();
 let selected='gpt-6.2-sol', active;
 
 function element(tag,text,cls=''){
@@ -16,6 +17,7 @@ function element(tag,text,cls=''){
 }
 
 function stop(){
+  notes.get(active?.note.firstChild)?.preview.clear();
   active?.request.abort();
   active=null;
   key.value='';
@@ -32,7 +34,7 @@ function close(){
 export function clearExplanation(){
   close();
   for(const note of document.querySelectorAll('.explainNote')){
-    unlink.get(note)?.();
+    notes.get(note)?.dispose();
     note.remove();
   }
 }
@@ -109,7 +111,9 @@ function copyNote(card){
   // the link handler when reopening a previously generated explanation.
   const copy=card.cloneNode(true);
   copy.querySelector('.explainMatches')?.remove();
+  copy.querySelectorAll('.is-preview').forEach(b=>b.classList.remove('is-preview'));
   copy.onclick=card.onclick;
+  notes.get(card).preview.bind(copy);
   return copy;
 }
 
@@ -186,8 +190,7 @@ function render(data,choice,links=[]){
   function button(text,ref){
     const b=element('button',text,ref.relation?'explainEdge':'explainAtom');
     b.type='button';
-    b.title='Locate in diagram · '+describeReference(ref);
-    b.setAttribute('aria-label',text+' · '+b.title);
+    b.setAttribute('aria-label',text+' · Locate in diagram · '+describeReference(ref));
     b.dataset.target=targets.length;
     targets.push(ref);
     return b;
@@ -209,8 +212,10 @@ function render(data,choice,links=[]){
       card.append(arrows);
     }
   }
-  card.append(element('p',targets.length?'Select an underlined phrase to find it in the diagram. Select an object or arrow to find its mentions here. AI can make mistakes.':
-    'Check the details against the diagram. AI can make mistakes.','small'));
+  const help=matchMedia('(any-hover: hover)').matches ?
+    'Hover over an underlined phrase, object or arrow to preview the match. Select it to jump between the explanation and diagram.' :
+    'Tap an underlined phrase to find it in the diagram. Tap an object or arrow to find its mentions here.';
+  card.append(element('p',(targets.length ? help : 'Check the details against the diagram.')+' AI can make mistakes.','small'));
   let release,clearMatches;
   card.onclick=event=>{
     const link=event.target.closest('button[data-target]');
@@ -222,19 +227,25 @@ function render(data,choice,links=[]){
     release=diagram.locate(targets[index],origin);
     if(!release)origin.focus();
   };
-  output.replaceChildren(card);
-  unlink.get(note.firstChild)?.();
-  const inline=copyNote(card);
-  note.replaceChildren(inline);
-  const detach=diagram.onSelection(selection=>{
-    clearMatches?.();
-    clearMatches=selection && showMentions(inline,targets,selection);
+  notes.get(note.firstChild)?.dispose();
+  note.replaceChildren(card);
+  const preview=explanationPreview(card,targets,evidence,diagram);
+  preview.bind(card);
+  const detach=diagram.listen({
+    hover:preview.hover,
+    select(selection){
+      preview.clear();
+      clearMatches?.();
+      clearMatches=selection && showMentions(card,targets,selection);
+    }
   });
-  unlink.set(inline,()=>{
+  notes.set(card,{preview,dispose(){
     detach();
+    preview.clear();
     clearMatches?.();
     if(release)release();
-  });
+  }});
+  output.replaceChildren(copyNote(card));
 }
 
 send.onclick=async()=>{

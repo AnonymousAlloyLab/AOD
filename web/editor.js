@@ -52,13 +52,12 @@ function renderViews(schema, bindings) {
   const worlds=bindings.length===2 ? ["original","edited"] : ["instance"];
   let listener;
   const standaloneEditor = bindings.length===1 && bindings[0][2];
-  const links = standaloneEditor ? null : diagramHighlights(camera,refocus,selection);
+  const links = standaloneEditor ? null : diagramHighlights(camera,refocus,
+    group=>listener?.select(context(group)),group=>listener?.hover(context(group)));
   const views = bindings.map(([container,data,change]) => instanceView(container,schema,data,change,refresh));
-  function selection(group) {
-    if (!listener) return;
-    if (!group) return listener(null);
-    listener({...group,world:worlds[group.side],
-      frames:Object.fromEntries(worlds.map((world,i)=>[world,views[i].active+1]))});
+  function context(group) {
+    return group && {...group,world:worlds[group.side],
+      frames:Object.fromEntries(worlds.map((world,i)=>[world,views[i].active+1]))};
   }
   function refocus(atom,direction,reveal=false) {
     // A newly selected neighbor may be outside the saved source branch.
@@ -107,7 +106,13 @@ function renderViews(schema, bindings) {
     if (!target) return false;
     return camera.showReference(target,origin,label);
   }
-  return {locate, onSelection(handler) {
+  function preview(ref) {
+    // Preview the current projection only. Following the link is what
+    // reveals other frames, hidden branches or a filtered relation.
+    if (ref && views[worlds.indexOf(ref.world)]?.active!==ref.frame-1) ref=null;
+    return links?.preview(ref) || [];
+  }
+  return {locate, preview, listen(handler) {
     listener=handler;
     return ()=>{ if (listener===handler) listener=null; };
   }};

@@ -32,6 +32,23 @@
   scroll-margin-top:calc(var(--bar-offset,80px) + 52px);
 }
 .explainNote button:hover:enabled,.explainNote button[aria-current] { background:#4c36a2; color:white; }
+.explainNote button.is-preview {
+  box-shadow:0 0 0 2px #056ca8,0 0 6px #72c7fc;
+}
+.explainNote button[data-target].is-preview:not([aria-current]) { color:#064769; background:#ceefff; }
+.explainPreviewTip {
+  position:fixed; z-index:10; pointer-events:none; margin:0; padding:11px 14px;
+  width:max-content; max-width:min(350px,100vw - 24px); max-height:42dvh; overflow:hidden;
+  border:1px solid #a1c9e0; border-radius:10px; box-shadow:0 5px 20px #12395324;
+  background:white; color:var(--ink); font:14px/1.55 var(--sans); overflow-wrap:anywhere;
+}
+.explainPreviewTip .overline { color:#075d8e; margin-bottom:5px; font-size:11px; }
+.explainPreviewTip mark,.explainPreviewTip code {
+  color:#064769; background:#ceefff; border-radius:4px; padding:2px 4px; font-weight:600;
+}
+.explainPreviewTip .previewRow { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.explainPreviewTip code { font-size:13px; }
+.explainPreviewTip .previewField { color:var(--sub); margin-top:5px; font-size:13px; }
 .explainMatches {
   display:flex; align-items:center; gap:5px; margin:0 0 10px; padding:5px 0 8px;
   position:sticky; top:var(--bar-offset,80px); z-index:1;

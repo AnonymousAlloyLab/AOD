@@ -13,6 +13,7 @@ FILES={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/editor
        '/favicon.svg':'favicon.svg','/app.js':'app.js','/editor.js':'editor.js','/dialogue.js':'dialogue.js',
        '/explain.js':'explain.js','/explain.css':'explain.css',
        '/explanation-links.js':'explanation-links.js',
+       '/explanation-preview.js':'explanation-preview.js',
        '/diagram.js':'diagram.js','/diagram-edit.js':'diagram-edit.js','/diagram-view.js':'diagram-view.js'}
 
 REPORTS = {'original':'oracle-v38/rates.csv','local':'mutations-v38/rates.csv',

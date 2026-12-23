@@ -373,7 +373,7 @@ export function indexChanges(entries) {
 
 // A pair links visible projections only. An arrow can represent several
 // fields and several middle atoms, even when its endpoints do not change.
-export function diagramHighlights(camera,refocus,selection) {
+export function diagramHighlights(camera,refocus,selection,hover) {
   const groups = new Map();
   const lists = [], neighbors = [], available = [];
   let lookup, scope, direction, filtered=false;
@@ -388,8 +388,16 @@ export function diagramHighlights(camera,refocus,selection) {
   }
 
   function matches(item) {
-    return groups.get(item?.key)?.filter(g=>
-      !item.fields || [...g.fields].some(f=>item.fields.has(f))) || [];
+    return groups.get(item?.key)?.filter(g=>{
+      // A prose reference names one complete tuple. An arrow between
+      // the same endpoints may show a different middle value on its peer.
+      if (item?.exact) {
+        const {relation,row}=item.exact;
+        return g.rows.some(r=>r.field===relation && r.row.length===row.length &&
+          r.row.every((value,i)=>value===row[i]));
+      }
+      return !item.fields || [...g.fields].some(f=>item.fields.has(f));
+    }) || [];
   }
 
   function renderRows(expand) {
@@ -619,6 +627,7 @@ export function diagramHighlights(camera,refocus,selection) {
   }
 
   function mount(figures, scenes, editState, reset, entries) {
+    hover(null);
     groups.clear();
     direction=scenes[0].direction;
     lookup=indexChanges(entries);
@@ -652,11 +661,18 @@ export function diagramHighlights(camera,refocus,selection) {
         const id = identity(item);
         if (!groups.has(id.key)) groups.set(id.key,[]);
         groups.get(id.key).push({element,overlay,fields:id.fields,side,name,rows:item.rows});
+        function leave() {
+          hover(null);
+          mark("hover",null);
+        }
         for (const target of hit ? [element,hit] : [element]) {
           target.onpointerenter = e=>{
-            if (e.pointerType!=="touch" && !e.buttons) mark("hover",id);
+            if (e.pointerType==="touch" || e.buttons) return;
+            hover({side,atom:item.atom,rows:item.rows,element,event:e});
+            mark("hover",id);
           };
-          target.onpointerleave = ()=>mark("hover",null);
+          target.onpointerleave=target.onpointercancel=leave;
+          target.addEventListener("pointerdown",leave);
         }
         element.addEventListener("focus",()=>{
           if (element.matches(":focus-visible")) mark("focus",id);
@@ -738,6 +754,11 @@ export function diagramHighlights(camera,refocus,selection) {
 
   return {
     mount,edit,change,step,filter,
+    preview(ref) {
+      const id=ref && (ref.relation ? {key:arrowKey(ref.row),exact:ref} : {key:ref.row[0]});
+      mark("hover",id);
+      return marks.hover.map(g=>g.element);
+    },
     reference(entry,side,text) {
       const id=entry.row ? identity({kind:"edge",rows:[entry]}) : {key:entry.atom};
       pin({...id,reference:{...entry,text}},side);

@@ -40,6 +40,11 @@ for a faster walkthrough. **Explain question** asks for a hint and leaves
 the decision to you. An explanation can be wrong. It never changes the
 exercise, answers or repair scores.
 
+Hover over an underlined name or phrase to highlight its object or arrow.
+Hover over an object or arrow to highlight its mentions in the explanation.
+If the match is out of view, a small preview appears beside the pointer.
+Moving away clears the preview and leaves your selection in place.
+
 Select an underlined name such as `Person$1` or a connection such as
 **teaches** to center and highlight it in both trees. In a follow-up,
 the link opens the matching spot in that question's diagram. Choose
@@ -365,6 +370,7 @@ python3 -m unittest discover -s tests
 python3 tools/smoke.py --port 8791
 node tests/browser.cjs
 node tests/explanation-browser.cjs
+node tests/explanation-hover-browser.cjs
 node tests/explanation-links-browser.cjs
 node tests/explanation-mentions-browser.cjs
 node tests/studio-browser.cjs

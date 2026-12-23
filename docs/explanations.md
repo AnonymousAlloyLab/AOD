@@ -24,6 +24,28 @@ and asks what to count, trace or compare. You still choose **Accept** or
 **Reject**. A remaining counterexample in **Repairs** has its own
 explanation button.
 
+## Preview a match without scrolling
+
+Hover over an underlined name or phrase in an explanation. A blue outline
+shows its object or arrow wherever it appears in the displayed diagrams.
+Here, hovering over `Class$2` in [submission 6](http://127.0.0.1:8791/#6)
+highlights the class in both trees.
+
+![Class$2 outlined in blue in the explanation and both trees](screenshots/hover-trees.png)
+
+Hover over an object, an arrow or its label to highlight the matching
+words. When the explanation is out of view, a short excerpt appears
+beside the pointer. In this follow-up, the arrow connects `Person$0`
+to `Class$1`. The highlighted word **teaches** explains what it means.
+
+![The teaching arrow beside the sentence that describes it](screenshots/hover-question.png)
+
+If the diagram is out of view or a filter hides the object, hovering
+over the text shows the object's sets or the connection's details.
+Moving away clears the preview. Hovering leaves your selection, scroll
+position, zoom, filters and frame in place. It makes no model request.
+On touch screens, tap to jump directly to the match.
+
 ## Find an object or arrow
 
 In this response for [submission 6](http://127.0.0.1:8791/#6), select
