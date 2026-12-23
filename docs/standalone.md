@@ -30,6 +30,9 @@ if ((Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected) {
 ```
 
 Next time, double-click `run.cmd` in the extracted `AOD` folder.
+For paths with non-English characters, the Windows launcher can use a
+temporary directory link for Java. If your system blocks it, extract to
+a short path such as `C:\Apps\AOD`.
 
 ## macOS
 

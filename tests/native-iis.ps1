@@ -145,7 +145,10 @@ try {
     Assert-AodCheck ($LASTEXITCODE -eq 0 -and $checks.Count -gt 0) 'End-to-end HTTPS checks'
     if ($Bundled) {
         $workers = @(Get-CimInstance Win32_Process -Filter "ParentProcessId = $serverId AND Name = 'java.exe'")
-        Assert-AodCheck ($workers.Count -gt 0 -and @($workers | Where-Object { $_.ExecutablePath -ne $java }).Count -eq 0) 'Alloy workers run bundled Java'
+        # A short Windows path or a junction may refer to the same executable.
+        $workerPaths = @($workers | ForEach-Object { $_.ExecutablePath })
+        & $python -I -B -c 'import os,sys; sys.exit(not (len(sys.argv)>2 and all(os.path.samefile(sys.argv[1], p) for p in sys.argv[2:])))' $java @workerPaths
+        Assert-AodCheck ($LASTEXITCODE -eq 0) 'Alloy workers run bundled Java'
     }
     $report.stage = 'complete'
     $report.status = 'PASS'

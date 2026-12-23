@@ -27,6 +27,10 @@ if (ROOT / 'runtime/versions.json').is_file():
     home = ROOT / 'runtime/java'
     if sys.platform == 'darwin':
         home = home / 'Contents/Home'
+    elif os.name == 'nt' and os.environ.get('JAVA_HOME'):
+        alias = Path(os.environ['JAVA_HOME'])
+        if alias.is_dir() and alias.samefile(home):
+            home = alias
     JAVA = str(home / 'bin' / ('java.exe' if os.name == 'nt' else 'java'))
 DEMO = re.compile(r'(lone|one|some) File - Trash')
 

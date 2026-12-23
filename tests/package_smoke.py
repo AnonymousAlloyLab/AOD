@@ -1,5 +1,6 @@
 """Exercise a clean, unpacked AOD package from outside its installation directory."""
 import argparse
+from contextlib import nullcontext
 import csv
 from http.client import HTTPConnection
 from io import StringIO
@@ -100,7 +101,6 @@ def bundled_env(root, cwd):
     java_home = root/'runtime/java'
     if mac:
         java_home = java_home/'Contents/Home'
-    java = java_home/'bin'/('java.exe' if windows else 'java')
     probe = """import hashlib, platform, sqlite3, ssl
 hashlib.scrypt(b'fixture', salt=b'test', n=1024, r=8, p=1)
 sqlite3.connect(':memory:').execute('select 1')
@@ -109,8 +109,17 @@ print(platform.python_version(), platform.machine().lower())"""
     version, cpu = subprocess.check_output([python, '-I', '-B', '-c', probe],
                                             cwd=cwd, env=env, text=True).strip().split()
     require(version == info['python']['version'] and cpu == machine, 'Wrong bundled Python')
-    props = subprocess.check_output([java, '-XshowSettings:properties', '-version'],
-                                    stderr=subprocess.STDOUT, cwd=cwd, env=env).decode(errors='replace')
+    runtime = nullcontext(java_home)
+    if windows:
+        import runpy
+        runtime = runpy.run_path(str(root/'windows_runtime.py'))['java_home']()
+    with runtime as home:
+        java = home/'bin'/('java.exe' if windows else 'java')
+        require(home.samefile(java_home), 'Java must come from this package')
+        check = subprocess.run([java, '-XshowSettings:properties', '-version'],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=cwd, env=env)
+        props = check.stdout.decode(errors='replace')
+        require(check.returncode == 0, 'Bundled Java failed to start: '+props)
     data = dict(line.lstrip().split(' = ', 1) for line in props.splitlines() if ' = ' in line)
     require(data['java.version'] == info['java']['version'].split('+')[0], 'Wrong Java version')
     require(data['os.arch'] in (('aarch64',) if arch == 'arm64' else ('x86_64', 'amd64')),

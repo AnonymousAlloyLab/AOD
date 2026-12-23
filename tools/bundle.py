@@ -97,6 +97,8 @@ def entries(target):
     yield launcher, script, True, ''
     if target.startswith('macos'):
         yield 'run.command', script, True, ''
+    if target.startswith('windows'):
+        yield 'windows_runtime.py', (ROOT/'deploy/standalone/windows_runtime.py').read_bytes(), False, ''
 
     specs = RUNTIMES[target]
     metadata = json.dumps(dict(target=target, **specs), indent=2)+'\n'
