@@ -6,11 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       macos:
-        description: Mac runner for the packaged solver and source tests
+        description: Test a single Mac image (15 and 26 use Apple silicon)
         type: choice
-        default: macos-latest
+        default: macos-26
         options:
-          - macos-latest
+          - macos-15
+          - macos-26
           - macos-15-intel
 
 permissions:
@@ -48,9 +49,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - windows-2022
-          - ${{ inputs.macos || 'macos-15-intel' }}
+        os: >-
+          ${{ inputs.macos && fromJSON(format('["{0}"]', inputs.macos))
+              || fromJSON('["windows-2022","macos-15-intel","macos-26"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -64,6 +65,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Verify native Mac, Python and Java architectures
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          EXPECTED: ${{ endsWith(matrix.os, '-intel') && 'x86_64' || 'arm64' }}
+        run: |
+          sw_vers
+          uname -m
+          test "$(uname -m)" = "$EXPECTED"
+          python -c "import os, platform; print(platform.machine()); assert platform.machine() == os.environ['EXPECTED']"
+          java_arch=x86_64
+          if [[ "$EXPECTED" == arm64 ]]; then java_arch=aarch64; fi
+          java -XshowSettings:properties -version 2>&1 | grep -F "os.arch = $java_arch"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: AOD-portable
@@ -71,7 +85,7 @@ jobs:
       - name: Verify and unpack the same Linux-built distribution
         id: unpack
         run: |
-          python -c "from pathlib import Path; import hashlib; assert hashlib.sha256(Path('dist/AOD.zip').read_bytes()).hexdigest() == Path('dist/AOD.zip.sha256').read_text().split()[0]"
+          python -c "from pathlib import Path; import hashlib; digest = hashlib.sha256(Path('dist/AOD.zip').read_bytes()).hexdigest(); print(digest); assert digest == Path('dist/AOD.zip.sha256').read_text().split()[0]"
           python -m zipfile -e dist/AOD.zip "AOD test π"
       - name: Exercise the installed ZIP with the real solver
         run: python -B tests/package_smoke.py "AOD test π/AOD"

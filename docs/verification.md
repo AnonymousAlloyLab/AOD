@@ -1,0 +1,184 @@
+# Verify AOD and reproduce the study
+
+Run these checks at the root of a **source checkout** with JDK 17+
+(`java` and `javac` on PATH). Examples use Linux and Python 3.10+.
+On Windows, use `python` 3.13+ for package checks.
+
+[Platform quick starts](portable.md) · [IIS deployment](iis.md) · [Recovery measures](recovery.md)
+
+## Build and test the ZIP
+
+Use a fresh extraction directory so the test can detect unexpected files.
+
+```sh
+python3 tools/package.py
+python3 -m zipfile -e dist/AOD.zip dist/check
+python3 tests/package_smoke.py dist/check/AOD
+```
+
+The [packager](../tools/package.py) rebuilds Java, checks libraries and
+the blank config, and writes `dist/AOD.zip` and `dist/AOD.zip.sha256`.
+Run `python3 tests/package_smoke.py PATH/TO/AOD` on any fresh extraction
+to test all three menus with Alloy.
+
+The [portable workflow](../.github/workflows/portable.yml) tests one Linux-built
+ZIP on Ubuntu, Windows Server, Intel Macs and Apple silicon. The Mac jobs
+check the host, Python and Java architectures. The Windows job provisions
+a temporary IIS site with ARR and HTTPS, with all AI providers disabled.
+To repeat one Mac check, select **Run workflow** and choose the image.
+
+## Source checks
+
+```sh
+./compile.sh
+python3 -m unittest discover -s tests
+node tests/diagram-diff-corpus.mjs
+```
+
+The diagram check runs offline. [CI](https://github.com/AnonymousAlloyLab/AOD/actions/workflows/checks.yml)
+uses Node.js 24 on pushes to `main` and pull requests.
+
+## Browser tests
+
+Install Playwright once. To use an existing Chromium executable, set
+`CHROMIUM` to its path and skip the second command.
+
+```sh
+npm install --no-save --no-package-lock playwright@1.62.1
+npx playwright install chromium --only-shell
+```
+
+Start AOD with blank keys in one terminal.
+
+```sh
+./run.sh --config aod.config.example.json
+```
+
+In a second terminal, run the API smoke test and browser suite.
+
+```sh
+(
+  set -e
+  python3 tools/smoke.py --port 8791
+  for script in tests/*browser.cjs; do
+    node "$script"
+  done
+)
+```
+
+Repeat individual checks with commands like `node tests/diagram-align-browser.cjs`.
+The [account test](../tests/account-browser.cjs) starts temporary local and
+public servers with a simulated provider. CI keeps [screenshots](visual-review.md)
+from `.cache/visual-review/` as `diagram-screenshots` for 14 days.
+
+## Authentication proof
+
+Only public `POST /api/explain` requires an existing session. The
+[proof and assumptions](../proof/README.md) cover 34 HTTP routes and
+model SQLite registration, login, logout, quota reservation, rollback and
+provider dispatch under concurrency. Replay offline on Linux x86-64 with
+[Lean 4.37.1](../proof/lean-toolchain) installed.
+
+```sh
+python3 -I -B proof/check.py
+```
+
+CI uses no provider credentials. The [live provider results](../results/ai-access/live.json)
+come from a separate [opt-in, billable test](../proof/README.md#live-provider-check)
+with temporary settings.
+
+## Study reproducibility
+
+Check all four published manifests on Linux without running Alloy.
+
+```sh
+sha256sum -c --quiet results/*/SHA256SUMS
+```
+
+For historical experiment reruns, use a separate Linux checkout of the
+[pre-portability revision](https://github.com/AnonymousAlloyLab/AOD/tree/183a607f746b1a80dd3e6a26e3fc7dc8cd0dab9e).
+The published manifests retain their original input hashes. Each report
+has its own replay commands.
+
+- [Original AOD with 95,152 oracle answers](../results/oracle-v38/README.md)
+- [Matched comparison on 2,236 archived repairs](../results/matched-2236/README.md)
+- [Local mutations only](../results/mutations-v38/README.md)
+- [Expanded mutations](../results/studio-v38/README.md)
+
+## Corpus replay
+
+These Linux checks run without a server and update the replay reports.
+The first two Python scripts use five workers each.
+
+```sh
+./compile.sh
+python3 tools/examples.py --check
+python3 tools/check_questions.py
+python3 tools/check_recovery.py
+```
+
+| Committed report | What passed |
+| --- | --- |
+| [Starting pairs](../data/replay.json) | 123,196 endpoints checked against submissions and references |
+| [Extra examples](../data/questions.json) | One distinct legal follow-up evaluated for each of 61,598 pairs |
+| [Source edits](../data/recovery.json) | 42,820 primary scripts reconstructed, including 119 empty bodies. All positive and negative scoring fixtures passed. |
+| [API smoke test](../data/smoke.json) | 208 cases covering 181 exercises, 17 control families and 10 revised settings |
+| [Target checks](../data/targets-replay.json) | 85,640 primary endpoints agreed with the exercise. All 5,631 distinct patched modules and settings typechecked. |
+
+The API sample split the pool in 201 cases. Alloy found two more splits,
+four bounded agreements and one counterexample to the common behavior.
+This samples only some possible dialogues.
+
+### Bounded reference checks
+
+Alloy confirmed bounded agreement for 42,813 primary targets. Seven timed
+out at enlarged scopes (12099, 12213, 28254, 28284, 28378, 28421, 28445).
+Across primary and tied targets, 5,616 of 5,631 checks completed. The 15
+timeouts affect 57 of 1,106,192 pairs. No check returned a counterexample.
+AOD flags unresolved checks separately from source recovery.
+
+After compilation, run the following commands **one at a time**.
+The verifier writes a report and exits with status 1 when diagnostics
+remain. Each retry reads the preceding report and revisits only timeouts.
+Timing can vary by machine.
+
+```sh
+python3 tools/verify_targets.py
+python3 tools/verify_targets.py --retry glucose --timeout 60 --tie-timeout 9
+python3 tools/verify_targets.py --retry minisat --timeout 40 --tie-timeout 10
+```
+
+## Optional data rebuild
+
+<details>
+<summary>Rebuild the committed data from the original research inputs</summary>
+
+Use a fresh Linux checkout. Supply the ACGN and AlloyStudio revisions in
+[provenance.json](../data/provenance.json) and the study's extracted
+`output` directory. AlloyStudio needs its benchmark payloads and AST
+responses. The [dependency hashes](../lib/dependencies.json) distinguish
+upstream archives from bundled ACGN copies, including the trimmed Alloy
+6.2.0 distribution. Source notices are in [lib](../lib/).
+
+```sh
+python3 tools/build_data.py --acgn /path/to/ACGN --studio /path/to/Live_Programming
+python3 tools/study.py /path/to/Output-Debugging/output
+python3 tools/import_targets.py /path/to/ACGN --evidence /path/to/Output-Debugging/output/evidence/data
+./compile.sh
+python3 tools/seed.py -j 5
+python3 tools/examples.py
+python3 tools/check_questions.py
+python3 tools/check_recovery.py
+```
+
+The seed builder caches results in `.cache/witnesses.jsonl`. The example
+builder reads v3.8 directional evidence for reclassified cases and verifies
+pairs before updating the report. Rerun the [bounded reference checks](#bounded-reference-checks)
+to refresh their results. Restart AOD with the blank example config to
+load the rebuilt data, then update the API report in another terminal.
+
+```sh
+python3 tools/smoke.py --output data/smoke.json
+```
+
+</details>

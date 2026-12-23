@@ -21,6 +21,8 @@ def require(condition, detail):
 
 
 def check_files(root):
+    for name in ('README.md', 'docs/iis.md', 'docs/ai-setup.md'):
+        require((root/name).is_file(), 'Missing guide: '+name)
     with zipfile.ZipFile(root/'lib/aod-evaluator.jar') as jar:
         require({'Evaluate.class', 'Concrete.class', 'World.class'} <= set(jar.namelist()),
                 'Incomplete evaluator JAR')
@@ -87,7 +89,8 @@ def run(root, cwd):
     require(guard.returncode == 2 and b'Expected public mode' in guard.stderr,
             'The public launch guard did not reject a local configuration')
     windows = os.name == 'nt'
-    command = [os.environ['COMSPEC'], '/d', '/c', 'call', root/'run.cmd'] if windows else python
+    command = ([os.environ['COMSPEC'], '/d', '/c', 'call', root/'run.cmd']
+               if windows else ['sh', root/'run.sh'])
     with subprocess.Popen([*command, '--port', str(port)], cwd=cwd, start_new_session=not windows) as app:
         try:
             end = time.monotonic() + 90

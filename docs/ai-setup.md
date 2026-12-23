@@ -1,23 +1,26 @@
-# AI access and deployment
+# AI explanations and sign-in
 
-AOD starts in **local** mode. Only **Send** in an explanation dialog
-calls a provider. Nothing is sent automatically when a token is present,
-a user signs in, or a diagram changes.
+Open **Explain example** or **Explain question** to read a summary and
+inspect [what the provider would receive](https://github.com/AnonymousAlloyLab/AOD/blob/v1.0.0/docs/explanations.md#what-leaves-the-computer).
+Only **Send to …** contacts the provider and may incur a charge. Browsing,
+editing, answering questions, solving and previews stay open to everyone.
 
-| Action | Local | Public |
-| --- | --- | --- |
-| Browse, edit, answer, save, run the solver and inspect recovery | Open | Open |
-| Open an explanation, read the summary and inspect the request | Open | Open |
-| Select a model and inspect the teaching instructions | Open | Open |
-| Send an AI request | Configured key or personal key, no account | Signed-in user, site key |
+| Where you run AOD | How to send an explanation request |
+| --- | --- |
+| Local (default) | Select a model and enter a personal key if prompted. No account needed. |
+| Public HTTPS site | Sign in or create an account. AOD uses the site's key. |
+
+For a one-off local request, enter your key in the dialog. AOD forwards it
+to the selected provider. **Forget keys** or reloading the tab clears saved
+keys from that tab.
 
 ## Configure a local installation
 
-On a fresh checkout or in the extracted app, copy the [blank template](../aod.config.example.json)
-to **`aod.config.json`** in the repository root. Keep existing private
-settings if the file already exists.
+To reuse a server key, copy the [blank template](../aod.config.example.json)
+to `aod.config.json` beside `run.py`. Skip the copy if the file exists.
+Keep it private and edit only that copy.
 
-On Windows use PowerShell in a private user directory.
+**Windows PowerShell** in a private user folder
 
 ```powershell
 if (-not (Test-Path .\aod.config.json)) {
@@ -25,7 +28,7 @@ if (-not (Test-Path .\aod.config.json)) {
 }
 ```
 
-On Linux or macOS use the shell.
+**Linux or macOS**
 
 ```sh
 umask 077
@@ -33,16 +36,10 @@ cp -n aod.config.example.json aod.config.json
 chmod 600 aod.config.json
 ```
 
-Edit only the private copy. Inside each provider, set `token` to the API
-key, or replace it with `token_file` pointing to a one-line key file. A
-relative path starts at the configuration directory. Absolute paths and
-`~/` work too. On Windows use forward slashes in JSON paths or double each
-backslash. Restart AOD after changes. Use `.\run.cmd --config PATH` on
-Windows or `sh run.sh --config PATH` on Linux and macOS to
-select a different private file. With no private file the local server
-loads the blank template.
-
-This minimal configuration uses one OpenAI key and two models.
+Set a provider's `token` or use `token_file` for a one-line key file.
+Relative paths start at the config folder. Absolute paths and `~/` also
+work. Use forward slashes in Windows JSON paths. This example enables
+two models with one OpenAI key.
 
 ```json
 {
@@ -56,105 +53,106 @@ This minimal configuration uses one OpenAI key and two models.
 }
 ```
 
-Open **Explain example**. With a configured OpenAI key,
-[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
-is selected first when enabled. Otherwise AOD selects the first enabled
-model with a configured key. When every key is blank, Sol is the initial
-choice if available. You can always switch models before sending.
-
-The local dialog asks for a key only when its named provider lacks one.
-It remembers typed keys separately in the tab. **Forget keys** or
-reloading clears them. Keys in the configuration stay on the server.
-Git ignores the private root file. Avoid committing tokens, private
-configuration copies, databases or their backups.
+Restart AOD after changes. To keep the file outside the app, run
+`.\run.cmd --config PATH` or `sh run.sh --config PATH` with its full path.
+The root `aod.config.json` is Git-ignored. Keep all credentials and private
+copies out of version control.
 
 ## Choose providers and models
 
-Each provider's `models` array is an allowlist. Remove a model or use
-`{"id":"gpt-6-luna","enabled":false}` to turn it off. Set
-`"enabled":false` on the provider to disable all its models. An empty
-`providers` object leaves summaries available with AI requests disabled.
+The template lists OpenAI, Anthropic, Gemini and DeepSeek. Keep the model
+IDs your account supports in each `models` list. With an OpenAI key,
+**GPT-6.2 Sol** is the default when enabled. Otherwise AOD prefers the
+first model with a configured key. With no keys, local mode offers Sol
+first if available.
 
-| Provider entry | API | Example model ID |
-| --- | --- | --- |
-| `openai` | [Responses with structured output](https://developers.openai.com/api/docs/guides/structured-outputs) | `gpt-6.2-sol` |
-| `anthropic` | [Messages with structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | [`claude-haiku-5-5`](https://platform.claude.com/docs/en/models/overview) |
-| `gemini` | [Generate Content with structured output](https://ai.google.dev/gemini-api/docs/structured-output) | `gemini-helium` |
-| `deepseek` | [Chat Completions with JSON output](https://api-docs.deepseek.com/guides/json_mode) | [`deepseek-flash`](https://api-docs.deepseek.com/quick_start/pricing/) |
+Disable a provider with `"enabled": false` or a single model with
+`{"id":"gpt-6-luna","enabled":false}`. Use `"providers": {}` to keep
+summaries and disable all provider calls.
 
-Check model availability for your provider account. For another
-OpenAI-compatible gateway, add an entry like this **inside** `providers`.
-Replace the example address and model with the gateway's values.
+<details>
+<summary>Connect another OpenAI-compatible gateway</summary>
+
+Edit `my_gateway` in the template copy. Enable it and set the HTTPS
+`base_url`, a server key and a unique menu ID for each model. The optional
+`model` sets the upstream name and `label` sets the menu text.
 
 ```json
 {
-  "school": {
-    "name": "School AI",
-    "base_url": "https://gateway.example.org/v1",
-    "token_file": "~/.config/aod/school.txt",
-    "models": [
-      {"id": "school-tutor", "model": "vendor/model-name", "label": "Tutor"}
-    ]
-  }
+  "enabled": true,
+  "name": "School AI",
+  "base_url": "https://gateway.example.org/v1",
+  "token_file": "~/.config/aod/school.txt",
+  "models": [{"id": "school-tutor", "model": "vendor/model-name", "label": "Tutor"}]
 }
 ```
 
-AOD appends `/chat/completions` to the HTTPS base URL. The service must
-support bearer authentication, system and user messages, and
-`response_format` with `type` set to `json_object`. The model's `id` is
-unique across the menu. The optional `model` sets its upstream name and
-`label` sets the text in the menu. Custom gateways require a configured
-key. Never put credentials in a URL. Only use a gateway you trust with
-the [example data](https://github.com/AnonymousAlloyLab/AOD/blob/main/docs/explanations.md#what-leaves-the-computer).
+AOD appends `/chat/completions`. Use a trusted gateway that supports bearer
+authentication, system and user messages, and JSON output via
+`response_format` with type `json_object`. Keep credentials out of URLs.
+
+</details>
 
 ## Enable public AI sign-in
 
-Use a separate private configuration on the public host. Keep the enabled
-providers and credentials, then change these top-level settings.
+For [Windows IIS](iis.md), start with the complete public config in the
+deployment guide. For other hosts, make a separate private copy of the
+template and set these fields.
 
-| Setting | What to supply |
+| Setting | Value |
 | --- | --- |
 | `deployment` | `"public"` |
-| `public_origin` | The exact HTTPS origin, for example `"https://aod.example.org"`, with any nonstandard port and no path |
-| `verification.question` | One plain-language question written for your audience |
-| `verification.answers` | An array of accepted strings, including any spelling variants |
-| `daily_ai_limit` | Positive number of sends per account, default 20 per UTC day |
-| `account_db` | Optional private SQLite file. Defaults to `~/.local/state/aod/<host>/accounts.sqlite3` on Linux and macOS or `%LOCALAPPDATA%/AOD/site-<host>[_<port>]/accounts.sqlite3` on Windows |
+| `public_origin` | Exact HTTPS origin such as `"https://aod.example.org"`, including any nonstandard port and no trailing slash |
+| `verification.question` | A short question your visitors can answer without knowing Alloy |
+| `verification.answers` | Accepted strings such as `["red"]`. AOD ignores case and surrounding spaces. |
+| `daily_ai_limit` | Positive integer per account, default 20. Resets at midnight UTC. Failed provider calls count. |
+| `account_db` | Optional private SQLite path such as `"state/accounts.sqlite3"`, relative to the config folder |
 
-Use a question that a newcomer can answer without knowing Alloy. For
-example, ask “Which word in ‘red, seven, square’ names a color?” and
-accept `["red"]`. Choose your own question and answers before deployment.
-AOD trims surrounding spaces and ignores letter case. It sends the question
-to the browser and checks answers on the server.
+Only models with configured keys appear publicly. With none, the dialog
+shows the summary and hides account controls. With a model enabled, open
+**Explain example** in a private window. Verify guests can read the preview.
+Choose **Create account**, enter a username, password and answer, then
+check that **Sign out** hides the send button again.
 
-Only providers with configured keys appear on the public site. Guest
-requests to `POST /api/explain` return HTTP 401. The preview endpoint and
-all non-AI features stay open. The server reserves a send immediately
-before contacting the provider. Failed provider calls also count toward
-the daily limit. One user can have several sessions sharing that limit.
+<details>
+<summary>Registration, sessions and account storage</summary>
 
-![Public registration inside the explanation dialog on a phone](screenshots/ai-register.png)
+![Public registration in the explanation dialog](screenshots/ai-register.png)
 
-A new user opens **Explain example**, chooses **Create account**, and
-enters a username, password and answer. Registration signs them in.
-They still choose **Send** separately. **Sign out** revokes the current
-session. Sessions expire after 12 hours. Reopening an explanation lets
-the user sign back in without discarding the exercise.
+Registration signs the user in. Sessions expire after 12 hours and share
+the account's daily limit. Signing out revokes the current session. The
+session cookie uses `Secure`, `HttpOnly` and `SameSite=Strict`. AOD stores
+usernames, salted scrypt password hashes, session digests, attempt counters
+and usage. It collects no email and offers no self-service password reset.
+
+By default AOD creates `accounts.sqlite3` under
+`~/.local/state/aod/<host[:port]>/` on Linux and macOS or
+`%LOCALAPPDATA%/AOD/site-<host>[_<port>]/` on Windows. Keep the directory
+private and persistent. Protect the database and backups during upgrades.
+
+</details>
 
 ### Host behind HTTPS
 
-For [Windows IIS](iis.md), use the packaged proxy template and a dedicated
-account directory on local NTFS. Let AOD create the directory.
+Use a dedicated unprivileged account and a TLS reverse proxy on the same
+host. Keep the [Python server](https://docs.python.org/3/library/http.server.html)
+on loopback. Never expose local mode or serve app files directly. Start
+the public profile with an explicit origin check, for example on Linux.
 
-Run AOD as a dedicated unprivileged user with a private configuration
-and a persistent, owner-only account directory. Keep the app bound to
-`127.0.0.1`. Put a TLS reverse proxy on the same host in front of it.
-Never expose the local profile, serve the repository as static files,
-or publish the Python listener directly. Python documents the
-[limitations of its built-in HTTP server](https://docs.python.org/3/library/http.server.html).
+```sh
+sh run.sh --config /etc/aod/public.json --require-public-origin https://aod.example.org
+```
 
-For a site where [Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
-receives connections directly, a minimal Caddyfile looks like this.
+Preserve Host and Origin. Replace incoming `X-Real-IP` with the trusted
+client address for login and registration limits. Keep credentials,
+cookies and request bodies out of logs. Set proxy traffic limits and
+provider budgets. Bots can answer a static registration question.
+
+<details>
+<summary>Example for Caddy receiving browser connections directly</summary>
+
+Use this [reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
+with the default backend port and your own hostname.
 
 ```caddyfile
 aod.example.org {
@@ -167,21 +165,4 @@ aod.example.org {
 }
 ```
 
-Preserve the browser's Host and Origin headers. Replace any incoming
-`X-Real-IP` with the trusted client address. AOD limits sign-in and
-registration attempts by address and username. Disable logging of
-request bodies and credentials. Configure connection and request-rate
-limits at the proxy, and spend limits with each provider. A static
-question deters some automated signups but a bot can answer it.
-
-The database contains usernames, salted [scrypt password hashes](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#scrypt),
-session digests, throttle counters and daily usage. Protect the database
-and its backups. The browser receives an opaque [session cookie](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
-with `Secure`, `HttpOnly` and `SameSite=Strict`. There is no email
-collection or self-service password reset.
-
-Before opening the site, check that a private browser window can browse,
-edit, answer and inspect previews as a guest. Register a test account,
-sign out, and verify the send action is unavailable. The automated
-[account browser test](https://github.com/AnonymousAlloyLab/AOD/blob/main/tests/account-browser.cjs) exercises both
-profiles with a simulated HTTPS proxy and offline provider.
+</details>
