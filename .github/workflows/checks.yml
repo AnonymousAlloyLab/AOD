@@ -9,6 +9,28 @@ permissions:
   contents: read
 
 jobs:
+  authentication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean and replay authentication proofs
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst -o "$archive"
+          echo "dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  $archive" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$archive" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          python3 -I -B proof/check.py --bin "$RUNNER_TEMP/lean/bin"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: authentication-proof
+          path: .cache/auth/verification.json
+          retention-days: 14
+
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

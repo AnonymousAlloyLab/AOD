@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-23T02:14:54+00:00",
+  "submission": 6,
+  "runs": [
+    {
+      "mode": "local",
+      "preview": 200,
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "attempted": true,
+          "providerHttp": 200,
+          "http": 200,
+          "elapsedMs": 4989,
+          "validated": true,
+          "links": 3,
+          "replySha256": "eeb004392a44402fc2e6a19d121c78d8a5f11960e151a50112a22c0a3f3d3744"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "attempted": true,
+          "providerHttp": 200,
+          "http": 200,
+          "elapsedMs": 2749,
+          "validated": true,
+          "links": 4,
+          "replySha256": "223cd96342d7aecc81134c7aebf9493769b8fab2d30042ddfd2d33e710a27eec"
+        }
+      ]
+    },
+    {
+      "mode": "public",
+      "preview": 200,
+      "calls": [
+        {
+          "provider": "openai",
+          "model": "gpt-6.2-sol",
+          "attempted": true,
+          "providerHttp": 200,
+          "http": 200,
+          "elapsedMs": 3706,
+          "validated": true,
+          "links": 3,
+          "replySha256": "9a180b099cbc568fe0ce0c5fc37b2ec87a1b2c6ac49b3f12e434c72466208782"
+        },
+        {
+          "provider": "gemini",
+          "model": "gemini-helium",
+          "attempted": true,
+          "providerHttp": 200,
+          "http": 200,
+          "elapsedMs": 2743,
+          "validated": true,
+          "links": 4,
+          "replySha256": "ec34fb917dfb4528354b86d07ca5c651b7082bc788d213004692d1d394b3d6fe"
+        }
+      ],
+      "guest": 401,
+      "wrongAnswer": 400,
+      "registered": 200,
+      "logout": 200,
+      "signedOut": 401,
+      "login": 200,
+      "quota": 429
+    }
+  ],
+  "configsUnchanged": true,
+  "unexpectedSend": false
+}

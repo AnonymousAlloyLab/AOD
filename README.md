@@ -372,6 +372,12 @@ not determine the labels or guide question selection.
 
 ## Verification
 
+The [authentication proof](proof/README.md) covers public AI requests, session
+expiry, logout, daily limits and registration-free local use. Run
+`python3 -I -B proof/check.py` with the pinned Lean toolchain to replay it
+offline. The [live API results](results/ai-access/live.json) come from a
+separate opt-in test with temporary settings. CI never uses provider keys.
+
 Run the following from the repository root. In a separate terminal start
 `./run.sh --config aod.config.example.json` for the smoke and browser tests.
 The blank keys exercise local key entry independently of your private config.

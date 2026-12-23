@@ -9,6 +9,7 @@ from engine import ROOT,Catalog
 from validate import _FIELD_MULT
 from explanation_data import build_evidence
 from accounts import Accounts, AccountError, SESSION_SECONDS
+from auth_policy import permit
 from ai_config import load_config
 from explanations import explain_model, instructions, ExplanationError
 
@@ -125,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
         token=self.session_token() if accounts else None
         # Guests can inspect the complete preview and use every non-provider API.
         username=accounts.user(token) if token else None
-        if generate and accounts and not username:
+        if not permit(bool(config.origin),generate,username is not None):
             raise AccountError('Sign in to request an AI explanation.',401)
         expected={'id','kind','instance'} | ({'model'} if generate else set())
         if obj.keys()!=expected or type(obj['id']) is not int:
@@ -146,8 +147,11 @@ class Handler(BaseHTTPRequestHandler):
             raise ExplanationError('Select one of the listed models.',400)
         model=config.models[choice]
         key=model.credential(self.headers.get('X-AOD-Key'))
-        if accounts:
-            accounts.claim(token)
+        # Session status may change while we validate the example. Only a
+        # fresh, committed reservation can authorize a public provider call.
+        owner=accounts.claim(token) if accounts else None
+        if not permit(bool(config.origin),generate,owner is not None):
+            raise AccountError('Sign in to request an AI explanation.',401)
         return self.send(explain_model(evidence,choice,key,protocol=model.protocol,
                                        upstream=model.upstream,base_url=model.base_url))
 

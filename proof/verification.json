@@ -1,0 +1,613 @@
+{
+  "artifacts": {
+    "AuthPolicy": "52120bfe2b5d4ae5acc4b7056e7d635048d9a8a1199cb877ecf54b3895ee5bc5",
+    "AuthTrace": "668a07474d3a383003757e25fcbaf26e4c79b4e5c02fb342ddf04aa2f050c79a",
+    "Enforcement": "984ca31f28b389bf85d0bcbac15dbb6e4900c2f663e0c1871c01783567702850",
+    "Quota": "729a8f0c58b84a3fe330fc00ef73489015446dd51ac9b9e3f120130e732b7a8a"
+  },
+  "blocking_reasons": [],
+  "build_policy": {
+    "determinism": "Exact theorem inventory and axiom sets, generated policy, use sites, claim and provenance records and .olean digests. Exclude time, environment metadata and replay log ordering.",
+    "required_clean_builds": 2
+  },
+  "builds": {
+    "clean-A": {
+      "digest": "05a33a619a2ed48f4bd1881d9cedd9aadc57a5a38810a334f1210001c7ceca9f",
+      "status": "PASS"
+    },
+    "clean-B": {
+      "digest": "05a33a619a2ed48f4bd1881d9cedd9aadc57a5a38810a334f1210001c7ceca9f",
+      "status": "PASS"
+    },
+    "verifier": {
+      "digest": "05a33a619a2ed48f4bd1881d9cedd9aadc57a5a38810a334f1210001c7ceca9f",
+      "status": "PASS"
+    }
+  },
+  "claims": {
+    "blocked": 0,
+    "passed": 31,
+    "total": 31,
+    "unresolved": 0
+  },
+  "closure_boundary": {
+    "excluded_surface": [
+      "End-to-end semantic verification of Python, database, SQL, concurrency, session transport, proxies or client code",
+      "Randomness, cryptographic security, resistance to guessing, stolen credentials, bot detection or rate limiter correctness",
+      "Production deployment, provider behavior, availability, future revisions and cancellation after a committed reservation"
+    ],
+    "interpretation": "Only the frozen finite claims under the declared trusted computing base.",
+    "trusted_surface": [
+      "lean",
+      "translator",
+      "verifier",
+      "platform",
+      "credentials",
+      "storage"
+    ],
+    "verified_surface": [
+      "Policy translation and structural call sites",
+      "Public generation at reservation",
+      "Credentials and registration history",
+      "Revocation and expiry",
+      "No login condition on local use or previews",
+      "Quota across sessions",
+      "Individual decisions",
+      "Concrete witnesses"
+    ]
+  },
+  "closure_id": "aod-auth-1",
+  "correspondence": {
+    "ambiguous_objects": 0,
+    "mapped_objects": 7,
+    "required_objects": 7,
+    "unmapped_objects": 0
+  },
+  "decision": {
+    "manual_override_allowed": false,
+    "valid_states": [
+      "VERIFIED",
+      "BLOCKED",
+      "INFRASTRUCTURE_FAILURE"
+    ]
+  },
+  "dependencies": {
+    "trusted": {
+      "credentials": "Trusted answer and credential comparisons, canonical identifiers, fresh session tokens never reused, correct mapping from cookies to stored identities.",
+      "lean": "Official Lean 4.37.1 Linux x86_64 toolchain and Init. Allowed kernel axioms are propext and Quot.sound.",
+      "platform": "Operating system, CPU and filesystem execution of the pinned tools.",
+      "storage": "Correct SQLite lookups and serialized committed mutations on a consistent store with a nondecreasing nonnegative clock. Failed transactions do not issue sessions or authorizations.",
+      "translator": "CPython 3.10+ parser and restricted expression translator in extract.py. Bool operators have Bool operands. Nonnegative Python integers use Lean Nat semantics.",
+      "verifier": "check.py, Python standard library and SHA-256 integrity binding."
+    },
+    "undeclared": [],
+    "verified": [
+      "AOD.sessionLifetime",
+      "AOD.acceptedExactly",
+      "AOD.accountOrigin",
+      "AOD.sessionOrigin",
+      "AOD.publicPermitOrigin",
+      "AOD.publicPermitIff",
+      "AOD.logoutFinal",
+      "AOD.expiryFinal",
+      "AOD.previewOpen",
+      "AOD.localOpen",
+      "AOD.permitWitness",
+      "AOD.denialWitness",
+      "AOD.Quota.grants_iff",
+      "AOD.Quota.denial_preserves",
+      "AOD.Quota.first_grant_resets",
+      "AOD.Quota.grant_increments",
+      "AOD.Quota.reservations",
+      "AOD.Quota.day_bound",
+      "AOD.Quota.no_session_bypass",
+      "AOD.Quota.accepted_live",
+      "AOD.Quota.two_sessions_witness",
+      "AOD.registrationRule",
+      "AOD.loginRule",
+      "AOD.sessionRule",
+      "AOD.quotaRule",
+      "AOD.usageRule",
+      "AOD.accessRule",
+      "AOD.publicSendIff",
+      "AOD.sendWitness",
+      "python.guards",
+      "python.sites"
+    ]
+  },
+  "determinism": "PASS",
+  "environment": {
+    "architecture": "x86_64",
+    "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "os": "Linux",
+    "python": "3.10.11"
+  },
+  "evidence": {
+    "AOD.Quota.accepted_live": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.day_bound": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.denial_preserves": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.first_grant_resets": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.grant_increments": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.grants_iff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.no_session_bypass": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.reservations": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.Quota.two_sessions_witness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Quota"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.acceptedExactly": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.accessRule": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.accountOrigin": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.denialWitness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.expiryFinal": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.localOpen": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.loginRule": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.logoutFinal": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.permitWitness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.previewOpen": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.publicPermitIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.publicPermitOrigin": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.publicSendIff": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.quotaRule": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.registrationRule": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.sendWitness": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.sessionLifetime": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.sessionOrigin": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "module": "AuthTrace"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.sessionRule": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [
+          "propext"
+        ],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "AOD.usageRule": {
+      "exit_code": 0,
+      "raw_result": {
+        "axioms": [],
+        "module": "Enforcement"
+      },
+      "status": "PASS",
+      "verifier": "V-LEAN"
+    },
+    "python.guards": {
+      "exit_code": 0,
+      "raw_result": {
+        "SESSION_SECONDS": {
+          "definition": "AOD.lifetime",
+          "line": 7,
+          "source": "auth_policy.py",
+          "theorem": "AOD.sessionLifetime"
+        },
+        "can_login": {
+          "definition": "AOD.canLogin",
+          "line": 14,
+          "source": "auth_policy.py",
+          "theorem": "AOD.loginRule"
+        },
+        "can_register": {
+          "definition": "AOD.canRegister",
+          "line": 10,
+          "source": "auth_policy.py",
+          "theorem": "AOD.registrationRule"
+        },
+        "live": {
+          "definition": "AOD.live",
+          "line": 18,
+          "source": "auth_policy.py",
+          "theorem": "AOD.sessionRule"
+        },
+        "next_use": {
+          "definition": "AOD.nextUse",
+          "line": 26,
+          "source": "auth_policy.py",
+          "theorem": "AOD.usageRule"
+        },
+        "permit": {
+          "definition": "AOD.permit",
+          "line": 30,
+          "source": "auth_policy.py",
+          "theorem": "AOD.accessRule"
+        },
+        "quota_ok": {
+          "definition": "AOD.quotaOK",
+          "line": 22,
+          "source": "auth_policy.py",
+          "theorem": "AOD.quotaRule"
+        }
+      },
+      "status": "PASS",
+      "verifier": "V-AST"
+    },
+    "python.sites": {
+      "exit_code": 0,
+      "raw_result": {
+        "Accounts._issue": [
+          {
+            "guard": "SESSION_SECONDS",
+            "line": 121
+          }
+        ],
+        "Accounts._lookup": [
+          {
+            "guard": "live",
+            "line": 159
+          }
+        ],
+        "Accounts.claim": [
+          {
+            "guard": "quota_ok",
+            "line": 181
+          },
+          {
+            "guard": "next_use",
+            "line": 184
+          }
+        ],
+        "Accounts.login": [
+          {
+            "guard": "can_login",
+            "line": 146
+          }
+        ],
+        "Accounts.register": [
+          {
+            "guard": "can_register",
+            "line": 135
+          }
+        ],
+        "Handler.explanation": [
+          {
+            "guard": "permit",
+            "line": 129
+          },
+          {
+            "guard": "permit",
+            "line": 153
+          }
+        ]
+      },
+      "status": "PASS",
+      "verifier": "V-AST"
+    }
+  },
+  "infrastructure_errors": [],
+  "input_root_hash": "7cc55b3f39f36f84d9bf21a825218b91ea397a3d16c9db097056976ddd769cfe",
+  "policy": "namespace AOD\ndef lifetime : Nat := 43200\ndef canRegister (answer_ok : Bool) (fresh_name : Bool) : Bool := (answer_ok && fresh_name)\ndef canLogin (known : Bool) (password_ok : Bool) : Bool := (known && password_ok)\ndef live (found : Bool) (now : Nat) (expires : Nat) : Bool := (found && (decide (now < expires)))\ndef quotaOK (same_day : Bool) (used : Nat) (limit : Nat) : Bool := ((!same_day) || (decide (used < limit)))\ndef nextUse (same_day : Bool) (used : Nat) : Nat := (if same_day then (used + 1) else 1)\ndef permit (public_mode : Bool) (generate : Bool) (claimed : Bool) : Bool := ((!generate) || (!public_mode) || claimed)\nend AOD\n",
+  "provenance": {
+    "Concrete witnesses": [
+      "AOD.permitWitness",
+      "AOD.denialWitness",
+      "AOD.Quota.two_sessions_witness",
+      "AOD.sendWitness"
+    ],
+    "Credentials and registration history": [
+      "AOD.acceptedExactly",
+      "AOD.accountOrigin",
+      "AOD.sessionOrigin",
+      "AOD.publicPermitOrigin"
+    ],
+    "Individual decisions": [
+      "AOD.registrationRule",
+      "AOD.loginRule",
+      "AOD.sessionRule",
+      "AOD.quotaRule",
+      "AOD.usageRule",
+      "AOD.accessRule"
+    ],
+    "No login condition on local use or previews": [
+      "AOD.localOpen",
+      "AOD.previewOpen"
+    ],
+    "Policy translation and structural call sites": [
+      "python.guards",
+      "python.sites"
+    ],
+    "Public generation at reservation": [
+      "AOD.publicSendIff",
+      "AOD.publicPermitIff",
+      "AOD.sessionLifetime"
+    ],
+    "Quota across sessions": [
+      "AOD.Quota.grants_iff",
+      "AOD.Quota.denial_preserves",
+      "AOD.Quota.first_grant_resets",
+      "AOD.Quota.grant_increments",
+      "AOD.Quota.reservations",
+      "AOD.Quota.day_bound",
+      "AOD.Quota.no_session_bypass",
+      "AOD.Quota.accepted_live"
+    ],
+    "Revocation and expiry": [
+      "AOD.logoutFinal",
+      "AOD.expiryFinal"
+    ]
+  },
+  "provenance_counts": {
+    "fully_bound": 8,
+    "orphan_claims": 0,
+    "public_claims": 8
+  },
+  "replay": [
+    "AuthPolicy",
+    "AuthTrace",
+    "Enforcement",
+    "Quota"
+  ],
+  "schema_version": "1.0",
+  "status": "VERIFIED",
+  "timestamp": "2026-12-23T02:21:19+00:00",
+  "verifier_hashes": {
+    "V-AST": "b7d7fd051b674f55f204dd10208efaf6d264073bef9ec55e2b4be6efc413e555",
+    "V-LEAN": "a6a1a02af5a9fd106f6805e3fd38b9f6fe819335f0f4e80c98549f2019b292b4"
+  },
+  "witnesses": {
+    "invalid": 0,
+    "required": 4,
+    "valid": 4
+  }
+}

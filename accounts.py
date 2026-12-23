@@ -9,8 +9,8 @@ import sqlite3
 import threading
 import time
 
+from auth_policy import SESSION_SECONDS, can_register, can_login, live, quota_ok, next_use
 
-SESSION_SECONDS = 12 * 3600
 _HASH_SLOTS = threading.BoundedSemaphore(2)
 _BAD_LOGIN = 'Check your username and password.'
 
@@ -124,14 +124,15 @@ class Accounts:
     def register(self, username, password, answer, ip):
         """Verify the configured question, create an account and sign it in."""
         name, password = self._credentials(username, password, ip, registering=True)
-        if not isinstance(answer, str) or answer.strip().casefold() not in self._answers:
+        answer_ok = isinstance(answer, str) and answer.strip().casefold() in self._answers
+        if not answer_ok:  # Reject cheaply before hashing or touching the users table.
             raise AccountError('Check your answer to the registration question.', 400)
         salt = secrets.token_bytes(16)
         digest = _password_hash(password, salt)
         with self._db(write=True) as db:
             created = db.execute('INSERT INTO users(name,salt,password_hash) VALUES (?,?,?) '
                                  'ON CONFLICT(name) DO NOTHING', (name, salt, digest))
-            if not created.rowcount:
+            if not can_register(answer_ok, created.rowcount == 1):
                 raise AccountError('That username is unavailable. Choose another or sign in.', 409)
             return self._issue(db, name)
 
@@ -141,7 +142,8 @@ class Accounts:
         with self._db() as db:
             row = db.execute('SELECT salt,password_hash FROM users WHERE name=?', (name,)).fetchone()
         salt, expected = row or (bytes(16), bytes(32))
-        if not secrets.compare_digest(_password_hash(password, salt), expected) or not row:
+        password_ok = secrets.compare_digest(_password_hash(password, salt), expected)
+        if not can_login(row is not None, password_ok):
             raise AccountError(_BAD_LOGIN, 401)
         with self._db(write=True) as db:
             return self._issue(db, name)
@@ -152,9 +154,11 @@ class Accounts:
             db.execute('DELETE FROM sessions WHERE digest=?', (_session_hash(token),))
 
     def _lookup(self, db, token, now):
-        row = db.execute('SELECT name FROM sessions WHERE digest=? AND expires>?',
-                         (_session_hash(token), now)).fetchone()
-        return row[0] if row else None
+        row = db.execute('SELECT name,expires FROM sessions WHERE digest=?',
+                         (_session_hash(token),)).fetchone()
+        if live(row is not None, now, row[1] if row else 0):
+            return row[0]
+        return None
 
     def user(self, token):
         """Return the signed-in name or None without consuming an AI request."""
@@ -169,10 +173,13 @@ class Accounts:
             if not name:
                 raise AccountError('Sign in to request an AI explanation.', 401)
             day = now // 86400
-            changed = db.execute("""
-                UPDATE users SET day=?, used=CASE WHEN day=? THEN used+1 ELSE 1 END
-                WHERE name=? AND (day!=? OR used<?)
-            """, (day, day, name, day, self.daily_limit))
-            if not changed.rowcount:
+            # BEGIN IMMEDIATE serializes the read, decision and write across sessions.
+            row = db.execute('SELECT day,used FROM users WHERE name=?', (name,)).fetchone()
+            if not row:
+                raise AccountError('Sign in to request an AI explanation.', 401)
+            same_day, used = row[0] == day, row[1]
+            if not quota_ok(same_day, used, self.daily_limit):
                 raise AccountError('Daily AI limit reached. Try again after midnight UTC.', 429)
+            db.execute('UPDATE users SET day=?, used=? WHERE name=?',
+                       (day, next_use(same_day, used), name))
             return name

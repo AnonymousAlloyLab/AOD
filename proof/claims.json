@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "closure_id": "aod-auth-1",
+  "domain": "Nonnegative integer clocks and counts, boolean guards, positive fixed daily limit, one account row per quota trace. Histories start at an empty store.",
+  "required_clean_builds": 2,
+  "determinism": "Exact theorem inventory and axiom sets, generated policy, use sites, claim and provenance records and .olean digests. Exclude time, environment metadata and replay log ordering.",
+  "pass": {
+    "V-LEAN": "All listed declarations compile warning-free, kernel replay succeeds, and each named theorem depends only on the allowed axioms. Witness theorems must have no axioms.",
+    "V-AST": "Each policy definition has exactly one generated counterpart and a checked specification theorem. Production calls and denial branches satisfy the structural checks in extract.py."
+  },
+  "block": "Any missing, changed, unknown, ambiguous, warning-bearing or failed required evidence blocks. A missing tool or host failure is an infrastructure failure.",
+  "trusted": {
+    "lean": "Official Lean 4.37.1 Linux x86_64 toolchain and Init. Allowed kernel axioms are propext and Quot.sound.",
+    "translator": "CPython 3.10+ parser and restricted expression translator in extract.py. Bool operators have Bool operands. Nonnegative Python integers use Lean Nat semantics.",
+    "verifier": "check.py, Python standard library and SHA-256 integrity binding.",
+    "platform": "Operating system, CPU and filesystem execution of the pinned tools.",
+    "credentials": "Trusted answer and credential comparisons, canonical identifiers, fresh session tokens never reused, correct mapping from cookies to stored identities.",
+    "storage": "Correct SQLite lookups and serialized committed mutations on a consistent store with a nondecreasing nonnegative clock. Failed transactions do not issue sessions or authorizations."
+  },
+  "excluded": [
+    "End-to-end semantic verification of Python, database, SQL, concurrency, session transport, proxies or client code",
+    "Randomness, cryptographic security, resistance to guessing, stolen credentials, bot detection or rate limiter correctness",
+    "Production deployment, provider behavior, availability, future revisions and cancellation after a committed reservation"
+  ],
+  "verifiers": {
+    "V-AST": {"sources":["proof/check.py","proof/extract.py"]},
+    "V-LEAN": {
+      "sources":["proof/check.py","proof/extract.py","proof/lean-toolchain"],
+      "binaries": {
+        "lean":"d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "leanchecker":"437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0"
+      }
+    }
+  },
+  "allowed_axioms": ["propext","Quot.sound"],
+  "proofs": {
+    "AuthTrace": [
+      "AOD.sessionLifetime", "AOD.acceptedExactly", "AOD.accountOrigin", "AOD.sessionOrigin",
+      "AOD.publicPermitOrigin", "AOD.publicPermitIff", "AOD.logoutFinal", "AOD.expiryFinal",
+      "AOD.previewOpen", "AOD.localOpen", "AOD.permitWitness", "AOD.denialWitness"
+    ],
+    "Quota": [
+      "AOD.Quota.grants_iff", "AOD.Quota.denial_preserves", "AOD.Quota.first_grant_resets",
+      "AOD.Quota.grant_increments", "AOD.Quota.reservations", "AOD.Quota.day_bound",
+      "AOD.Quota.no_session_bypass", "AOD.Quota.accepted_live", "AOD.Quota.two_sessions_witness"
+    ],
+    "Enforcement": [
+      "AOD.registrationRule", "AOD.loginRule", "AOD.sessionRule", "AOD.quotaRule",
+      "AOD.usageRule", "AOD.accessRule", "AOD.publicSendIff", "AOD.sendWitness"
+    ]
+  },
+  "witnesses": ["AOD.permitWitness","AOD.denialWitness","AOD.Quota.two_sessions_witness","AOD.sendWitness"],
+  "public_claims": {
+    "Policy translation and structural call sites": ["python.guards","python.sites"],
+    "Public generation at reservation": ["AOD.publicSendIff", "AOD.publicPermitIff", "AOD.sessionLifetime"],
+    "Credentials and registration history": ["AOD.acceptedExactly","AOD.accountOrigin","AOD.sessionOrigin","AOD.publicPermitOrigin"],
+    "Revocation and expiry": ["AOD.logoutFinal","AOD.expiryFinal"],
+    "No login condition on local use or previews": ["AOD.localOpen","AOD.previewOpen"],
+    "Quota across sessions": ["AOD.Quota.grants_iff","AOD.Quota.denial_preserves","AOD.Quota.first_grant_resets","AOD.Quota.grant_increments","AOD.Quota.reservations","AOD.Quota.day_bound","AOD.Quota.no_session_bypass","AOD.Quota.accepted_live"],
+    "Individual decisions": ["AOD.registrationRule","AOD.loginRule","AOD.sessionRule","AOD.quotaRule","AOD.usageRule","AOD.accessRule"],
+    "Concrete witnesses": ["AOD.permitWitness","AOD.denialWitness","AOD.Quota.two_sessions_witness","AOD.sendWitness"]
+  }
+}
