@@ -8,6 +8,11 @@ node_modules/
 .env
 .env.*
 *.key
+*.p8
+*.p12
+*.pfx
+*.keychain
+*.keychain-db
 api_keys_for_aod/
 /aod.config.json*
 /aod.config.*.json

@@ -43,6 +43,8 @@ check the host, Python and Java architectures. The Windows job provisions
 a temporary IIS site with ARR and HTTPS, with all AI providers disabled.
 To repeat one Mac check, select **Run workflow** and choose the image.
 
+For Finder apps and disk images, see [Rehearse a Mac release](macos-release.md).
+
 ## Source checks
 
 ```sh

@@ -1,0 +1,114 @@
+name: Mac disk images
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Rehearsal uses no Apple credentials and discards test images
+        type: choice
+        required: true
+        default: rehearse
+        options:
+          - rehearse
+          - notarize-and-draft
+      arm_runner:
+        description: Apple silicon runner
+        type: choice
+        default: macos-15
+        options:
+          - macos-15
+          - macos-26
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    strategy:
+      fail-fast: false
+      matrix: &platforms
+        include:
+          - arch: x64
+            runner: macos-15-intel
+          - arch: arm64
+            runner: ${{ inputs.arm_runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - &python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - &download
+        name: Fetch the pinned v1.1.0 Mac package
+        run: |
+          sw_vers
+          uname -m
+          curl -fsSL --retry 3 "https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-macos-${{ matrix.arch }}.tar.gz" -o "$RUNNER_TEMP/base.tar.gz"
+      - name: Check release guards, build and test the read-only DMG
+        run: |
+          python3 -B -m unittest discover -s tests -p test_macos_release.py -v
+          python3 -B -m deploy.macos.build "$RUNNER_TEMP/base.tar.gz" --arch ${{ matrix.arch }}
+          test ! -e dist/notarized
+
+  notarize:
+    if: inputs.mode == 'notarize-and-draft' && github.ref == 'refs/heads/main'
+    needs: rehearse
+    environment: macos-release
+    strategy:
+      fail-fast: false
+      matrix: *platforms
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - *checkout
+      - *python
+      - *download
+      - name: Sign with Developer ID, notarize, staple and check Gatekeeper
+        env:
+          MACOS_CERTIFICATE_P12_BASE64: ${{ secrets.MACOS_CERTIFICATE_P12_BASE64 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: python3 -B -m deploy.macos.build "$RUNNER_TEMP/base.tar.gz" --arch ${{ matrix.arch }} --distribution
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: notarized-${{ matrix.arch }}
+          path: dist/notarized/AOD-macos-${{ matrix.arch }}.dmg*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  draft:
+    needs: notarize
+    if: inputs.mode == 'notarize-and-draft' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: notarized-*
+          merge-multiple: true
+          path: release
+      - name: Create an unpublished draft for review
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for arch in arm64 x64; do
+            image="AOD-macos-$arch.dmg"
+            test -s "$image"
+            test "$(sha256sum "$image")" = "$(cat "$image.sha256")"
+          done
+          sha256sum *.dmg > SHA256SUMS
+          sha512sum *.dmg > SHA512SUMS
+          gh release create v1.1.1 --draft --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "AOD 1.1.1 for macOS" \
+            --notes "Choose arm64 for Apple silicon or x64 for Intel. Open the disk image and drag AOD to Applications. See [v1.1.0](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.1.0) for Windows, Linux and runtime sources." \
+            AOD-macos-{arm64,x64}.dmg{,.sha256} SHA256SUMS SHA512SUMS
