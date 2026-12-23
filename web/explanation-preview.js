@@ -1,4 +1,5 @@
 import {matchingMentions} from './explanation-links.js';
+import {holdPreview} from './touch-preview.js';
 
 // Test the label, not the bounding box of a long routed arrow. Hit
 // testing also accounts for scrolled canvases, sticky bars and dialogs.
@@ -46,7 +47,7 @@ function mentionTip(tip,button,count){
     after.length>110?after.slice(0,106)+'…':after);
 }
 
-function showTip(event,render){
+function showTip(event,render,group){
   const tip=part('div','','explainPreviewTip');
   tip.setAttribute('aria-hidden','true');
   render(tip);
@@ -60,7 +61,16 @@ function showTip(event,render){
   const right=(box?.right ?? x)+14, left=(box?.left ?? x)-width-14;
   // Put excerpts beside the arrow when possible so both ends stay visible.
   let tx=x-width/2, ty=(box?.bottom ?? y)+12;
-  if(event.target instanceof SVGElement && (right<=limit || left>=10)){
+  if(event.pointerType==='touch'){
+    // Leave room for the fingertip. On a small tree, keep both endpoints
+    // in view by placing the excerpt just outside the canvas.
+    const above=Math.min(box?.top ?? y,y-32)-height-12;
+    const below=Math.max(box?.bottom ?? y,y+32)+12;
+    const canvas=group?.closest('.ie-canvas').getBoundingClientRect();
+    if(canvas && y-canvas.top<180 && canvas.top>=height+20)ty=Math.min(above,canvas.top-height-10);
+    else if(canvas && canvas.bottom-y<180 && canvas.bottom+height+20<=innerHeight)ty=Math.max(below,canvas.bottom+10);
+    else ty=above>=8 ? above : below;
+  }else if(event.target instanceof SVGElement && (right<=limit || left>=10)){
     tx=right<=limit ? right : left;
     ty=y-height/2;
   }else if(ty+height>innerHeight-8){
@@ -87,7 +97,8 @@ export function explanationPreview(card,targets,evidence,diagram){
       // Keep the browser's built-in arrow title from covering the excerpt.
       title=edge?.querySelector('title');
       title?.remove();
-      timer=setTimeout(()=>{
+      if(event.pointerType==='touch')tip=showTip(event,render,edge);
+      else timer=setTimeout(()=>{
         if(event.target.isConnected)tip=showTip(event,render);
       },180);
     }
@@ -108,12 +119,18 @@ export function explanationPreview(card,targets,evidence,diagram){
   }
 
   function bind(note){
-    note.onpointerover=event=>{
-      const button=event.target.closest('button[data-target]');
-      if(!button || event.pointerType==='touch' || event.buttons)return;
+    function enter(event,button){
       clear();
       const ref=targets[button.dataset.target];
       preview(event,[button],diagram.preview(ref),tip=>diagramTip(tip,ref,evidence));
+    }
+    note.onpointerover=event=>{
+      const button=event.target.closest('button[data-target]');
+      if(button && event.pointerType!=='touch' && !event.buttons)enter(event,button);
+    };
+    note.onpointerdown=event=>{
+      const button=event.target.closest('button[data-target]');
+      if(button)holdPreview(event,button,()=>enter(event,button),clear);
     };
     note.onpointerout=note.onpointercancel=clear;
   }

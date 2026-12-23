@@ -694,8 +694,9 @@ export function diagram(schema,frame,state,actions,wide,{scene,diff,camera,refre
   }
   const bind = actions && diagramEditor({figure, canvas, schema, frame, state, actions, html, links});
   if (diff && !actions) {
-    const gesture=matchMedia("(hover: hover)").matches ? "Hover or select" : "Tap";
-    const linked=html("div","linked",gesture+" to compare · Drag to pan");
+    const gesture=matchMedia("(any-pointer: coarse)").matches ?
+      "Hold to preview · Tap to compare · Drag to pan" : "Hover or select to compare · Drag to pan";
+    const linked=html("div","linked",gesture);
     canvas.before(linked);
   }
   if (links && diff) {

@@ -1,3 +1,5 @@
+import {holdPreview} from "./touch-preview.js";
+
 // One camera per comparison (or per standalone question). Store the center
 // in SVG coordinates so the same point survives a resize or a wider dialog.
 export function diagramView() {
@@ -661,18 +663,23 @@ export function diagramHighlights(camera,refocus,selection,hover) {
         const id = identity(item);
         if (!groups.has(id.key)) groups.set(id.key,[]);
         groups.get(id.key).push({element,overlay,fields:id.fields,side,name,rows:item.rows});
+        function enter(event) {
+          hover({side,atom:item.atom,rows:item.rows,element,event});
+          mark("hover",id);
+        }
         function leave() {
           hover(null);
           mark("hover",null);
         }
         for (const target of hit ? [element,hit] : [element]) {
           target.onpointerenter = e=>{
-            if (e.pointerType==="touch" || e.buttons) return;
-            hover({side,atom:item.atom,rows:item.rows,element,event:e});
-            mark("hover",id);
+            if (e.pointerType!=="touch" && !e.buttons) enter(e);
           };
           target.onpointerleave=target.onpointercancel=leave;
-          target.addEventListener("pointerdown",leave);
+          target.addEventListener("pointerdown",event=>{
+            leave();
+            holdPreview(event,target,enter,leave);
+          });
         }
         element.addEventListener("focus",()=>{
           if (element.matches(":focus-visible")) mark("focus",id);

@@ -212,9 +212,9 @@ function render(data,choice,links=[]){
       card.append(arrows);
     }
   }
-  const help=matchMedia('(any-hover: hover)').matches ?
-    'Hover over an underlined phrase, object or arrow to preview the match. Select it to jump between the explanation and diagram.' :
-    'Tap an underlined phrase to find it in the diagram. Tap an object or arrow to find its mentions here.';
+  const help=matchMedia('(any-pointer: coarse)').matches ?
+    'Touch and hold an underlined phrase, object or arrow to preview the match. Lift to dismiss or tap to jump.' :
+    'Hover over an underlined phrase, object or arrow to preview the match. Select it to jump between the explanation and diagram.';
   card.append(element('p',(targets.length ? help : 'Check the details against the diagram.')+' AI can make mistakes.','small'));
   let release,clearMatches;
   card.onclick=event=>{

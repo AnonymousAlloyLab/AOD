@@ -26,6 +26,9 @@
   text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere;
 }
 .explainNote button.explainAtom { font:600 .92em/1.6 var(--mono); }
+.explainNote button[data-target] {
+  -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+}
 .explainNote button.explainEdge { background:#eeeaff; color:#4c36a2; }
 .explainNote button.is-mentioned {
   background:#fff0b6; color:#583d03; box-shadow:0 0 0 2px #dbad3d;

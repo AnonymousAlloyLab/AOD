@@ -44,7 +44,17 @@ If the diagram is out of view or a filter hides the object, hovering
 over the text shows the object's sets or the connection's details.
 Moving away clears the preview. Hovering leaves your selection, scroll
 position, zoom, filters and frame in place. It makes no model request.
-On touch screens, tap to jump directly to the match.
+
+**On a touch screen**, hold an underlined phrase, object, arrow or arrow
+label still for about half a second. Keep your finger down to see the
+match. Lift to dismiss it. Your selection stays in place, even in the
+editable tree. A quick tap still jumps to the match.
+
+In this question, holding **Teaches** shows the matching sentence
+without scrolling back to the explanation. To scroll or draw an arrow,
+start moving your finger before the preview appears.
+
+![The teaching arrow and both endpoints stay visible below the matching sentence on a phone](screenshots/touch-preview.png)
 
 ## Find an object or arrow
 

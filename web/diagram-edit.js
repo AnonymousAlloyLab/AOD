@@ -1,3 +1,5 @@
+import {dragDistance} from "./touch-preview.js";
+
 // The SVG is a projection. Only the editor mutates the underlying snapshot.
 function button(cls, text, action, label = text) {
   const b = document.createElement("button");
@@ -273,10 +275,16 @@ export function diagramEditor({figure, canvas, schema, frame, state, actions, ht
     const from = node.dataset.atom;
     let line;
     node.setPointerCapture(pointerId);
+    // Some browsers still pan when the touch starts on text inside the
+    // SVG group. Only claim movement once an edge is being drawn.
+    const drawing = e => {
+      if (line && e.touches.length===1 && e.cancelable) e.preventDefault();
+    };
+    if (event.pointerType==="touch") node.addEventListener("touchmove",drawing,{passive:false});
     node.onpointermove = e => {
       if (e.pointerId !== pointerId) return;
       if (!line) {
-        if (Math.hypot(e.clientX-clientX,e.clientY-clientY) < 6) return;
+        if (Math.hypot(e.clientX-clientX,e.clientY-clientY) < dragDistance) return;
         line = document.createElementNS(chart.namespaceURI,"line");
         const box = node.getBBox();
         line.setAttribute("class","ie-preview");
@@ -291,6 +299,8 @@ export function diagramEditor({figure, canvas, schema, frame, state, actions, ht
       line.setAttribute("y2",p.y);
     };
     cancelDrag = () => {
+      node.removeEventListener("touchmove",drawing);
+      window.removeEventListener("pointerdown",cancelDrag,true);
       node.onpointermove = node.onpointerup = node.onlostpointercapture = null;
       cancelDrag = null;
       if (line) {
@@ -302,6 +312,8 @@ export function diagramEditor({figure, canvas, schema, frame, state, actions, ht
         setTimeout(() => node.removeEventListener("click",skip,true),0);
       }
     };
+    // A second finger must never complete a pending one-finger edit.
+    window.addEventListener("pointerdown",cancelDrag,true);
     node.onlostpointercapture = cancelDrag;
     node.onpointerup = e => {
       if (e.pointerId !== pointerId) return;

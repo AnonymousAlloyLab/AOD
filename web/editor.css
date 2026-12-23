@@ -318,7 +318,9 @@
 /* Linked outlines remain distinct from the set and difference fills.
    The overlay <use> inherits the same color as its underlying arrow. */
 .ie-graph [role=option] { cursor:pointer; outline:none; }
-.ie-graph :is([role=option],[role=button],.ie-hit) { -webkit-tap-highlight-color:transparent; }
+.ie-graph :is([role=option],[role=button],.ie-hit) {
+  -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-select:none;
+}
 .ie-edge[role=option] path { pointer-events:none; }
 /* Keep the signed line, arrowhead, and fill visible inside each highlight.
    A node reached in both directions uses a split rim. */

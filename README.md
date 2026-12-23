@@ -44,6 +44,8 @@ Hover over an underlined name or phrase to highlight its object or arrow.
 Hover over an object or arrow to highlight its mentions in the explanation.
 If the match is out of view, a small preview appears beside the pointer.
 Moving away clears the preview and leaves your selection in place.
+On a touch screen, [hold the name, phrase, object or arrow](docs/explanations.md#preview-a-match-without-scrolling)
+for about half a second. Lift to dismiss the preview. Tap to jump.
 
 Select an underlined name such as `Person$1` or a connection such as
 **teaches** to center and highlight it in both trees. In a follow-up,
@@ -371,11 +373,13 @@ python3 tools/smoke.py --port 8791
 node tests/browser.cjs
 node tests/explanation-browser.cjs
 node tests/explanation-hover-browser.cjs
+node tests/explanation-touch-browser.cjs
 node tests/explanation-links-browser.cjs
 node tests/explanation-mentions-browser.cjs
 node tests/studio-browser.cjs
 node tests/layout-browser.cjs
 node tests/diagram-edit-browser.cjs
+node tests/diagram-touch-browser.cjs
 node tests/diagram-diff-browser.cjs
 node tests/diagram-align-browser.cjs
 node tests/diagram-change-browser.cjs
