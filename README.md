@@ -18,6 +18,11 @@ folder and start AOD from the extracted `AOD` directory. You only need a browser
 
 [Release notes and checksums](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.1.0) · [Windows IIS deployment](docs/iis.md) · [Smaller v1.0.0 ZIP using installed Python and Java](docs/portable.md)
 
+For a server with limited RAM, run `sh run.sh --small-server` or
+`run.cmd --small-server` from this checkout or a package built from it.
+The [small-server option](docs/verification.md#running-on-a-small-server)
+shares one Alloy worker. The published v1.1.0 downloads predate this option.
+
 Open [submission 6](http://127.0.0.1:8791/#6) and choose **Diagrams ↓**.
 Select `Person$0` to compare its arrows in both trees. Click a change to
 bring the matching atoms into view. Press Ctrl+C in the terminal to stop AOD.

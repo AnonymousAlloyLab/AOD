@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import unittest
+from unittest.mock import patch
 
 from recovery import DATA, Targets, anchors, assess, form, script, sections
 
@@ -23,6 +24,10 @@ class ScriptTests(unittest.TestCase):
     def test_tie_breaks_are_stable_and_use_original_positions(self):
         cases = [
             ('x x', 'x', [('delete', 1)]),
+            ('a b x c', 'a b y c', [('replace', 2)]),
+            ('a b c', 'a b x c', [('insert', 2)]),
+            ('a b x c', 'a b c', [('delete', 2)]),
+            ('start x y', 'start y y y', [('replace', 1), ('insert', 3)]),
             ('a b', 'b a', [('replace', 0), ('replace', 1)]),
             ('a b a b', 'b a b a', [('delete', 0), ('insert', 4)]),
         ]
@@ -80,6 +85,23 @@ class TargetTests(unittest.TestCase):
         self.assertFalse(other['exact'])
         self.assertEqual(other['nearestId'], 69)
         self.assertEqual(empty, dict(forms=0, count=False, locations=False, exact=False, nearestId=None))
+
+    def test_rounds_align_only_needed_forms_and_reuse_their_scripts(self):
+        row = self.rows[59861]
+        menu = [(row['body'], 'unchanged'), ('some (File & Trash)', 'mutation'),
+                ('some File -> Trash', 'mutation'), ('some   File -> Trash', 'peer')]
+        rounds = [[0, 1, 2, 3], [0, 1], [2, 3], [2]]
+        proposal = dict(body=menu[2][0], support='')
+        with patch('recovery.script', wraps=script) as align:
+            result = self.targets.compare(row, menu, rounds, proposal)
+        # The unchanged form rules out unanimous recovery for the first
+        # two rounds. The last two rounds and proposal share one alignment.
+        self.assertEqual([call.args[1] for call in align.call_args_list],
+                         [self.targets.keys[4183], form(row['body'], ''), form(menu[2][0], '')])
+        self.assertEqual([s['forms'] for s in result['scores']], [3, 2, 1, 1])
+        self.assertEqual(result['scores'][-1]['nearestId'], 4187)
+        self.assertEqual(result['manual']['score'], result['scores'][-1])
+        self.assertEqual([m['index'] for m in result['matches']], [1, 2, 3])
 
     def test_manual_proposal_keeps_generated_rounds_unchanged(self):
         row = self.rows[59861]

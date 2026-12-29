@@ -52,16 +52,44 @@ def editor_case(case):
 
 
 class AODServer(ThreadingHTTPServer):
-    def __init__(self,addr,config=None):
+    def __init__(self,addr,config=None,*,small_server=False,fast_start=False):
         self.config=config or load_config()
         self.accounts=None
         if self.config.origin:
             c=self.config
             self.accounts=Accounts(c.account_db,c.question,c.answers,c.daily_limit)
         super().__init__(addr,Handler)
-        self.catalog=Catalog()
+        self.slots=threading.BoundedSemaphore(8) if small_server else None
+        self.catalog=Catalog(small_server=small_server,fast_start=fast_start)
         self.catalogs={'aod':self.catalog}
         self.catalog_lock=threading.Lock()
+
+    def process_request(self,request,client_address):
+        # Reserve capacity before spawning a thread or reading a JSON body.
+        if self.slots is None:
+            return super().process_request(request,client_address)
+        if not self.slots.acquire(timeout=0.1):
+            try:
+                request.sendall(b'HTTP/1.0 503 Service Unavailable\r\n'
+                                b'Cache-Control: no-store\r\nRetry-After: 1\r\n'
+                                b'Content-Type: application/json\r\nConnection: close\r\n\r\n'
+                                b'{"error":"Server busy. Please try again shortly."}')
+            except OSError:
+                pass
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request,client_address)
+        except Exception:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self,request,client_address):
+        try:
+            super().process_request_thread(request,client_address)
+        finally:
+            if self.slots is not None:
+                self.slots.release()
 
     def catalog_for(self,mode):
         # Candidate indices are local to each menu. Never change the shared
@@ -70,8 +98,10 @@ class AODServer(ThreadingHTTPServer):
         if mode not in ('mutations','studio'):raise ValueError('Unknown repair menu')
         with self.catalog_lock:
             if mode not in self.catalogs:
-                from studio_catalog import make_catalog
-                self.catalogs[mode]=make_catalog(self.catalog,mode)
+                from server_studio import StudioCatalog
+                from studio_catalog import MutationCatalog
+                self.catalogs[mode]=(StudioCatalog(self.catalog) if mode=='studio'
+                                     else MutationCatalog(self.catalog,mode))
             return self.catalogs[mode]
 
 class Handler(BaseHTTPRequestHandler):
@@ -226,6 +256,9 @@ def main(prepare=None):
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=8791)
     parser.add_argument('--config',help='Path to the private AOD JSON configuration')
+    parser.add_argument('--small-server',nargs='?',const='steady',choices=('steady','burst'),
+                        help='Share a 256 MiB Alloy heap. Use steady (default when set) for sustained '
+                             'work or burst to reduce CPU during JVM warmup.')
     parser.add_argument('--require-public-origin',metavar='HTTPS_ORIGIN',
                         help='Refuse to start unless the public profile has exactly this origin')
     args=parser.parse_args()
@@ -241,7 +274,8 @@ def main(prepare=None):
     except ValueError as e:
         parser.error(str(e))
     try:
-        server = AODServer(('127.0.0.1',args.port),config)
+        server = AODServer(('127.0.0.1',args.port),config,small_server=bool(args.small_server),
+                           fast_start=args.small_server=='burst')
     except OSError as e:
         parser.error(str(e))
     with server:

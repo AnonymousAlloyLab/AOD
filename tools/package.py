@@ -18,7 +18,7 @@ from server import FILES, REPORTS
 FILES_TO_COPY = """
 run.py run.cmd run.sh server.py account_storage.py accounts.py ai_config.py
 auth_policy.py candidates.py engine.py explanation_data.py explanations.py
-recovery.py studio_catalog.py studio_mutations.py study.py validate.py
+recovery.py server_studio.py studio_catalog.py studio_mutations.py study.py validate.py
 aod.config.example.json
 lib/ACGN-LICENSE.txt lib/AlloyStudio-LICENSE.txt lib/dependencies.json
 data/corpus.jsonl.gz data/examples.jsonl.gz data/directional.jsonl.gz

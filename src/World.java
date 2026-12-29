@@ -4,6 +4,7 @@ import edu.mit.csail.sdg.ast.*;
 import edu.mit.csail.sdg.parser.*;
 import edu.mit.csail.sdg.translator.*;
 import edu.mit.csail.sdg.alloy4.A4Reporter;
+import edu.mit.csail.sdg.alloy4.Util;
 
 /** One source file in the v3.8 catalog, retaining its facts, helpers and libraries. */
 class World {
@@ -19,7 +20,13 @@ class World {
 
     World(JSONObject row) throws Exception {
         scope = row.getInt("scope"); width = row.getInt("bitwidth");
-        module = CompUtil.parseEverything_fromString(A4Reporter.NOP, row.getString("source"));
+        // Alloy's string parser writes a new temp file until JVM exit for each
+        // attempt. Supply a fresh mutable file map instead, with imports rooted
+        // beside the bundled Alloy models (including util/ordering).
+        String path = Util.canon(Util.jarPrefix() + "models/aod.als");
+        var files = new HashMap<String,String>();
+        files.put(path, row.getString("source"));
+        module = CompUtil.parseEverything_fromFile(A4Reporter.NOP, files, path);
         original = module.getAllCommands().stream().filter(c -> c.check && c.label.equals("correct")).findFirst().orElseThrow();
         String pred = row.getString("predicate");
         student = expr(pred);

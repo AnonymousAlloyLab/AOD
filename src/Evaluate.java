@@ -19,27 +19,55 @@ public class Evaluate {
         return new World(new JSONObject().put("source",source.toString()).put("predicate",req.getString("predicate"))
             .put("scope",req.getInt("scope")).put("bitwidth",req.getInt("bitwidth")));
     }
-    // A single malformed mutation must not discard other valid candidates.
-    void typecheck(List<Integer> ids) {
-        if (ids.isEmpty())return;
-        try {withCandidates(ids);valid.addAll(ids);}
-        catch (Exception e) {
-            if(ids.size()>1) {
-                typecheck(ids.subList(0,ids.size()/2));typecheck(ids.subList(ids.size()/2,ids.size()));
-            }
+    // As in Experiment, a fast expression check only groups candidates. Any
+    // uncertain body still gets a full predicate check before it can be dropped.
+    boolean plausible(World base, int i) {
+        try {
+            if(base.expr("{\n"+bodies.getString(i)+"\n}").type().is_bool)return true;
+        } catch(Exception ignored) {}
+        try {withCandidates(List.of(i));return true;}
+        catch(Exception invalid) {return false;}
+    }
+    // Retain a successful module so that a clean menu is parsed just once.
+    World typecheck(List<Integer> ids, boolean probe) throws Exception {
+        try {
+            World checked=withCandidates(ids);
+            valid.addAll(ids);
+            return checked;
+        } catch(Exception e) {
+            if(ids.isEmpty())throw e;
+            if(ids.size()==1)return null;
         }
+        if(probe) {
+            World base=new World(req);
+            var group=new ArrayList<Integer>();
+            for(int i:ids)if(plausible(base,i))group.add(i);
+            if(group.isEmpty())return base;
+            if(group.size()<ids.size())return typecheck(group,false);
+        }
+        // Split any remaining failures and recombine survivors in menu order.
+        int mid=ids.size()/2;
+        typecheck(ids.subList(0,mid),false);
+        typecheck(ids.subList(mid,ids.size()),false);
+        return null;
     }
     Evaluate(JSONObject req)throws Exception {
         this.req=req;
         bodies=req.optJSONArray("bodies",new JSONArray());
         List<Integer> ids=new ArrayList<>();
         for(int i=0;i<bodies.length();i++)ids.add(i);
-        typecheck(ids);
-        w=withCandidates(valid);
+        // Only rebuild a combined module if the menu had to be split.
+        World checked=typecheck(ids,true);
+        w=checked!=null ? checked : withCandidates(valid);
+        if(valid.isEmpty())return;
+        // Resolve each generated predicate from the checked module once, as in
+        // Experiment, instead of parsing one extra expression per candidate.
+        var functions=new HashMap<String,Func>();
+        for(Func f:w.module.getAllFunc())functions.put(f.label,f);
         for(var it=valid.iterator();it.hasNext();) {
-            Expr c=w.expr("oddCandidate"+it.next());
-            if(!w.temporal && ((ExprCall)c.deNOP()).fun.getBody().hasTemporal()) it.remove();
-            else options.add(c);
+            Func f=Objects.requireNonNull(functions.get("this/oddCandidate"+it.next()));
+            if(!w.temporal && f.getBody().hasTemporal()) it.remove();
+            else options.add(f.call());
         }
     }
     JSONObject votes(A4Solution s,int time)throws Exception{

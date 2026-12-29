@@ -6,6 +6,99 @@ On Windows, use `python` 3.13+ for package checks.
 
 [Platform quick starts](standalone.md) · [IIS deployment](iis.md) · [Recovery measures](recovery.md)
 
+## Running on a small server
+
+Use this checkout or a package built from it. The published v1.1.0
+downloads predate the flag. For a local run without provider credentials,
+start AOD from its root directory.
+
+```sh
+sh run.sh --small-server --config aod.config.example.json
+```
+
+On Windows use `run.cmd` with the same arguments. For a public deployment,
+keep the [private config and origin guard](iis.md) and add `--small-server`.
+
+Both modes keep the corpus, example pairs and expanded-menu syntax trees in
+compressed blocks. Starting the server and first opening the expanded menu
+take extra CPU to pack these blocks. Browsing uses no JVM. Pages of the
+same search reuse matching IDs for the last 16 filter combinations.
+
+When users ask for the same analysis, review or bounded check at the same
+time, AOD does the solver work once. Both modes keep up to 32 successful
+analyses and 64 completed checks in memory. The repair menu, submission
+and order of candidate indices matter. Failed jobs and timeouts are never
+cached or automatically retried. Reviews are shared only while in flight.
+
+| Resource | Standard | `--small-server` |
+| --- | --- | --- |
+| Alloy workers, started on demand | Separate evaluation and verification | One shared worker |
+| Maximum Java heap | 800 MiB per worker | 256 MiB total |
+| Logical processors reported to each JVM | 3 | 1 with serial garbage collection |
+| Concurrent HTTP handlers | No application cap | 8 |
+| Requests using or waiting for Alloy | No application cap | 4 across all menus |
+
+The heap setting only limits Java heap memory. Leave room for Python,
+native JVM allocations, the operating system and any proxy. On the small
+profile a long check delays other Alloy work. A fifth solver request
+gets HTTP 503 so browsing and reading results can continue. If no HTTP
+handler frees up within 100 ms, AOD returns HTTP 503 on any route.
+The shared worker also returns 503 if the wait exceeds the requested
+operation's time limit. Execution
+keeps its own deadline of 15 seconds for checks and 20 seconds for
+evaluation. A timeout leaves the result unresolved. For larger Alloy
+workloads or parallel checks, omit the flag.
+
+### Sharing a four-core host
+
+Start with one AOD process and `--small-server` on an always-on host.
+This is equivalent to `--small-server=steady`. Java spends more CPU
+compiling frequently executed code as the worker warms up, which can
+reduce the cost per request during sustained use. For short sessions or
+frequent restarts, `--small-server=burst` limits the JVM to first-tier
+compilation. That reduces initial CPU demand but can make later checks
+slower. Both settings use the same heap, concurrency limits and solver.
+
+The JVM processor setting guides Java thread sizing. Python and Java can
+still run concurrently. To give other applications more headroom, apply
+the host's CPU policy to AOD and its child processes together.
+For example, on Linux, if CPU 0 is available,
+`taskset -c 0 sh run.sh --small-server --config aod.config.example.json`
+restricts that local run to one logical CPU. Other applications can still
+use that CPU.
+
+### Reproduce the measurements on Linux
+
+Choose an available CPU number for `taskset`. Run the commands separately
+with the same JDK, Python and CPU. To compare an earlier checkout, first
+compile it there and add `--root /path/to/checkout` to the standard run.
+
+```sh
+./compile.sh
+taskset -c 0 python3 -B tools/benchmark_server.py --smoke
+taskset -c 0 python3 -B tools/benchmark_server.py --small-server --smoke
+taskset -c 0-3 python3 -B tools/benchmark_server.py --small-server --burst
+taskset -c 0-3 python3 -B tools/benchmark_server.py --small-server=burst --burst
+taskset -c 0-3 python3 -B tools/benchmark_server.py --small-server --smoke --repeat-smoke
+taskset -c 0-3 python3 -B tools/benchmark_server.py --small-server=burst --smoke --repeat-smoke
+```
+
+The [benchmark](../tools/benchmark_server.py) starts a private server with
+the blank template. It measures startup and eight queries over three pages,
+separating first requests from repeat medians. Compare `search_sha256` across
+runs. With `--smoke`, it checks the 208-case API report against
+[`data/smoke.json`](../data/smoke.json), exercises all three repair menus
+and counts remaining temporary Alloy files before shutdown. Add
+`--repeat-smoke` to repeat that workload without restarting the server.
+
+Run `--burst` separately to start with a cold JVM. Seven groups of four
+concurrent requests cover repeated and distinct analyses and two rounds
+of identical bounded checks. Compare `burst_sha256` to check responses.
+CPU seconds include the Python server and its Java children, excluding
+the client. Peak memory is the largest sampled sum of server and child
+RSS at 50 ms intervals. It can double-count shared pages and miss short
+peaks. The benchmark does not enforce a system memory limit.
+
 ## Build a self-contained package
 
 First build the shared app ZIP. Then choose a target from

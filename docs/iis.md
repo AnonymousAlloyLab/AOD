@@ -47,6 +47,16 @@ mismatched profile.
 C:\Apps\AOD\run.cmd --port 8791 --config C:\AOD-private\public.json --require-public-origin https://aod.example.org
 ```
 
+On a small host with a build that lists `--small-server` in `run.cmd --help`,
+append that flag to the same command, including in Task Scheduler. It runs
+one Alloy job at a time with a 256 MiB Java heap. At most four of eight
+HTTP handlers can run or wait on solver work, leaving capacity for
+browsing. Excess requests can receive HTTP 503. Use `--small-server` for
+an always-on service. For short sessions, `--small-server=burst` reduces
+JVM compilation work at startup and may cost more CPU later.
+Allow extra RAM for Python, native JVM memory, Windows and IIS.
+The v1.1.0 release predates the flag.
+
 ### 2. Set up the HTTPS proxy
 
 **These two settings affect the entire IIS server.** Review existing sites

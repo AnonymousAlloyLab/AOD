@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+from functools import lru_cache
 from pathlib import Path
 
 from study import tokens
@@ -32,8 +33,12 @@ class Targets:
             raise ValueError('v3.8 target file differs from its manifest')
         if info['corpusSha256'] != hashlib.sha256((DATA / 'corpus.jsonl.gz').read_bytes()).hexdigest():
             raise ValueError('v3.8 targets belong to a different corpus')
-        table = json.loads(gzip.decompress(blob))
-        self.rows = {int(i): value for i, value in table['rows'].items()}
+        # Over a million nearest-reference IDs use just 4,323 integers and
+        # 643 distinct ordered lists. Share them within this read-only table.
+        table = json.loads(gzip.decompress(blob), parse_int=lru_cache(8192)(int))
+        rankings = {}
+        self.rows = {int(i): [distance, rankings.setdefault(tuple(ids), ids)]
+                     for i, (distance, ids) in table.pop('rows').items()}
         self.refs = table['refs']
         if len(self.rows) != 42820 or len(self.refs) != 4323:
             raise ValueError('Incomplete v3.8 rankings')
@@ -81,11 +86,12 @@ class Targets:
         support = sections(row)[0]
         original = form(row['body'], support)
         labels = {self.keys[i]: i for i in ids}
-        wanted = script(original, self.keys[ids[0]])
-        answers = [form(body, support) for body, _ in menu]
-        used = {answers[k] for pool in rounds for k in pool}
-        edits = {key: script(original, key) for key in used}
-        scores = [assess(wanted, labels, {answers[k] for k in pool}, edits) for pool in rounds]
+        edits = _Scripts(original)
+        wanted = edits[self.keys[ids[0]]]
+        answers = [(tokens(body), original[1]) for body, _ in menu]
+        # Deduplicate in menu selection order so each round visits the same
+        # candidates first, independent of the process's string hash seed.
+        scores = [assess(wanted, labels, dict.fromkeys(answers[k] for k in pool), edits) for pool in rounds]
         result = dict(distance=distance, primary=self.refs[ids[0]], edits=wanted, scores=scores,
                       matches=[dict(index=k, ref=labels[key]) for k, key in enumerate(answers) if key in labels],
                       nearest=[dict(id=i, name=self.refs[i]['name'], bounded=self._status(row, i)) for i in ids])
@@ -96,9 +102,9 @@ class Targets:
             attempt = form(proposal['body'], proposal['support'])
             if sum(map(len, attempt)) > 512:
                 raise ValueError('Keep the proposed repair within 512 tokens.')
-            changes = script(original, attempt)
+            changes = edits[attempt]
             result['manual'] = dict(proposal=proposal, edits=changes,
-                                    score=assess(wanted, labels, {attempt}, {attempt: changes}))
+                                    score=assess(wanted, labels, {attempt}, edits))
         return result
 
 
@@ -115,7 +121,23 @@ def alignment(before, after, section):
     """
     if before == after:
         return
+    # The tie rule always copies a common prefix. A common suffix can
+    # contain repeated tokens whose choice of anchor still matters.
+    offset = 0
+    while offset < len(before) and offset < len(after) and before[offset] == after[offset]:
+        offset += 1
+    before, after = before[offset:], after[offset:]
     n, m = len(before), len(after)
+    # Single-token mutations need no cost matrix.
+    if n == m and before[1:] == after[1:]:
+        yield dict(section=section, at=offset, op='replace', old=before[0], new=after[0])
+        return
+    if n == m + 1 and before[1:] == after:
+        yield dict(section=section, at=offset, op='delete', old=before[0], new=None)
+        return
+    if m == n + 1 and before == after[1:]:
+        yield dict(section=section, at=offset, op='insert', old=None, new=after[0])
+        return
     cost = [[0] * (m + 1) for _ in range(n + 1)]
     cost[n] = list(range(m, -1, -1))
     for i in range(n - 1, -1, -1):
@@ -131,20 +153,31 @@ def alignment(before, after, section):
             j += 1
             continue
         if i < n and j < m and cost[i][j] == 1 + cost[i + 1][j + 1]:
-            yield dict(section=section, at=i, op='replace', old=before[i], new=after[j])
+            yield dict(section=section, at=offset + i, op='replace', old=before[i], new=after[j])
             i += 1
             j += 1
         elif i < n and cost[i][j] == 1 + cost[i + 1][j]:
-            yield dict(section=section, at=i, op='delete', old=before[i], new=None)
+            yield dict(section=section, at=offset + i, op='delete', old=before[i], new=None)
             i += 1
         else:
-            yield dict(section=section, at=i, op='insert', old=None, new=after[j])
+            yield dict(section=section, at=offset + i, op='insert', old=None, new=after[j])
             j += 1
 
 
 def script(original, revised):
     return [change for a, b, name in zip(original, revised, ('body', 'support'), strict=True)
             for change in alignment(a, b, name)]
+
+
+class _Scripts(dict):
+    """Share only the alignments needed across one request's scoring rounds."""
+    def __init__(self, original):
+        super().__init__()
+        self.original = original
+
+    def __missing__(self, key):
+        self[key] = script(self.original, key)
+        return self[key]
 
 
 def anchors(edits):
@@ -154,9 +187,16 @@ def anchors(edits):
 
 def assess(wanted, labels, forms, edits):
     """Score the primary script unanimously. Also report a unique co-minimum match."""
-    locations = anchors(wanted)
-    return dict(forms=len(forms),
-                count=bool(forms) and all(len(edits[k]) == len(wanted) for k in forms),
-                locations=bool(forms) and all(anchors(edits[k]) == locations for k in forms),
-                exact=bool(forms) and all(edits[k] == wanted for k in forms),
+    sites = anchors(wanted)
+    count = locations = exact = bool(forms)
+    for key in forms:
+        changes = edits[key]
+        if len(changes) != len(wanted):
+            # Different lengths rule out all three unanimous scores.
+            count = locations = exact = False
+            break
+        if changes != wanted:
+            exact = False
+            locations = locations and anchors(changes) == sites
+    return dict(forms=len(forms), count=count, locations=locations, exact=exact,
                 nearestId=labels.get(next(iter(forms))) if len(forms) == 1 else None)
