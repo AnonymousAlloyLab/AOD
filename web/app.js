@@ -24,7 +24,10 @@ function error(e) {
   if(e)$('error').scrollIntoView({block:'center'});
 }
 async function api(route,data) {
-  const res=await fetch('/api/'+route,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+  const res=await fetch('/api/'+route,data?{
+    method:'POST',mode:'same-origin',referrerPolicy:'same-origin',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+  }:{});
   const out=await res.json();
   if(!res.ok)throw Error(out.error||'Local server unavailable');
   return out;

@@ -124,7 +124,7 @@ class AIHTTPTests(unittest.TestCase):
 
     def test_public_origin_and_host_are_required(self):
         for path in [REGISTER, SIGN_IN, SIGN_OUT, PREVIEW, SEND]:
-            for headers in [{'Host': 'other.test'}, {'Origin': None}, {'Origin': 'http://aod.test'},
+            for headers in [{'Host': 'other.test'}, {'Origin': None}, {'Origin': 'null'}, {'Origin': 'http://aod.test'},
                             {'Origin': 'https://other.test'}, {'Content-Type': 'text/plain'}]:
                 self.request(self.public, path, {}, 403, **headers)
             self.request(self.public, path+'?extra=value', {}, 403)

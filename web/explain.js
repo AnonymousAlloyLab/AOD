@@ -56,7 +56,9 @@ async function post(path,data,signal,secret){
   const headers={'Content-Type':'application/json'};
   if(secret) headers['X-AOD-Key']=secret;
   const response=await fetch('/api/'+path,{
-    method:'POST',body:JSON.stringify(data),headers,signal,redirect:'error',mode:'same-origin'
+    // The page's no-referrer policy can otherwise turn Origin into null on a same-origin POST.
+    method:'POST',body:JSON.stringify(data),headers,signal,redirect:'error',
+    mode:'same-origin',referrerPolicy:'same-origin'
   });
   const result=await response.json();
   if(response.status===401)result.signIn=true;
