@@ -70,6 +70,51 @@ Disable a provider with `"enabled": false` or a single model with
 `{"id":"gpt-6-luna","enabled":false}`. Use `"providers": {}` to keep
 summaries and disable all provider calls.
 
+### Browse the model catalog
+
+From the AOD folder, run `python -B ai_config.py --list-models` (or use
+`python3`). This prints a **local** JSON example with empty keys. The command
+uses the bundled catalog and never reads your private config or contacts a
+provider. It lists text models and aliases for structured explanations.
+Availability varies by account and region.
+
+Copy the IDs you want into the corresponding provider's `models` array in
+your private JSON, keeping your existing settings. For example, this array
+offers two choices under `providers.anthropic.models`.
+
+```json
+[
+  "claude-haiku-5-5",
+  {"id": "tutor", "model": "claude-sonnet-5-6", "label": "Tutor"}
+]
+```
+
+Plain IDs get a display name from the catalog. You can also use new model
+IDs directly. Unlisted IDs appear verbatim unless you supply a `label`.
+Keep menu IDs unique across providers. Restart AOD to apply changes.
+
+The five extra gateways in the example start disabled. For each one you
+want, confirm the HTTPS address, configure a server-side `token_file` and
+set `enabled` to `true`. For Qwen, replace the `.invalid` address with the
+[endpoint for your workspace and region](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions).
+On a public site, keep the public deployment and account settings intact.
+
+<details>
+<summary>Provider references for model IDs and JSON support</summary>
+
+Built-in providers include [OpenAI](https://developers.openai.com/api/docs/models/all),
+[Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations),
+[Gemini](https://ai.google.dev/gemini-api/docs/models) and
+[DeepSeek](https://api-docs.deepseek.com/quick_start/pricing).
+
+Gateway examples cover [Kimi](https://platform.kimi.ai/docs/api/models-overview),
+[Mistral](https://docs.mistral.ai/models),
+[Z.ai](https://docs.z.ai/api-reference/llm/chat-completion),
+[Qwen](https://www.alibabacloud.com/help/en/model-studio/qwen-structured-output)
+and [Grok](https://docs.grok.com/developers/models/grok-4.7).
+
+</details>
+
 <details>
 <summary>Connect another OpenAI-compatible gateway</summary>
 

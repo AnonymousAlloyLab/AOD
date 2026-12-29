@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from explanations import MODELS, ExplanationError
+from explanations import MODEL_CATALOG, ExplanationError
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = ROOT/'aod.config.json'
@@ -17,9 +17,29 @@ _BUILTINS = {
     'gemini': ('Gemini', 'gemini', None),
     'deepseek': ('DeepSeek', 'compatible', 'https://api.deepseek.com'),
 }
-_LABELS = {mid: label for mid, (_, label) in MODELS.items()}
-_LABELS.update({'claude-haiku-5-5': 'Claude Haiku 5.5', 'deepseek-flash': 'DeepSeek Flash',
-                'deepseek-v4-pro': 'DeepSeek V4 Pro'})
+_LABELS = {mid: label for models in MODEL_CATALOG.values() for mid, label in models.items()}
+
+# Examples only. Custom gateways still require an explicit HTTPS URL and
+# server credential in the user's configuration, even for local deployments.
+_GATEWAY_EXAMPLES = {
+    'kimi': ('Kimi', 'https://api.moonshot.ai/v1'),
+    'mistral': ('Mistral', 'https://api.mistral.ai/v1'),
+    'zai': ('Z.ai', 'https://api.z.ai/api/paas/v4'),
+    'qwen': ('Qwen', 'https://workspace.example.invalid/compatible-mode/v1'),
+    'grok': ('Grok', 'https://api.grok.com/v1'),
+}
+
+
+def catalog_config():
+    """Build a copyable local template without reading config files or keys."""
+    providers = {}
+    for key, models in MODEL_CATALOG.items():
+        entry = {'token': '', 'models': list(models)}
+        if key not in _BUILTINS:
+            name, url = _GATEWAY_EXAMPLES[key]
+            entry.update(enabled=False, name=name, base_url=url)
+        providers[key] = entry
+    return {'deployment': 'local', 'providers': providers}
 
 
 @dataclass(frozen=True)
@@ -191,3 +211,15 @@ def load_config(path=None):
     else:
         db = _default_db(origin)
     return Config(origin, models, db, question, tuple(answers), daily)
+
+
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description='AOD model configuration examples')
+    parser.add_argument('--list-models', action='store_true',
+                        help='Print a key-free JSON template for the full model catalog.')
+    if parser.parse_args().list_models:
+        print(json.dumps(catalog_config(), indent=2))
+    else:
+        parser.print_help()

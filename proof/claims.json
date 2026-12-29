@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "closure_id": "aod-auth-6",
+  "closure_id": "aod-auth-7",
   "domain": "Arbitrary parsed HTTP method/path strings and Boolean session outcomes. Finite histories from an empty database, arbitrary accounts and sessions, nonnegative integer clock samples, a fixed positive daily limit and any interleaving in Concurrent.Reach. The single-row Quota module separately fixes one UTC day.",
   "required_clean_builds": 2,
   "determinism": "Exact theorem inventory and axiom sets, generated policy, use sites, claim and provenance records and .olean digests. Exclude time, environment metadata and replay log ordering.",

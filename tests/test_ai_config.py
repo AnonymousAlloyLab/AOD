@@ -5,8 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from ai_config import ROOT, SOL, load_config
-from explanations import ExplanationError
+from ai_config import ROOT, SOL, catalog_config, load_config
+from explanations import MODEL_CATALOG, ExplanationError
 
 
 class AIConfigTests(unittest.TestCase):
@@ -30,6 +30,47 @@ class AIConfigTests(unittest.TestCase):
             key = prefix+'placeholder-only'
             self.assertEqual(config.models[mid].credential(key), key)
         self.assertIsNone(self.config({}).default_model)
+
+    def test_claude_sonnet_display_preserves_model_id_and_custom_labels(self):
+        mid = 'claude-sonnet-5-6'
+        config = self.config({'anthropic': {'models': [mid, {'id': 'alt', 'model': mid, 'label': 'Tutor'}]}})
+        self.assertEqual(config.models[mid].menu_item()['label'], 'Claude Sonnet 5.6')
+        self.assertEqual(config.models[mid].upstream, mid)
+        self.assertEqual(config.models['alt'].menu_item()['label'], 'Tutor')
+
+    def test_catalog_template_is_key_free_and_gateways_require_opt_in(self):
+        template = catalog_config()
+        self.assertEqual(template['deployment'], 'local')
+        providers = template['providers']
+        self.assertEqual(providers.keys(), MODEL_CATALOG.keys())
+        for entry in providers.values():
+            self.assertEqual(entry['token'], '')
+            self.assertNotIn('token_file', entry)
+        local = self.config(**template)
+        self.assertEqual(local.default_model, SOL)
+        native = ('openai', 'anthropic', 'gemini', 'deepseek')
+        self.assertEqual(set(local.models), {mid for p in native for mid in MODEL_CATALOG[p]})
+        for key in providers.keys() - set(native):
+            self.assertFalse(providers[key]['enabled'])
+            with self.assertRaisesRegex(ValueError, 'configured token'):
+                self.config({key: dict(providers[key], enabled=True)})
+        providers['openai']['models'].clear()
+        self.assertIn(SOL, catalog_config()['providers']['openai']['models'])
+
+    def test_catalog_labels_and_unlisted_models_round_trip_through_json(self):
+        providers = catalog_config()['providers']
+        for entry in providers.values():
+            entry.update(enabled=True, token='offline-fixture')
+        providers['openai']['models'].append('future-model')
+        config = self.config(providers)
+        self.assertEqual(config.models['future-model'].label, 'future-model')
+        for key, models in MODEL_CATALOG.items():
+            for mid, label in models.items():
+                with self.subTest(provider=key, model=mid):
+                    model = config.models[mid]
+                    self.assertEqual(model.upstream, mid)
+                    self.assertEqual(model.menu_item()['label'], label)
+                    self.assertNotIn('offline-fixture', json.dumps(model.menu_item()))
 
     def test_priority_respects_available_keys_and_explicit_exclusions(self):
         (self.path.parent/'secret').write_text('fixture-value\n')

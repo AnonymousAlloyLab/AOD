@@ -5,7 +5,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from explanations import ExplanationError, MODELS, explain, explain_model, instructions, preview
+from explanations import ExplanationError, MODELS, _request, explain, explain_model, instructions, preview
 
 
 OPENAI = "gpt-6.1-terra"
@@ -117,10 +117,29 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(body["output_config"]["format"]["type"], "json_schema")
         self.check_schema(body["output_config"]["format"]["schema"])
 
+    def test_reasoning_controls_follow_the_upstream_model(self):
+        for model, effort in [("gpt-6.3-astra", "low"), ("gpt-5.5-pro", "medium"),
+                              ("future-model", None)]:
+            with self.subTest(model=model):
+                body = _request("openai", model, PLACEHOLDER, QUESTION, None)[3]
+                self.assertEqual(body.get("reasoning"), {"effort": effort} if effort else None)
+        for model, level in [("gemini-3.6-flash", "minimal"), ("gemini-3.8-flash", "low"),
+                             ("gemini-4-carbon", "low"), ("gemini-4-neon", "low"),
+                             ("gemini-4-hydrogen", "low"), ("future-model", None)]:
+            with self.subTest(model=model):
+                body = _request("gemini", model, PLACEHOLDER, QUESTION, None)[3]
+                self.assertEqual(body["generationConfig"].get("thinkingConfig"),
+                                 {"thinkingLevel": level} if level else None)
+        self.https.assert_not_called()
+
     def test_compatible_chat_completion_uses_server_route_and_json_instructions(self):
         for host, prefix, model in [("api.deepseek.com", "", "deepseek-flash"),
+                                    ("api.moonshot.ai", "/v1", "kimi-k3.1-pro"),
+                                    ("api.moonshot.ai", "/v1", "kimi-k3.2-flash"),
+                                    ("api.moonshot.ai", "/v1", "kimi-k2.6"),
+                                    ("example.invalid", "/v1", "kimi-k3.1-pro"),
                                     ("example.invalid:9443", "/openai/v1", "group/model")]:
-            with self.subTest(host=host):
+            with self.subTest(host=host, model=model):
                 self.https.reset_mock()
                 self.reply({"choices": [{"finish_reason": "stop", "message": {
                     "content": json.dumps(dict(HINT, links=[EDGE])), "reasoning_content": PLACEHOLDER}}]})
@@ -131,6 +150,14 @@ class ExplanationTests(unittest.TestCase):
                 self.assertEqual(body["model"], model)
                 self.assertEqual(body["response_format"], {"type": "json_object"})
                 self.assertEqual(body.get("thinking"), {"type": "disabled"} if host == "api.deepseek.com" else None)
+                if host == "api.moonshot.ai":
+                    self.assertEqual(body.get("reasoning_effort"), "low" if model.startswith("kimi-k3") else None)
+                    self.assertEqual(body["max_completion_tokens"], 1400)
+                    self.assertNotIn("max_tokens", body)
+                else:
+                    self.assertNotIn("reasoning_effort", body)
+                    self.assertNotIn("max_completion_tokens", body)
+                    self.assertEqual(body["max_tokens"], 1400)
                 system, user = body["messages"]
                 self.assertEqual(system, {"role": "system", "content": instructions("question", "compatible")})
                 self.assertIn('"links"', system["content"])

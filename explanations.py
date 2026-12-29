@@ -5,13 +5,116 @@ import re
 from urllib.parse import urlsplit
 
 
-# The original BYOK menu. Configured model IDs resolve on the server.
+# Text generation IDs for AOD's structured explanations. See docs/ai-setup.md
+# for sources. This catalog supplies labels, never authorization or routing.
+MODEL_CATALOG = {
+    'openai': {
+        'gpt-6.2-sol': 'GPT-6.2 Sol',
+        'gpt-6.3-astra': 'GPT-6.3 Astra',
+        'gpt-6.1-terra': 'GPT-6.1 Terra',
+        'gpt-6-luna': 'GPT-6 Luna',
+        'gpt-6.2-astra': 'GPT-6.2 Astra',
+        'gpt-6.1-sol': 'GPT-6.1 Sol',
+        'gpt-6-astra': 'GPT-6 Astra',
+        'gpt-6-sol': 'GPT-6 Sol',
+        'gpt-5.6-sol': 'GPT-5.6 Sol',
+        'gpt-5.6-terra': 'GPT-5.6 Terra',
+        'gpt-5.6-luna': 'GPT-5.6 Luna',
+        'gpt-5.6': 'GPT-5.6',
+        'gpt-5.5': 'GPT-5.5',
+        'gpt-5.5-pro': 'GPT-5.5 Pro',
+        'gpt-5.4': 'GPT-5.4',
+        'gpt-5.4-mini': 'GPT-5.4 mini',
+        'gpt-5.2': 'GPT-5.2',
+    },
+    'anthropic': {
+        'claude-sonnet-5-6': 'Claude Sonnet 5.6',
+        'claude-haiku-5-5': 'Claude Haiku 5.5',
+        'claude-opus-5-6': 'Claude Opus 5.6',
+        'claude-fable-5-2': 'Claude Fable 5.2',
+        'claude-fable-5-1': 'Claude Fable 5.1',
+        'claude-fable-5': 'Claude Fable 5',
+        'claude-mythos-5-2': 'Claude Mythos 5.2',
+        'claude-mythos-5-1': 'Claude Mythos 5.1',
+        'claude-mythos-5': 'Claude Mythos 5',
+        'claude-opus-5-5': 'Claude Opus 5.5',
+        'claude-opus-5': 'Claude Opus 5',
+        'claude-opus-4-8': 'Claude Opus 4.8',
+        'claude-opus-4-7': 'Claude Opus 4.7',
+        'claude-opus-4-6': 'Claude Opus 4.6',
+        'claude-sonnet-5-5': 'Claude Sonnet 5.5',
+        'claude-sonnet-5': 'Claude Sonnet 5',
+        'claude-sonnet-4-6': 'Claude Sonnet 4.6',
+        'claude-haiku-4-5-20251001': 'Claude Haiku 4.5 (2025-10-01)',
+        'claude-haiku-4-5': 'Claude Haiku 4.5',
+    },
+    'gemini': {
+        'gemini-helium': 'Gemini Helium',
+        'gemini-4-carbon': 'Gemini Carbon',
+        'gemini-4-neon': 'Gemini Neon',
+        'gemini-4-hydrogen': 'Gemini Hydrogen',
+        'gemini-3.8-flash': 'Gemini 3.8 Flash',
+        'gemini-3.6-flash': 'Gemini 3.6 Flash',
+        'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite',
+        'gemini-3.1-flash-lite': 'Gemini 3.1 Flash-Lite',
+        'gemini-3-flash-preview': 'Gemini 3 Flash Preview',
+    },
+    'deepseek': {
+        'deepseek-flash': 'DeepSeek Flash',
+        'deepseek-v4-pro': 'DeepSeek V4 Pro',
+    },
+    'kimi': {
+        'kimi-k3.2-flash': 'Kimi K3.2 Flash',
+        'kimi-k3.1-pro': 'Kimi K3.1 Pro',
+        'kimi-k3.1-pro-highspeed': 'Kimi K3.1 Pro Highspeed',
+        'kimi-k3': 'Kimi K3',
+        'kimi-k2.7-code': 'Kimi K2.7 Code',
+        'kimi-k2.7-code-highspeed': 'Kimi K2.7 Code Highspeed',
+        'kimi-k2.6': 'Kimi K2.6',
+    },
+    'mistral': {
+        'mistral-large': 'Mistral Large 4',
+        'mistral-large-latest': 'Mistral Large (latest)',
+        'mistral-small-latest': 'Mistral Small (latest)',
+        'mistral-small-2603': 'Mistral Small 4 (2603)',
+        'ministral-14b-latest': 'Ministral 14B (latest)',
+        'ministral-8b-latest': 'Ministral 8B (latest)',
+        'ministral-3b-latest': 'Ministral 3B (latest)',
+        'ministral-14b-2512': 'Ministral 3 14B (2512)',
+        'ministral-8b-2512': 'Ministral 3 8B (2512)',
+        'ministral-3b-2512': 'Ministral 3 3B (2512)',
+    },
+    'zai': {
+        'glm-5.4': 'GLM-5.4',
+        'glm-5.3': 'GLM-5.3',
+        'glm-5.3-flash': 'GLM-5.3 Flash',
+    },
+    'qwen': {
+        'qwen4-max': 'Qwen4 Max',
+        'qwen4-35b-a3b': 'Qwen4 35B A3B',
+        'qwen3.8-max': 'Qwen3.8 Max',
+        'qwen3.8-flash': 'Qwen3.8 Flash',
+        'qwen3.8-27b': 'Qwen3.8 27B',
+        'qwen3.8-2.4t-a95b': 'Qwen3.8 2.4T A95B',
+        'qwen3.7-plus': 'Qwen3.7 Plus',
+        'qwen3.7-flash': 'Qwen3.7 Flash',
+        'qwen3.7-max-2026-06-08': 'Qwen3.7 Max (2026-06-08)',
+    },
+    'grok': {
+        'grok-4.7': 'Grok 4.7',
+        'grok-4.7-latest': 'Grok 4.7 (latest)',
+    },
+}
+
+# Preserve the original standalone preview and key checks. The server uses
+# only the models explicitly selected in the operator's JSON configuration.
 MODELS = {
-    'gpt-6.1-terra': ('OpenAI', 'GPT-6.1 Terra'),
-    'gpt-6-luna': ('OpenAI', 'GPT-6 Luna'),
-    'gpt-6.2-sol': ('OpenAI', 'GPT-6.2 Sol'),
-    'gemini-3.5-flash-lite': ('Gemini', 'Gemini 3.5 Flash-Lite'),
-    'gemini-helium': ('Gemini', 'Gemini Helium'),
+    mid: (provider, MODEL_CATALOG[provider.lower()][mid])
+    for provider, ids in (
+        ('OpenAI', ('gpt-6.1-terra', 'gpt-6-luna', 'gpt-6.2-sol')),
+        ('Gemini', ('gemini-3.5-flash-lite', 'gemini-helium')),
+    )
+    for mid in ids
 }
 
 _PARTS = ['scene', 'details', 'check']
@@ -109,16 +212,19 @@ def _request(protocol, model, key, evidence, base_url):
             'text': {'format': {'type': 'json_schema', 'name': 'alloy_explanation',
                                 'strict': True, 'schema': _SCHEMA}},
         }
-        if model in MODELS:
-            body['reasoning'] = {'effort': 'low'}
+        if model in MODEL_CATALOG['openai']:
+            body['reasoning'] = {'effort': 'medium' if model == 'gpt-5.5-pro' else 'low'}
         return 'api.openai.com', '/v1/responses', {'Authorization': 'Bearer ' + key}, body
     if protocol == 'gemini':
         if not re.fullmatch(r'[A-Za-z0-9._-]+', model):
             raise ExplanationError('Invalid Gemini model ID.', 400)
         config = {'responseMimeType': 'application/json', 'responseJsonSchema': _SCHEMA,
                   'maxOutputTokens': 1400}
-        if model in MODELS:
-            config['thinkingConfig'] = {'thinkingLevel': 'minimal'}
+        if model in MODEL_CATALOG['gemini']:
+            # Carbon, Neon, Hydrogen and 3.8 Flash reject minimal.
+            minimal = model in ('gemini-helium', 'gemini-3.6-flash', 'gemini-3.5-flash-lite',
+                                'gemini-3.1-flash-lite', 'gemini-3-flash-preview')
+            config['thinkingConfig'] = {'thinkingLevel': 'minimal' if minimal else 'low'}
         return 'generativelanguage.googleapis.com', '/v1beta/models/'+model+':generateContent', {
             'x-goog-api-key': key
         }, {
@@ -145,6 +251,11 @@ def _request(protocol, model, key, evidence, base_url):
         }
         if endpoint.hostname == 'api.deepseek.com':
             body['thinking'] = {'type': 'disabled'}
+        elif endpoint.hostname == 'api.moonshot.ai' and model in MODEL_CATALOG['kimi']:
+            # K3 counts reasoning against the same budget as the short JSON reply.
+            body['max_completion_tokens'] = body.pop('max_tokens')
+            if model.startswith('kimi-k3'):
+                body['reasoning_effort'] = 'low'
         path = endpoint.path.rstrip('/') + '/chat/completions'
         return endpoint.netloc, path, {'Authorization': 'Bearer ' + key}, body
     raise ExplanationError('Unsupported provider protocol.', 400)
