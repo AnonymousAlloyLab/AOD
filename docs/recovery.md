@@ -2,7 +2,7 @@
 
 By Q8, the original AOD menu recovered the required behavior within bounds
 for **83.07%** of incorrect submissions. It identified the exact primary
-v3.8 edit for **0.56%**. Different formulas can give the same answers to
+CanDis v3.8.3 edit for **0.56%**. Different formulas can give the same answers to
 every question within the chosen bounds.
 
 [Try a dialogue](using-aod.md) · [Open the local charts](http://127.0.0.1:8791/recovery) · [Verify the data](verification.md#corpus-replay)
@@ -14,34 +14,41 @@ The exercise predicate supplies the answers. If questioning stops early,
 the final state carries forward. Every rate uses all 42,820 incorrect
 submissions, including repeated source texts.
 
+The default charts use **CanDis v3.8.3**. The [rescore](../results/rescored-v383/summary.json)
+keeps the questions, votes and bounded outcomes from all three menus fixed.
+It checks all 128,460 dialogue records and recomputes edit scores for the
+318 submissions per menu whose nearest references changed. The
+[original v3.8 results](http://127.0.0.1:8791/recovery?cohort=full) remain
+available in the chart selector.
+
 | Q8 repair menu | Exact edit | Location | Count | Bounded semantics | Follow-up answers |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Original AOD](../results/oracle-v38/README.md) | 240 (0.56%) | 308 (0.72%) | 535 (1.25%) | 35,571 (83.07%) | 95,152 |
-| [Local mutations only](../results/mutations-v38/README.md) | 133 (0.31%) | 155 (0.36%) | 284 (0.66%) | 4,358 (10.18%) | 49,032 |
-| [Expanded mutations](../results/studio-v38/README.md) | 280 (0.65%) | 304 (0.71%) | 707 (1.65%) | 10,537 (24.61%) | 101,263 |
+| [Original AOD](../results/rescored-v383/original.csv) | 240 (0.56%) | 308 (0.72%) | 534 (1.25%) | 35,571 (83.07%) | 95,152 |
+| [Local mutations only](../results/rescored-v383/local.csv) | 133 (0.31%) | 155 (0.36%) | 284 (0.66%) | 4,358 (10.18%) | 49,032 |
+| [Expanded mutations](../results/rescored-v383/expanded.csv) | 280 (0.65%) | 304 (0.71%) | 706 (1.65%) | 10,537 (24.61%) | 101,263 |
 
 Original AOD rose from 0.89% bounded semantic recovery at Q0 to 81.98%
 by Q4. Local mutations led on all three source measures through Q2.
 The expanded menu recovered 202 exact edits missed by local mutations
 and lost 55 when additional equivalent repairs survived.
 
-[Q0–Q8 curves](../results/oracle-v38/curves.svg) · [Counts and rates](../results/oracle-v38/rates.csv) · [Original vs local](../results/mutations-v38/comparison.csv) · [Local vs expanded](../results/studio-v38/comparison.csv) · [Original vs expanded](../results/studio-v38/aod-comparison.csv)
+[Expanded vs local, Q0–Q8](../results/rescored-v383/comparison.csv) · [Published v3.8 study](../results/oracle-v38/README.md)
 
 ### Why exact recovery stays low
 
 Of the 35,571 original AOD dialogues that recovered the required behavior,
-240 identified the primary edit, 13,326 retained it alongside other source
-forms and 22,005 ended without it. In those 13,326 ambiguous cases, more
+240 identified the primary edit, 13,331 retained it alongside other source
+forms and 22,000 ended without it. In those 13,331 ambiguous cases, more
 questions at the same bounds cannot separate the formulas. Crediting
 unanimous agreement on **any one** nearest reference raises exact recovery
-to 1,021 cases (2.38%). See the [dialogue audit](../results/oracle-v38/audit.json).
+to 1,013 cases (2.37%). See the [dialogue audit](../results/rescored-v383/original-audit.json).
 
 ### The 2,236 archived repairs
 
 The [archive charts](http://127.0.0.1:8791/recovery?cohort=archive) score
 the original operator repair. If it is missing, every measure earns zero,
 including semantics. Only 206 normalized archived bodies match the primary
-v3.8 body and 1,436 match at least one nearest body.
+v3.8.3 body and 1,437 match at least one nearest body.
 
 Here, removing peer proposals raised Q8 exact recovery from 0.63% to
 63.77% and reduced bounded semantic recovery from 90.61% to 85.82%.
@@ -52,7 +59,7 @@ recovered 53.18%.
 
 ## What the labels mean
 
-ACGN v3.8 covers 181 exercises across 17 model families. The 18,778
+ACGN v3.8.3 covers 181 exercises across 17 model families. The 18,778
 controls are available for practice and excluded from the recovery rates.
 
 | Label | Submissions | Starting evidence |
@@ -92,15 +99,23 @@ measure what ideal answers reveal. Your own choices can produce other results.
 
 ## Where the targets come from
 
-AOD checks both CanDis score sets for 1,849,678 eligible comparisons
-against the study index. It retains all 1,106,192 nearest pairs from
-4,323 references. For 5,466 submissions the minimum is unique. For the
-37,354 ties, v3.8 chooses the first reference by alias then source path,
-both sorted lexicographically. Numeric reference IDs apply to this release.
+AOD checks the Fast and Certified scores from the
+[CanDis v3.8.3 study](https://github.com/AlexandervonWu/ACGN/tree/v3.8.3/docs/experimental-results/v3.8.3)
+for all 1,849,678 eligible comparisons. It retains 1,106,735 nearest pairs
+from 4,323 references. For 5,481 submissions the minimum is unique. For
+the 37,339 ties, AOD chooses the first reference by alias then source
+path, both sorted lexicographically.
+
+Compared with v3.8, the minimum distance changed for 1,157 submissions,
+the set of nearest references changed for 318, and the primary reference
+changed for 206. For example, [#337](http://127.0.0.1:8791/#337) previously
+had only reference #263 at distance 11. It now has #253, #262 and #263 at
+distance 12, with #253 first. Submission IDs and reference IDs are stable
+across these two releases.
 
 The [target import](../data/targets.json) supplies endpoints for scoring
 only. Before typechecking and filtering, the original menu contains the
-primary target for 13,566 submissions and some minimum for 27,744.
+primary target for 13,571 submissions and some minimum for 27,730.
 These are upper bounds on coverage. AOD can still score a dialogue when
 the target is missing.
 
@@ -143,7 +158,9 @@ their order. CanDis distance and token edit count use different units.
 
 **Try your own repair** compares a draft against the target without changing
 the menu. A version 2 dialogue stores the primary script, tied IDs, scores
-by round and any current manual comparison under `v38`. The `archive`
-and `rounds[].recovery` fields preserve the archived operator scores.
+by round and any current manual comparison under the existing `v38` key.
+The `acgnRelease` field and the scored result’s `v38.release` identify the
+actual release. The `archive` and `rounds[].recovery` fields preserve the
+archived operator scores.
 
 </details>

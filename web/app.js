@@ -337,7 +337,7 @@ function result(s){
   }
 }
 // Score after the pool has been chosen. Neither the proposed answer nor the
-// v3.8 reference enters the example bank or the candidate filtering logic.
+// CanDis reference enters the example bank or the candidate filtering logic.
 function tally(result) {
   const t=el('div','','tally');
   for(const [key,name] of [['count','Count'],['locations','Locations'],['exact','Exact edits']]){
@@ -347,10 +347,10 @@ function tally(result) {
 }
 function describe(result){
   if(!result.forms)return 'No formula fits all answers. No recovery credit.';
-  if(result.exact)return 'Exact match to the primary v3.8 edit.';
+  if(result.exact)return 'Exact match to the primary CanDis edit.';
   if(result.nearestId!=null)return 'Matches another equally near reference (#'+result.nearestId+').';
   if(result.forms>1)return noun(result.forms,'distinct repair')+' remain. Exact recovery requires one.';
-  return 'The repair differs from every nearest v3.8 reference.';
+  return 'The repair differs from every nearest CanDis reference.';
 }
 function proposal(s){
   return s.draft??={body:s.r.body.trim(),support:s.r.suffix.slice(1).trim()};
@@ -399,10 +399,10 @@ function recoveryPanel(s){
   panel.replaceChildren();
   panel.hidden=s.screen!==3||!s.r.hasTarget;
   if(panel.hidden)return;
-  panel.append(row(el('h2','Edit recovery'),el('span','ACGN v3.8','tag')));
+  panel.append(row(el('h2','Edit recovery'),el('span','CanDis '+meta.acgnRelease,'tag')));
   const data=s.recovery?.v38;
   if(!data){
-    panel.append(el('p','Compare the surviving formulas with the closest v3.8 references, or write your own repair first.','small'));
+    panel.append(el('p','Compare the surviving formulas with the closest CanDis references, or write your own repair first.','small'));
     const reveal=btn('Compare edits',async()=>{
       reveal.disabled=true;
       try{await score(s);if(s===current)recoveryPanel(s)}
@@ -434,11 +434,11 @@ function recoveryPanel(s){
   panel.append(draftPanel(s));
   const source=el('pre',data.primary.body.trim(),'targetCode');
   if(data.primary.support.trim())source.append('\n\n'+data.primary.support.trim());
-  panel.append(el('h3','Derived v3.8 target'),source);
+  panel.append(el('h3','Derived target'),source);
   if(data.nearest[0].bounded!=='ok')panel.append(el('p',checkNote(data.nearest[0].bounded),'notice bad'));
   const n=data.nearest.length;
   panel.append(el('p',n===1?'One reference has the minimum CanDis distance.':
-    count(n)+' references tie for closest. The first in v3.8 ranking order is primary. Other exact matches are reported separately.','small'));
+    count(n)+' references tie for closest. The first by alias, then file path, is primary. Other exact matches are reported separately.','small'));
   const inspect=btn(n===1?'View edits and source ↗':'Explore all '+n+' references ↗',()=>inspectTargets(s,data));
   inspect.id='exploreTargets';
   panel.append(inspect);
@@ -577,14 +577,14 @@ function saveModel(s,a){
   const scope=' for '+r.scope+' but '+r.bitwidth+' Int'+(r.schema.temporal?', 1..10 steps':'');
   const check='after '.repeat(r.time)+'(aodProposed iff '+r.predicate+'c)';
   const menu=s.mode==='aod'?'AOD':'AOD '+s.mode;
-  const origin='// '+menu+' candidate '+a.index+' ('+a.kind+'). Check at the v3.8 observation time.';
+  const origin='// '+menu+' candidate '+a.index+' ('+a.kind+'). Check at the recorded observation time (ACGN '+meta.acgnRelease+').';
   const code=r.source+'\n'+origin+'\npred aodProposed {\n'+a.body+'\n}\ncheck aodAgreement { '+check+' }'+scope+'\n';
   download(fileStem(s)+'-'+a.index+'.als',code);
 }
 async function exportJSON(){
   const s=current,r=s.r;
   if(s.analysis)try{await score(s)}catch(e){if(s===current)error(e);return}
-  const x={version:2,mode:s.mode,grammar:s.analysis?.grammar??null,
+  const x={version:2,acgnRelease:meta.acgnRelease,mode:s.mode,grammar:s.analysis?.grammar??null,
     id:r.id,path:r.path,sha256:r.sha256,label:r.status,basis:r.basis,scope:r.scope,bitwidth:r.bitwidth,
     time:r.time,body:r.body,original:{instance:r.original,accept:r.accept},edited:{instance:s.edited,accept:s.accept},
     changes:changes(r.original,s.edited),answers:s.answers.map(a=>({instance:a.question.instance,accept:a.accept,by:'user'})),
@@ -596,7 +596,7 @@ function model(){
   const r=current.r;
   const section=el('details');
   section.append(el('summary','Historical AlloyStudio hints ('+r.trace.length+')'));
-  section.append(el('p','These AST operations are guidance from an earlier nearest-reference comparison. The v3.8 classification is used throughout.'));
+  section.append(el('p','These AST operations are guidance from an earlier nearest-reference comparison. AOD uses the ACGN classification throughout.'));
   for(const op of r.trace)section.append(el('pre',[op.kind,op.old,op.new?'→ '+op.new:'',op.term].filter(Boolean).join('  ')));
   dialog('Model · #'+r.id,el('p',r.path,'small'),el('pre',r.prefix+r.body+r.suffix),
     btn('Download original .als including the reference',()=>download(r.path.split('/').at(-1),r.source)),section);
@@ -646,6 +646,7 @@ $('resultStep').onclick=()=>showScreen(3);
 window.addEventListener('hashchange',openCase);
 async function init(){
   meta=await api('meta');
+  $('release').textContent='ACGN '+meta.acgnRelease;
   for(const g of Object.keys(meta.tasks))$('group').add(new Option(g,g));
   for(const option of $('status').options){
     const n=meta.counts[option.value]??(option.value==='FAULT'?meta.total-meta.counts.CORRECT:meta.total);

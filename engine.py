@@ -219,7 +219,8 @@ class Catalog:
         if len(self.index)!=61598 or len(self.raw)!=len(self.examples):
             raise ValueError('Incomplete catalog')
         self.meta={'tasks':{g:sorted(ps,key=lambda x:int(x[3:])) for g,ps in self.tasks.items()},
-                   'counts':self.report['labels'],'total':len(self.index),'targetCount':len(self.targets.rows)}
+                   'counts':self.report['labels'],'total':len(self.index),'targetCount':len(self.targets.rows),
+                   'acgnRelease':self.targets.release}
 
     def _index_sources(self,sources):
         peers=collections.defaultdict(collections.Counter)
@@ -228,7 +229,7 @@ class Catalog:
             g,p=sys.intern(r['group']),sys.intern(r['predicate'])
             if r['id']!=i: raise ValueError('Source ordering changed')
             if (i in self.targets.rows) != (r['status'] != 'CORRECT'):
-                raise ValueError('v3.8 target cohort mismatch')
+                raise ValueError('CanDis target cohort mismatch')
             self.tasks[g].add(p)
             self.by_group[g].append(i)
             self.by_task[g,p].append(i)

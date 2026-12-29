@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "closure_id": "aod-auth-7",
+  "closure_id": "aod-auth-8",
   "files": [
     {
       "path": "account_storage.py",
@@ -52,7 +52,7 @@
     },
     {
       "path": "proof/claims.json",
-      "sha256": "fd27d849cb6a9be35662042fefc23f8cc6ca6bb624ed2802aea1158380b7af92"
+      "sha256": "48a70d0ce8fc338d66128800465a9480f89e7bb9683de0d21b0e196d5b9d50f0"
     },
     {
       "path": "proof/extract.py",
@@ -76,7 +76,7 @@
     },
     {
       "path": "server.py",
-      "sha256": "218f1b47ec561e7bd73c6599c62f514de0c374bcc7183e75f16d7761d11123df"
+      "sha256": "4933d36e092acef9e215507cd096fa4b84324f33c1157d50fd51f6c280686810"
     }
   ]
 }

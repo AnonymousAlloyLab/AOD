@@ -35,6 +35,9 @@ async function exercise(browser) {
   assert.deepEqual(record.rounds.map(r=>r.indices.length), [5,3,2]);
   assert.deepEqual(record.rounds.at(-1).recovery, {count:true,locations:true,exact:false});
   assert.equal(record.check.result, 'equivalent');
+  assert.equal(record.acgnRelease, 'v3.8.3');
+  assert.equal(record.v38.release, record.acgnRelease);
+  assert.equal(await page.innerText('#release'), 'ACGN v3.8.3');
   assert.equal(record.v38.primary.id, 4183);
   assert.equal(record.v38.nearest.length, 11);
   assert.equal(record.v38.scores.length, record.rounds.length);
@@ -108,7 +111,7 @@ async function exercise(browser) {
   assert.match(await download('#detail button'),/fun onlyStates/);
   await click('close');
 
-  // Recover a primary v3.8 repair on a temporal case outside the historical set.
+  // Recover a primary CanDis repair on a temporal case outside the historical set.
   await page.goto(base + '#52568');
   await page.waitForFunction(()=>document.querySelector('#crumb').textContent.includes('#52568'));
   await click('start');
@@ -159,6 +162,14 @@ async function exercise(browser) {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),
                  false, 'Page overflows at width ' + width);
   }
+  await page.goto(base+'recovery');
+  await wait('#count .values small');
+  assert.equal(await page.inputValue('#cohort'), 'current');
+  assert.match(await page.textContent('#study'), /v3\.8\.3/);
+  assert.deepEqual(await page.locator('#count .values small').allTextContents(),
+                   ['534 cases','284 cases','706 cases']);
+  assert.equal(await download('#csv'), await fs.readFile(
+    require('node:path').resolve(__dirname,'../results/rescored-v383/comparison.csv'),'utf8'));
   assert.deepEqual(errors,[]);
 }
 

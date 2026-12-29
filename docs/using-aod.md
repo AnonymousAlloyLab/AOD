@@ -94,7 +94,7 @@ for the first time copies your edit and label. Each menu keeps its own answers.
   keep **Original AOD** and the suggested contrast. Start questions, answer
   **Reject, Accept, Reject, Accept** and choose **Compare edits**. The
   candidate count falls from 34 to 16, 9, 7 and finally one. The survivor
-  matches the primary v3.8 repair, reference #3732.
+  matches the primary CanDis v3.8.3 repair, reference #3732.
 - **Write a repair.** In [#6](http://127.0.0.1:8791/#6), start questions
   and open **Repairs**. Under **Try your own repair**, enter a predicate body
   and optional helpers. **Compare my repair** compares normalized source
@@ -103,7 +103,8 @@ for the first time copies your edit and label. Each menu keeps its own answers.
 - **See the study results.** Open [Recovery](http://127.0.0.1:8791/recovery)
   or the [archive](http://127.0.0.1:8791/recovery?cohort=archive). Select
   Q0 for the starting pair or Q1–Q8 for follow-ups. The [charts](recovery.md)
-  use saved answers from the reference predicate. Your answers stay separate.
+  use saved answers from the reference predicate. Switch from v3.8.3 to the
+  v3.8 study to compare scores on the same dialogues. Your answers stay separate.
 
 ## Get a hint
 

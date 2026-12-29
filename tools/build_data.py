@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the pinned ACGN v3.8 cohort in source-catalog order, with AlloyStudio annotations."""
+"""Build the pinned ACGN v3.8.3 cohort in source-catalog order, with AlloyStudio annotations."""
 import argparse
 import csv
 import gzip
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -11,19 +12,25 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-ACGN = Path.home() / ".codex/worktrees/v38-publication/ACGN"
+RELEASE = "v3.8.3"
+COMMIT = "0c0347d5884d7441ea826b8cc4c85345d6b01478"
+HEADLINE = f"docs/experimental-results/{RELEASE}/headline"
+ACGN = Path.home() / ".codex/worktrees/v383-publication/ACGN"
 STUDIO = Path.home() / "Live_Programming"
 OUT = Path(__file__).resolve().parents[1] / "data"
 LABELS = {"BOTH": 21857, "CORRECT": 18778, "OVERCONSTRAINED": 8230, "UNDERCONSTRAINED": 12733}
 STATUS = {"both": "BOTH", "under": "UNDERCONSTRAINED", "over": "OVERCONSTRAINED", "correct": "CORRECT"}
 SIZE = 61598
-# The v3.8 publication checkout and the AlloyStudio study have different membership paths.
+# v3.8.3 retains the v3.8 source catalog and its stable submission IDs.
+# The publication checkout and the AlloyStudio study have different membership paths.
 # Bind records by the move ledger, exact path and hash, never by a bare model ID.
 PIN = {
     "catalog": ("acgn", "docs/experimental-results/v3.8/native/cohort/source-catalog.tsv",
                 "890c3fbff3cf0daa5a6b6c5099f43ef0c8fea290af9026824e2d68ee4fafd35d"),
-    "pairs": ("acgn", "docs/experimental-results/v3.8/headline/paired-comparisons.jsonl.gz",
-              "1ff581d065b9fc9c1d82adc8cdbffbb4ca972ba852ada8151046f807074b8ca4"),
+    "pairs": ("acgn", f"{HEADLINE}/paired-comparisons.jsonl.gz",
+              "2405c06f6b43f144414c1e32b16a4d48e83445899b31bae1699151261ddd2e33"),
+    "receipt": ("acgn", f"{HEADLINE}/run-receipt.json",
+                "434bf856f0b2b894c06188733fe864fc78e38167a5713d0a1649eb13d5a91d0c"),
     "moves": ("acgn", "docs/predicate-rules/reclassified.csv",
               "707cc94f2053f401226a4c72deb4b82777dff16828c6819555e09058c86fe43e"),
     "directional": ("acgn", "docs/predicate-rules/directional-checks.jsonl.gz",
@@ -48,6 +55,14 @@ def sha(path):
         for part in iter(lambda: stream.read(1 << 20), b""):
             h.update(part)
     return h.hexdigest()
+
+
+def gzip_bytes(payload):
+    """Keep timestamps and the gzip OS byte stable across supported Python versions."""
+    stream = io.BytesIO()
+    with gzip.GzipFile(fileobj=stream, mode="wb", compresslevel=9, mtime=0) as gz:
+        gz.write(payload)
+    return stream.getvalue()
 
 
 def records(path):
@@ -143,6 +158,9 @@ def build(roots, output):
     for name, (root, suffix, expected) in PIN.items():
         files[name] = roots[root] / suffix
         check(sha(files[name]) == expected, f"SHA-256 mismatch for {files[name]}")
+    receipt = json.loads(files["receipt"].read_bytes())
+    check(receipt["status"] == "complete" and receipt["fullManifestVerified"]
+          and not receipt["git"]["dirty"], "Incomplete ACGN run")
     catalog = indexed(csv_records(files["catalog"]), "source", SIZE)
     moves = check_directions(files)
     modes = check_original_bounds(files, catalog)
@@ -199,8 +217,11 @@ def build(roots, output):
                     "ORIGINAL_SAT":2, "WIDTH_SAT":2}, bases)
     shutil.copyfile(files["directional"], output / "directional.jsonl.gz")
     provenance = {
-        "acgnRelease": "v3.8",
-        "acgnCommit": "9e7c51c82438450cb5eb4c6c4f56b9cccd424d4d",
+        "acgnRelease": RELEASE,
+        "acgnCommit": COMMIT,
+        "producer": receipt["git"]["commit"],
+        "producerJarSha256": receipt["experimentJar"]["sha256"],
+        "runId": receipt["runId"],
         "studioCheckout": "286e4ecbf8ed22d991068f7ca2e5f1e3258f7818",
         "inputs": {k: {"project": r, "path": p, "sha256": h} for k,(r,p,h) in PIN.items()},
         "idOrder": "1-based ACGN v3.8 source-catalog.tsv row number excluding header",
@@ -225,12 +246,12 @@ def build(roots, output):
     }
     (output / "provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n",
                                              encoding="utf-8")
-    print(f"Verified {SIZE:,} ACGN v3.8 submissions across {len(seen)} exercises. {dict(counts)}")
+    print(f"Verified {SIZE:,} ACGN {RELEASE} submissions across {len(seen)} exercises. {dict(counts)}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--acgn", type=Path, default=ACGN, help="ACGN v3.8 checkout")
+    parser.add_argument("--acgn", type=Path, default=ACGN, help=f"ACGN {RELEASE} checkout")
     parser.add_argument("--studio", type=Path, default=STUDIO, help="AlloyStudio checkout with archive")
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()

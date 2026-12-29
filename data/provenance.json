@@ -1,6 +1,6 @@
 {
-  "acgnCommit": "9e7c51c82438450cb5eb4c6c4f56b9cccd424d4d",
-  "acgnRelease": "v3.8",
+  "acgnCommit": "0c0347d5884d7441ea826b8cc4c85345d6b01478",
+  "acgnRelease": "v3.8.3",
   "ast": {
     "located": 480319,
     "nonemptyTracesByCurrentStatus": {
@@ -52,9 +52,9 @@
       "sha256": "707cc94f2053f401226a4c72deb4b82777dff16828c6819555e09058c86fe43e"
     },
     "pairs": {
-      "path": "docs/experimental-results/v3.8/headline/paired-comparisons.jsonl.gz",
+      "path": "docs/experimental-results/v3.8.3/headline/paired-comparisons.jsonl.gz",
       "project": "acgn",
-      "sha256": "1ff581d065b9fc9c1d82adc8cdbffbb4ca972ba852ada8151046f807074b8ca4"
+      "sha256": "2405c06f6b43f144414c1e32b16a4d48e83445899b31bae1699151261ddd2e33"
     },
     "payloads": {
       "path": "build/benchmarks/alloy4fun-v2/payloads.jsonl",
@@ -65,6 +65,11 @@
       "path": "exercises/catalogue.json",
       "project": "studio",
       "sha256": "d01226faae2c3a31e38f242cd5525ce96a97e896e0a74fa4be46f3d5be56a363"
+    },
+    "receipt": {
+      "path": "docs/experimental-results/v3.8.3/headline/run-receipt.json",
+      "project": "acgn",
+      "sha256": "434bf856f0b2b894c06188733fe864fc78e38167a5713d0a1649eb13d5a91d0c"
     },
     "responses": {
       "path": "build/benchmarks/alloy4fun-v2/ast-full/responses.jsonl.gz",
@@ -99,8 +104,11 @@
     "corpus.jsonl.gz": "85d7e80a86e6cc6640d90e3173a8501d09ec6b7fa92ba096f5e989687e362ff6",
     "directional.jsonl.gz": "9d6e492bafb0d685e7527c033d6e824b4afd899078f914bbc9993012b30a4a23"
   },
+  "producer": "4806008e6eebc2dea9cad349f6bde258850dd7e6",
+  "producerJarSha256": "0797d2d9f9aa96e017f48ae0119fccc5932b64095a02b2d55ddbf568c8106094",
   "prompt": "AlloyStudio reviewed descriptions. All 181 associated oracle bodies match the paired source payloads, including whitespace.",
   "rows": 61598,
+  "runId": "c418e744-d8b1-44fe-8b4f-dbfa1bc4e703",
   "status": {
     "BOTH": 21857,
     "CORRECT": 18778,

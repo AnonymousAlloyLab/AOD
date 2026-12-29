@@ -2,9 +2,14 @@
 
 Edit an Alloy instance, answer follow-up questions and see which repairs
 still fit your examples. AOD runs locally with 61,598 paired submissions
-from ACGN v3.8. Browsing, editing and the Alloy solver work offline.
+from [ACGN/CanDis v3.8.3](https://github.com/AlexandervonWu/ACGN/releases/tag/v3.8.3).
+Browsing, editing and the Alloy solver work offline.
 
 ## Start
+
+For **CanDis v3.8.3**, run `sh run.sh` or `run.cmd` from this checkout
+with Python and JDK 17+ installed, or [build a package](docs/verification.md#build-a-self-contained-package).
+The published AOD v1.1.0 downloads below still use the v3.8 targets.
 
 **Python and Java are included.** Choose your download, extract it to a fresh
 folder and start AOD from the extracted `AOD` directory. You only need a browser.
@@ -39,7 +44,8 @@ bring the matching atoms into view. Press Ctrl+C in the terminal to stop AOD.
 <a id="how-exact-recovery-is-scored"></a>
 
 The [recovery study](docs/recovery.md) compares repairs for 42,820 incorrect
-submissions across Q0–Q8. The 18,778 correct controls are excluded from
-edit scoring. See [target selection](docs/recovery.md#where-the-targets-come-from),
+submissions across Q0–Q8. The charts let you compare the original v3.8
+scores with the same dialogues rescored under v3.8.3. The 18,778 correct
+controls are excluded from edit scoring. See [target selection](docs/recovery.md#where-the-targets-come-from),
 [scoring](docs/recovery.md#how-exact-recovery-is-scored) and
 [expanded mutations](docs/studio.md).

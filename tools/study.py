@@ -11,6 +11,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from study import score, spans, tokens
+from tools.build_data import gzip_bytes
 
 
 def records(path):
@@ -95,5 +96,5 @@ if __name__ == '__main__':
     entries = build(parser.parse_args().output)
     data = json.dumps(entries, sort_keys=True, separators=(',', ':')).encode()
     dest = ROOT/'data/study.json.gz'
-    dest.write_bytes(gzip.compress(data, mtime=0))
-    print('Verified 61,598 v3.8 paths, statuses and hashes. Imported 2,236 repairs and 2,677 token positions.')
+    dest.write_bytes(gzip_bytes(data))
+    print('Verified 61,598 paths, statuses and hashes against the v3.8 crosswalk. Imported 2,236 repairs and 2,677 token positions.')

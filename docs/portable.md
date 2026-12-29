@@ -2,6 +2,10 @@
 
 [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Windows IIS](iis.md)
 
+Source builds include CanDis v3.8.3 targets. The older published v1.0.0
+archive below uses v3.8. For a local build, use the ZIP and checksum from
+the same build.
+
 Download [AOD.zip](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.0.0/AOD.zip)
 and [AOD.zip.sha256](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.0.0/AOD.zip.sha256)
 to the same new folder. Keep the ZIP intact until you check it.

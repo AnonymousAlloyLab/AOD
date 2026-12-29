@@ -71,14 +71,17 @@ function rounds(next){
   }
 }
 function cohort(){
-  const archive=$('cohort').value==='archive';
-  pairs=data[archive?'archive':'changes']||[];
+  const choice=$('cohort').value;
+  const archive=choice==='archive',current=choice==='current';
+  const report=key=>data[current?key+'_v383':key];
+  const comparison=archive?'archive':current?'changes_v383':'changes';
+  pairs=data[comparison]||[];
   const old=key=>data.historical.filter(r=>r.menu===key&&r.scoring==='archive');
-  const rows=archive?[old('aod'),old('mutations')]:[data.original,data.local];
+  const rows=archive?[old('aod'),old('mutations')]:[report('original'),report('local')];
   if(pairs.length===36){
     if(archive){
       rows.push(Array.from({length:9},(_,i)=>Object.fromEntries(pairs.filter(r=>r.round==='Q'+i).map(r=>[r.metric,r.studio]))));
-    }else rows.push(data.expanded);
+    }else rows.push(report('expanded'));
   }
   series=rows.map((rows,i)=>({...menus[i],rows}));
   total=+rows[0][0].total;
@@ -89,11 +92,13 @@ function cohort(){
     svg('path',{d:'M1 7H27',stroke:s.color,'stroke-width':2.5},g);
     dot(g,s,14,7,4.8);tag.append(s.label);$('legend').append(tag);
   }
+  $('study').textContent=current?'CanDis v3.8.3 · Rescored dialogues':archive?'Archived operator repairs':'ACGN v3.8 · Original study';
   $('scoring').textContent=archive?
-    'The archived operator edit is the target. All four measures require that repair to be available. Each rate uses 2,236 cases.':
+    'The archived operator edit is the target. All four measures require that repair to be available. Each rate uses 2,236 cases.':current?
+    'The primary CanDis v3.8.3 reference determines edit scores. All 42,820 dialogues per menu retain their original questions, answers and bounded checks.':
     'Each rate uses the same 42,820 submissions. Edit scores use the primary v3.8 reference. Semantic recovery is checked independently.';
-  $('csv').href='/api/download?report='+(archive?'archive':'changes');
-  $('csv').download=archive?'archived-2236.csv':'expanded-42820.csv';
+  $('csv').href='/api/download?report='+comparison;
+  $('csv').download=archive?'archived-2236.csv':current?'expanded-42820-v3.8.3.csv':'expanded-42820.csv';
   document.querySelector('.paired').hidden=!pairs.length;
   $('reportStatus').hidden=series.length===3;
   $('reportStatus').textContent=series.length===3?'':'Expanded results will appear after the full run is scored.';
@@ -104,7 +109,7 @@ async function init(){
   if(!res.ok)throw Error('Report data unavailable');
   data=await res.json();
   const query=new URLSearchParams(location.search);
-  if(query.get('cohort')==='archive')$('cohort').value='archive';
+  if(['archive','full'].includes(query.get('cohort')))$('cohort').value=query.get('cohort');
   if(/^[0-8]$/.test(query.get('q')))q=Number(query.get('q'));
   for(let i=0;i<=8;i++){
     const b=el('button','Q'+i);b.onclick=()=>rounds(i);$('rounds').append(b);

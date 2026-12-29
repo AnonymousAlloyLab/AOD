@@ -26,7 +26,9 @@ FILES={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/editor
 
 REPORTS = {'original':'oracle-v38/rates.csv','local':'mutations-v38/rates.csv',
            'expanded':'studio-v38/rates.csv','changes':'studio-v38/comparison.csv',
-           'historical':'matched-2236/rates.csv','archive':'studio-v38/archive-comparison.csv'}
+           'historical':'matched-2236/rates.csv','archive':'studio-v38/archive-comparison.csv',
+           'original_v383':'rescored-v383/original.csv','local_v383':'rescored-v383/local.csv',
+           'expanded_v383':'rescored-v383/expanded.csv','changes_v383':'rescored-v383/comparison.csv'}
 
 
 def reports():

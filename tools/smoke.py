@@ -131,6 +131,7 @@ def main():
     expected = json.loads((ROOT / 'data/provenance.json').read_text())
     require(meta['total'] == expected['rows'] == 61598 and meta['counts'] == expected['status'],
             'Metadata counts disagree')
+    require(meta['acgnRelease'] == expected['acgnRelease'], 'Incorrect ACGN release')
     require(meta['targetCount'] == 42820, 'Incorrect recovery coverage')
     faults, controls, exceptions = sample()
     tasks = {(g, p) for g, predicates in meta['tasks'].items() for p in predicates}

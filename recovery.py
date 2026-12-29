@@ -1,4 +1,4 @@
-"""Post-dialogue scoring against derived source edits from the frozen v3.8 ranking."""
+"""Post-dialogue scoring against derived source edits from the imported CanDis ranking."""
 import gzip
 import hashlib
 import json
@@ -28,28 +28,34 @@ def patch_source(row, ref):
 class Targets:
     def __init__(self):
         info = json.loads((DATA / 'targets.json').read_text())
+        provenance = json.loads((DATA / 'provenance.json').read_bytes())
+        self.release = info['release']
+        if (self.release != provenance['acgnRelease'] or
+                any(info[k] != provenance[k] for k in ('acgnCommit', 'producer', 'producerJarSha256', 'runId'))):
+            raise ValueError('CanDis ranking and corpus provenance disagree')
         blob = (DATA / 'targets.json.gz').read_bytes()
         if hashlib.sha256(blob).hexdigest() != info['targetsSha256']:
-            raise ValueError('v3.8 target file differs from its manifest')
+            raise ValueError('CanDis target file differs from its manifest')
         if info['corpusSha256'] != hashlib.sha256((DATA / 'corpus.jsonl.gz').read_bytes()).hexdigest():
-            raise ValueError('v3.8 targets belong to a different corpus')
+            raise ValueError('CanDis targets belong to a different corpus')
         # Over a million nearest-reference IDs use just 4,323 integers and
-        # 643 distinct ordered lists. Share them within this read-only table.
+        # a few hundred distinct ordered lists. Share them within this read-only table.
         table = json.loads(gzip.decompress(blob), parse_int=lru_cache(8192)(int))
         rankings = {}
         self.rows = {int(i): [distance, rankings.setdefault(tuple(ids), ids)]
                      for i, (distance, ids) in table.pop('rows').items()}
         self.refs = table['refs']
-        if len(self.rows) != 42820 or len(self.refs) != 4323:
-            raise ValueError('Incomplete v3.8 rankings')
+        self.minimum_pairs = sum(len(ids) for _, ids in self.rows.values())
+        if (len(self.rows) != 42820 or len(self.refs) != 4323 or
+                self.minimum_pairs != info['counts']['minimizers']):
+            raise ValueError('Incomplete CanDis rankings')
         # Tokenize only the small reference table up front. Keep these keys out of
         # candidate generation and the question policy.
         self.keys = [form(ref['body'], ref['support']) for ref in self.refs]
 
         self.checks = self._load_checks()
 
-    @staticmethod
-    def _load_checks():
+    def _load_checks(self):
         # A rebuild may have new inputs while a fresh solver replay is pending.
         path = DATA / 'targets-replay.json'
         if not path.exists():
@@ -58,7 +64,7 @@ class Targets:
         for name in ('targets.json.gz', 'corpus.jsonl.gz', 'examples.jsonl.gz'):
             if report['sha256']['data/' + name] != hashlib.sha256((DATA / name).read_bytes()).hexdigest():
                 return None
-        if (report['endpoints'] != 85640 or report['minimumPairs'] != 1106192 or
+        if (report['endpoints'] != 85640 or report['minimumPairs'] != self.minimum_pairs or
                 report['allByContext'].get('ok', 0) + len(report['diagnostics']) != report['allContexts']):
             return None
         return {(i, item['scope'], item['bitwidth'], item['time']): item['result']['status']
@@ -92,7 +98,7 @@ class Targets:
         # Deduplicate in menu selection order so each round visits the same
         # candidates first, independent of the process's string hash seed.
         scores = [assess(wanted, labels, dict.fromkeys(answers[k] for k in pool), edits) for pool in rounds]
-        result = dict(distance=distance, primary=self.refs[ids[0]], edits=wanted, scores=scores,
+        result = dict(release=self.release, distance=distance, primary=self.refs[ids[0]], edits=wanted, scores=scores,
                       matches=[dict(index=k, ref=labels[key]) for k, key in enumerate(answers) if key in labels],
                       nearest=[dict(id=i, name=self.refs[i]['name'], bounded=self._status(row, i)) for i in ids])
         if proposal is not None:

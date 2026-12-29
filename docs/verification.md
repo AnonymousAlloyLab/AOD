@@ -216,6 +216,31 @@ has its own replay commands.
 - [Local mutations only](../results/mutations-v38/README.md)
 - [Expanded mutations](../results/studio-v38/README.md)
 
+### Rescore the original dialogues with CanDis v3.8.3
+
+AOD imports the published CanDis rankings offline. Candidate generation,
+Alloy evaluation and question selection are independent of the imported
+targets. The [rescore](../tools/rescore.py) verifies the frozen files and
+all 42,820 rows per menu, including settings and terminal verdicts. It
+replays both rankings for every changed nearest-reference list and checks
+the original rates before writing [new results](../results/rescored-v383/summary.json).
+A change in distance alone leaves the token edits unchanged.
+
+Run the following in a full Git checkout. In a shallow checkout, pass
+`--baseline /path/to/v3.8/targets.json.gz` to the first command using
+`data/targets.json.gz` from AOD revision `183a607f`. The separate audit
+reconstructs every original-menu survivor set from the recorded votes
+and checks all Q0–Q8 totals with an independent alignment algorithm.
+
+```sh
+python3 -B tools/rescore.py
+mkdir -p .cache/rescored-v383
+cp results/oracle-v38/dialogues.jsonl.gz .cache/rescored-v383/
+cp results/rescored-v383/original.csv .cache/rescored-v383/rates.csv
+python3 -B tools/audit_experiment.py .cache/rescored-v383
+cmp .cache/rescored-v383/audit.json results/rescored-v383/original-audit.json
+```
+
 ## Corpus replay
 
 These Linux checks run without a server and update the replay reports.
@@ -234,7 +259,7 @@ python3 tools/check_recovery.py
 | [Extra examples](../data/questions.json) | One distinct legal follow-up evaluated for each of 61,598 pairs |
 | [Source edits](../data/recovery.json) | 42,820 primary scripts reconstructed, including 119 empty bodies. All positive and negative scoring fixtures passed. |
 | [API smoke test](../data/smoke.json) | 208 cases covering 181 exercises, 17 control families and 10 revised settings |
-| [Target checks](../data/targets-replay.json) | 85,640 primary endpoints agreed with the exercise. All 5,631 distinct patched modules and settings typechecked. |
+| [Target checks](../data/targets-replay.json) | 85,640 primary endpoints agreed with the exercise. All 5,702 distinct patched modules and settings typechecked. |
 
 The API sample split the pool in 201 cases. Alloy found two more splits,
 four bounded agreements and one counterexample to the common behavior.
@@ -244,19 +269,22 @@ This samples only some possible dialogues.
 
 Alloy confirmed bounded agreement for 42,813 primary targets. Seven timed
 out at enlarged scopes (12099, 12213, 28254, 28284, 28378, 28421, 28445).
-Across primary and tied targets, 5,616 of 5,631 checks completed. The 15
-timeouts affect 57 of 1,106,192 pairs. No check returned a counterexample.
+Across primary and tied targets, 5,683 of 5,702 checks completed. The 19
+timeouts affect 61 of 1,106,735 pairs. No check returned a counterexample.
 AOD flags unresolved checks separately from source recovery.
 
-After compilation, run the following commands **one at a time**.
-The verifier writes a report and exits with status 1 when diagnostics
-remain. Each retry reads the preceding report and revisits only timeouts.
-Timing can vary by machine.
+After compilation, run the commands separately. The first checks the
+endpoints and uses SAT4J, then retries timeouts with Glucose and MiniSat.
+The final two commands retry only timeouts. Each gives primary references
+60 seconds and tied alternatives 35 seconds. Each command writes the report
+and exits with status 1 if any diagnostics remain. Inspect the statuses
+before retrying. Timing can vary by machine. The checksum-pinned
+`tools/verify_targets.py` CLI belongs to the historical v3.8 study.
 
 ```sh
-python3 tools/verify_targets.py
-python3 tools/verify_targets.py --retry glucose --timeout 60 --tie-timeout 9
-python3 tools/verify_targets.py --retry minisat --timeout 40 --tie-timeout 10
+python3 tools/replay_targets.py -j 8
+python3 tools/replay_targets.py -j 8 --retry glucose
+python3 tools/replay_targets.py -j 12 --retry sat4j
 ```
 
 ## Optional data rebuild
@@ -264,10 +292,20 @@ python3 tools/verify_targets.py --retry minisat --timeout 40 --tie-timeout 10
 <details>
 <summary>Rebuild the committed data from the original research inputs</summary>
 
-Use a fresh Linux checkout. Supply the ACGN and AlloyStudio revisions in
-[provenance.json](../data/provenance.json) and the study's extracted
-`output` directory. AlloyStudio needs its benchmark payloads and AST
-responses. The [dependency hashes](../lib/dependencies.json) distinguish
+Use a fresh Linux checkout. Check out ACGN tag
+[`v3.8.3`](https://github.com/AlexandervonWu/ACGN/tree/v3.8.3) at
+`0c0347d5884d7441ea826b8cc4c85345d6b01478`. Its measured producer
+is `4806008e6eebc2dea9cad349f6bde258850dd7e6`. The tag contains
+the v3.8 source catalog that defines submission IDs and the new paired
+comparisons and rankings under `docs/experimental-results/v3.8.3/headline`.
+The importer checks the old study index against the v3.8 score file
+separately. [Provenance](../data/provenance.json) and the
+[target manifest](../data/targets.json) record the hashes, producer JAR
+identity and run ID. The CanDis experiment JAR is not needed at runtime.
+
+Supply the AlloyStudio checkout and benchmark archives identified in
+provenance, plus the original study’s extracted `output` directory.
+The [dependency hashes](../lib/dependencies.json) distinguish
 upstream archives from bundled ACGN copies, including the trimmed Alloy
 6.2.0 distribution. Source notices are in [lib](../lib/).
 
@@ -285,6 +323,7 @@ python3 tools/check_recovery.py
 The seed builder caches results in `.cache/witnesses.jsonl`. The example
 builder reads v3.8 directional evidence for reclassified cases and verifies
 pairs before updating the report. Rerun the [bounded reference checks](#bounded-reference-checks)
+and [rescore the study](#rescore-the-original-dialogues-with-candis-v383)
 to refresh their results. Restart AOD with the blank example config to
 load the rebuilt data, then update the API report in another terminal.
 

@@ -1,7 +1,9 @@
-"""Derived v3.8 source edits and tie-aware scoring, independent of the live app."""
+"""Derived CanDis source edits and tie-aware scoring, independent of the live app."""
 import gzip
 import hashlib
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -64,9 +66,56 @@ class TargetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.targets = Targets()
-        ids = {3, 6, 515, 1697, 25030, 59861}
+        ids = {3, 6, 337, 515, 1697, 25030, 59861}
         with gzip.open(DATA / 'corpus.jsonl.gz') as f:
             cls.rows = {i: json.loads(line) for i, line in enumerate(f, 1) if i in ids}
+
+    def test_v383_changes_a_unique_primary_into_a_tie(self):
+        # v3.8 selected 263 alone at distance 11. It remains a nearest
+        # reference but can no longer earn primary exact edit credit.
+        row = self.rows[337]
+        menu = [(self.targets.refs[i]['body'], 'peer') for i in (263, 253)]
+        result = self.targets.compare(row, menu, [[0], [1]])
+        self.assertEqual(result['release'], 'v3.8.3')
+        self.assertEqual(result['distance'], 12)
+        self.assertEqual(result['primary']['id'], 253)
+        self.assertEqual([r['id'] for r in result['nearest']], [253, 262, 263])
+        self.assertEqual(result['scores'][0]['nearestId'], 263)
+        self.assertFalse(result['scores'][0]['exact'])
+        self.assertTrue(result['scores'][1]['exact'])
+
+    def test_rejects_a_ranking_from_a_different_run(self):
+        info = json.loads((DATA / 'targets.json').read_bytes())
+        self.assertEqual(info['acgnCommit'], '0c0347d5884d7441ea826b8cc4c85345d6b01478')
+        self.assertEqual(info['producer'], '4806008e6eebc2dea9cad349f6bde258850dd7e6')
+        with TemporaryDirectory() as root, patch('recovery.DATA', Path(root)):
+            (Path(root) / 'provenance.json').write_bytes((DATA / 'provenance.json').read_bytes())
+            (Path(root) / 'targets.json').write_text(json.dumps(dict(info, runId='other')))
+            with self.assertRaisesRegex(ValueError, 'provenance disagree'):
+                Targets()
+
+    def test_replay_matches_active_minima(self):
+        self.assertEqual(self.targets.minimum_pairs, 1106735)
+        self.assertEqual(sum(len(ids) == 1 for _, ids in self.targets.rows.values()), 5481)
+        self.assertIsNotNone(self.targets.checks)
+        with patch.object(self.targets, 'minimum_pairs', 1106192):
+            self.assertIsNone(self.targets._load_checks())
+
+    def test_rescored_results_match_the_live_targets(self):
+        folder = DATA.parent / 'results/rescored-v383'
+        summary = json.loads((folder / 'summary.json').read_bytes())
+        info = json.loads((DATA / 'targets.json').read_bytes())
+        self.assertEqual(summary['release'], self.targets.release)
+        self.assertEqual(summary['producer'], info['producer'])
+        self.assertEqual(summary['rescoredPerMenu'], 318)
+        self.assertEqual(summary['changesFromV38']['primary'], 206)
+        audit = json.loads((folder / 'original-audit.json').read_bytes())
+        self.assertEqual(audit['sha256']['data/targets.json.gz'], info['targetsSha256'])
+        self.assertEqual(audit['sha256']['rates.csv'], summary['outputs']['original.csv'])
+        for base, hashes in [(DATA.parent, summary['inputs']), (folder, summary['outputs'])]:
+            for name, expected in hashes.items():
+                with self.subTest(name=name):
+                    self.assertEqual(hashlib.sha256((base / name).read_bytes()).hexdigest(), expected)
 
     def test_rank_order_survives_ties_and_normalization(self):
         row = self.rows[6]

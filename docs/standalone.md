@@ -1,4 +1,4 @@
-# AOD 1.1.0 quick starts
+# AOD standalone quick starts
 
 [Windows](#windows) · [macOS](#macos) · [Linux](#linux) · [Windows IIS](iis.md)
 
@@ -6,6 +6,10 @@
 If you already extracted the package, run `run.cmd` on Windows or
 `sh run.sh` on macOS and Linux from the `AOD` folder. Then
 [open the first example](#first-example).
+
+Check the **Submissions** badge for the bundled ACGN version. Builds from
+the current checkout use CanDis v3.8.3. The published v1.1.0 downloads below
+use v3.8. Use the checksum supplied alongside your own archive.
 
 For a new download, save the archive and its SHA-256 file together in a
 new folder. Run the commands for your platform in that folder. If the

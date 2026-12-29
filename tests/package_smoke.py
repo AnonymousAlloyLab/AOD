@@ -65,7 +65,17 @@ def exercise(port):
     meta = request('/api/meta')
     require(meta['total'] == 61598 and meta['targetCount'] == 42820, 'Incomplete catalog')
     reports = request('/api/reports')
-    require(len(reports) == 6, 'Incomplete report set')
+    # The macOS rehearsal also exercises the pinned v1.1.0 downloads.
+    if 'acgnRelease' in meta:
+        require(meta['acgnRelease'] == 'v3.8.3' and len(reports) == 10, 'Unexpected CanDis reports')
+        require(reports['original_v383'][-1]['count'] == '534' and
+                reports['original'][-1]['count'] == '535', 'Mixed study versions')
+        result = request('/api/recovery', dict(id=337, rounds=[[0]]))['v38']
+        require(result['release'] == meta['acgnRelease'] and result['distance'] == 12 and
+                result['primary']['id'] == 253 and [r['id'] for r in result['nearest']] == [253, 262, 263]
+                and all(r['bounded'] == 'ok' for r in result['nearest']), 'Wrong or unchecked target data')
+    else:
+        require(len(reports) == 6, 'Incomplete historical report set')
     for name, rows in reports.items():
         text = request('/api/download?report='+name, kind='text/csv')
         require(rows and list(csv.DictReader(StringIO(text))) == rows, 'CSV mismatch in '+name)

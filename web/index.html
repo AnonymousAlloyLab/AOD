@@ -19,7 +19,7 @@
 <div id="shade"></div>
 <aside id="aside" aria-label="Submissions">
   <div class="filters">
-    <div class="row spread"><h2>Submissions</h2><span class="tag">ACGN v3.8</span><button class="mobile" id="hide">Close</button></div>
+    <div class="row spread"><h2>Submissions</h2><span class="tag" id="release">ACGN</span><button class="mobile" id="hide">Close</button></div>
     <input id="query" type="search" aria-label="Find a submission" placeholder="Search ID, predicate or prompt">
     <div class="filterRow">
       <select id="group" aria-label="Model family"><option value="">All models</option></select>
@@ -31,7 +31,7 @@
       <option value="OVERCONSTRAINED">Overconstrained</option><option value="CORRECT">Correct</option>
     </select>
     <select id="basis" aria-label="Classification evidence">
-      <option value="">All evidence</option><option value="REVISED">Reclassified in v3.8</option>
+      <option value="">All evidence</option><option value="REVISED">Reclassified submissions</option>
       <option value="WIDER_SAT">Wider scope</option><option value="WIDTH_SAT">Different bitwidth</option>
       <option value="LATER_SAT">Later observation</option><option value="ORIGINAL_SAT">Revised at original scope</option>
     </select>
@@ -42,7 +42,7 @@
 </aside>
 <main>
   <div id="error" role="alert" hidden></div>
-  <div id="loading">Opening the v3.8 catalog…</div>
+  <div id="loading">Opening the catalog…</div>
   <div id="case" hidden>
     <div class="row spread wrap"><div id="crumb" class="row wrap"></div><div class="row"><button class="link" id="jumpInstance">Diagrams ↓</button><button class="plain" id="demo">Worked example</button><button id="reset">↺ Reset</button></div></div>
     <h1 id="prompt"></h1>
@@ -176,8 +176,8 @@
 </dialog>
 <template id="guide">
   <h3>Start from one of 61,598 submissions</h3>
-  <p>Browse 181 exercises across 17 model families. The labels come from ACGN v3.8. The 42,820 incorrect cases have a concrete disagreement with the reference. The 18,778 correct cases are controls with contrasting examples.</p>
-  <p>Underconstrained predicates allow something invalid. Overconstrained predicates exclude something valid. A submission marked “Both” makes both mistakes. Wider scopes, integer widths and later observations follow the v3.8 evidence.</p>
+  <p>Browse 181 exercises across 17 model families. ACGN supplies the labels. The 42,820 incorrect cases have a concrete disagreement with the reference. The 18,778 correct cases are controls with contrasting examples.</p>
+  <p>Underconstrained predicates allow something invalid. Overconstrained predicates exclude something valid. A submission marked “Both” makes both mistakes. Wider scopes, integer widths and later observations follow the recorded evidence.</p>
   <h3>Teach with outputs</h3>
   <p>Start with the supplied contrast or copy the original and change it. Add or remove atoms, change set membership and edit tuples. In temporal models, choose a frame and set the loop. The contrast is a starting example and may change several tuples.</p>
   <p>Label your edited output and answer the follow-ups yourself. AOD asks about the available instance that most evenly divides the remaining formulas. During questions, Undo revisits your last answer. Changing the pair starts a new dialogue.</p>
@@ -204,7 +204,7 @@
   <p>Any menu can miss a valid repair. Agreement on sampled examples is provisional. Run the bounded check to search for a distinguishing instance, then compare the common behavior with the reference. A time limit leaves the result unresolved.</p>
   <p>The worked example uses the original 15 operator changes. Accept both questions to narrow five repairs to two, then check them in Alloy.</p>
   <h3>Compare your source edits</h3>
-  <p>Open Repairs for any of the 42,820 incorrect submissions. Compare the remaining formulas or enter a repair of your own. AOD derives token edits from the nearest v3.8 references, including helper declarations. Count, locations and exact edits are scored against the first ranked reference. Each score requires agreement across every surviving formula. Other tied references can also be inspected.</p>
+  <p>Open Repairs for any of the 42,820 incorrect submissions. Compare the remaining formulas or enter a repair of your own. AOD derives token edits from the nearest CanDis references, including helper declarations. Count, locations and exact edits are scored against the first ranked reference. Each score requires agreement across every surviving formula. Other tied references can also be inspected.</p>
   <p>The original 2,236 archived operator repairs have a separate historical score. The derived edits describe a way to reach a reference. They cannot establish what the learner changed.</p>
   <h3>Read an example in plain language</h3>
   <p>Choose <b>Explain example</b> or <b>Explain question</b> for a summary. You can review the data without an account. For AI help, choose a model and select <b>Send</b>. On a public site, sign in or create an account first. Local installations use a configured key or ask for yours. AI explanations can make mistakes and never affect grading.</p>
