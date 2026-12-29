@@ -69,14 +69,25 @@ class AODServer(ThreadingHTTPServer):
         if self.slots is None:
             return super().process_request(request,client_address)
         if not self.slots.acquire(timeout=0.1):
+            body=b'{"error":"Server busy. Please try again shortly."}'
             try:
+                # This runs on the accept thread. Bound the write and let clients
+                # read the complete error without waiting for a clean EOF.
+                request.settimeout(0.05)
                 request.sendall(b'HTTP/1.0 503 Service Unavailable\r\n'
                                 b'Cache-Control: no-store\r\nRetry-After: 1\r\n'
-                                b'Content-Type: application/json\r\nConnection: close\r\n\r\n'
-                                b'{"error":"Server busy. Please try again shortly."}')
+                                b'Content-Type: application/json\r\nConnection: close\r\n'
+                                b'Content-Length: %d\r\n\r\n' % len(body) + body)
+                # Unread input can reset the connection on close. Discard at
+                # most 1 MiB of queued data without waiting for more.
+                request.setblocking(False)
+                for _ in range(16):
+                    if not request.recv(65536):
+                        break
             except OSError:
                 pass
-            self.shutdown_request(request)
+            finally:
+                self.shutdown_request(request)
             return
         try:
             super().process_request(request,client_address)

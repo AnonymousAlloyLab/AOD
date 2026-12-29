@@ -17,15 +17,15 @@
   },
   "builds": {
     "clean-A": {
-      "digest": "703c6f1028afc932af4e1d35c74e87eb69b816ab60caf85957eac898023d9c96",
+      "digest": "9779c338b1d8195b7853db7830907557ddfa628c6bc151adcb2f428147eef090",
       "status": "PASS"
     },
     "clean-B": {
-      "digest": "703c6f1028afc932af4e1d35c74e87eb69b816ab60caf85957eac898023d9c96",
+      "digest": "9779c338b1d8195b7853db7830907557ddfa628c6bc151adcb2f428147eef090",
       "status": "PASS"
     },
     "verifier": {
-      "digest": "703c6f1028afc932af4e1d35c74e87eb69b816ab60caf85957eac898023d9c96",
+      "digest": "9779c338b1d8195b7853db7830907557ddfa628c6bc151adcb2f428147eef090",
       "status": "PASS"
     }
   },
@@ -70,7 +70,7 @@
       "Concrete witnesses"
     ]
   },
-  "closure_id": "aod-auth-5",
+  "closure_id": "aod-auth-6",
   "correspondence": {
     "ambiguous_objects": 0,
     "by_group": {
@@ -733,35 +733,35 @@
         "GET /api/case": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 208,
+          "line": 219,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "GET /api/download": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 203,
+          "line": 214,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "GET /api/meta": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 207,
+          "line": 218,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "GET /api/reports": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 201,
+          "line": 212,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "GET /api/search": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 209,
+          "line": 220,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
@@ -892,20 +892,20 @@
           "theorem": "AOD.Http.guestIff"
         },
         "Handler.explanation": {
-          "claim": 181,
+          "claim": 192,
           "definition": "AOD.Http.gate",
-          "dispatch": 184,
-          "final": 182,
-          "line": 158,
-          "preview": 164,
+          "dispatch": 195,
+          "final": 193,
+          "line": 169,
+          "preview": 175,
           "source": "server.py",
           "theorem": "AOD.Http.providerIff"
         },
         "Handler.process": {
-          "cookie": 126,
+          "cookie": 137,
           "definition": "AOD.Http.route",
           "deployment": 58,
-          "line": 195,
+          "line": 206,
           "methods": [
             "GET",
             "POST"
@@ -916,75 +916,75 @@
         "POST /api/analyze": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 230,
+          "line": 241,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/auth/login": {
           "definition": "AOD.Http.route",
           "kind": "account",
-          "line": 134,
-          "selector": 224,
+          "line": 145,
+          "selector": 235,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/auth/logout": {
           "definition": "AOD.Http.route",
           "kind": "account",
-          "line": 134,
-          "selector": 224,
+          "line": 145,
+          "selector": 235,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/auth/register": {
           "definition": "AOD.Http.route",
           "kind": "account",
-          "line": 134,
-          "selector": 224,
+          "line": 145,
+          "selector": 235,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/check": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 239,
+          "line": 250,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/explain": {
           "definition": "AOD.Http.route",
           "kind": "generate",
-          "line": 227,
-          "selector": 226,
+          "line": 238,
+          "selector": 237,
           "source": "server.py",
           "theorem": "AOD.Http.generationIff"
         },
         "POST /api/explain/preview": {
           "definition": "AOD.Http.route",
           "kind": "preview",
-          "line": 227,
-          "selector": 226,
+          "line": 238,
+          "selector": 237,
           "source": "server.py",
           "theorem": "AOD.Http.generationIff"
         },
         "POST /api/recovery": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 235,
+          "line": 246,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/review": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 233,
+          "line": 244,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
         "POST /api/target": {
           "definition": "AOD.Http.route",
           "kind": "study",
-          "line": 237,
+          "line": 248,
           "source": "server.py",
           "theorem": "AOD.Http.guestIff"
         },
@@ -1088,11 +1088,11 @@
         "Handler.explanation": [
           {
             "guard": "permit",
-            "line": 158
+            "line": 169
           },
           {
             "guard": "permit",
-            "line": 182
+            "line": 193
           }
         ]
       },
@@ -1447,7 +1447,7 @@
     "SqlPolicy": "namespace AOD.Sql\ninductive Op where\n  | beginImmediate\n  | clock\n  | commit\n  | deleteExpired\n  | deleteSession\n  | insertSession\n  | insertUser\n  | readPassword\n  | readQuota\n  | readSession\n  | requireAnswer\n  | requireLive\n  | requireLogin\n  | requireQuota\n  | requireRegistration\n  | updateQuota\n  deriving DecidableEq, Repr\ndef claimOps : List Op := [.beginImmediate, .clock, .readSession, .requireLive, .readQuota, .requireQuota, .updateQuota, .commit]\ndef logoutOps : List Op := [.beginImmediate, .deleteSession, .commit]\ndef registerOps : List Op := [.requireAnswer, .beginImmediate, .insertUser, .requireRegistration, .clock, .deleteExpired, .insertSession, .commit]\ndef loginOps : List Op := [.readPassword, .requireLogin, .beginImmediate, .clock, .deleteExpired, .insertSession, .commit]\ndef userOps : List Op := [.clock, .readSession, .requireLive]\nend AOD.Sql\n"
   },
   "infrastructure_errors": [],
-  "input_root_hash": "f4db7b6baa6f6bfe2e60eb853e2b55e2c90541f096116f3a277f9059857d81e3",
+  "input_root_hash": "9d6d1610490cb8c94105c64660cabc13e08b2aaf228272649503a0d9ffedde4d",
   "provenance": {
     "Concrete witnesses": [
       "AOD.permitWitness",
@@ -1550,7 +1550,7 @@
   ],
   "schema_version": "1.0",
   "status": "VERIFIED",
-  "timestamp": "2026-12-29T10:45:34+00:00",
+  "timestamp": "2026-12-29T10:53:56+00:00",
   "verifier_hashes": {
     "V-AST": "5317c98370a5973bcca2e021c7c547d447341c9d77b2b3ae04a4c1aae6041d2e",
     "V-LEAN": "c387cec24b02888fcea8d62235304d7dec135de635d76d9c9ab126abbfc52bbe",

@@ -152,11 +152,17 @@ class SmallServerTests(unittest.TestCase):
             cat.case(True)
 
     def test_handler_limit_rejects_excess_then_recovers(self):
-        def get(path='/api/meta'):
+        def request(path='/api/meta', data=None):
             with closing(HTTPConnection(*self.server.server_address, timeout=5)) as conn:
-                conn.request('GET', path)
+                conn.request('GET' if data is None else 'POST', path, data,
+                             {'Content-Type':'application/json'})
                 response = conn.getresponse()
-                return response.status, json.loads(response.read())
+                if response.status == 503:
+                    self.assertEqual(response.getheader('Retry-After'), '1')
+                    self.assertIsNotNone(response.getheader('Content-Length'))
+                body = response.read()
+                self.assertEqual(response.getheader('Content-Length'), str(len(body)))
+                return response.status, json.loads(body)
 
         entered, release = threading.Semaphore(0), threading.Event()
 
@@ -169,14 +175,15 @@ class SmallServerTests(unittest.TestCase):
             active = []
             try:
                 for _ in range(8):
-                    active.append(clients.submit(get, '/api/search'))
+                    active.append(clients.submit(request, '/api/search'))
                     self.assertTrue(entered.acquire(timeout=2))
-                status, body = get()
-                self.assertEqual(status, 503)
-                self.assertIn('busy', body['error'])
+                for args in ((), ('/api/check', json.dumps({'padding':'x'*65536}))):
+                    status, body = request(*args)
+                    self.assertEqual(status, 503)
+                    self.assertIn('busy', body['error'])
             finally:
                 release.set()
-            for request in active:
-                self.assertEqual(request.result(), (200, {}))
+            for future in active:
+                self.assertEqual(future.result(), (200, {}))
         for _ in range(10):
-            self.assertEqual(get(), (200, self.catalog.meta))
+            self.assertEqual(request(), (200, self.catalog.meta))
