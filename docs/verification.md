@@ -8,9 +8,8 @@ On Windows, use `python` 3.13+ for package checks.
 
 ## Running on a small server
 
-Use this checkout or a package built from it. The published v1.1.0
-downloads predate the flag. For a local run without provider credentials,
-start AOD from its root directory.
+AOD v1.2.0 includes the `--small-server` option. For a local run
+without provider credentials, start AOD from its root directory.
 
 ```sh
 sh run.sh --small-server --config aod.config.example.json

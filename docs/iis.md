@@ -9,9 +9,9 @@ generated `web.config`.** Keep the app, keys and database outside it.
 - Use Windows Server with IIS 10, Windows PowerShell 5.1 or newer,
   [URL Rewrite 2.1](https://www.iis.net/downloads/microsoft/url-rewrite) and
   [Application Request Routing 3](https://www.iis.net/downloads/microsoft/application-request-routing).
-- Download [AOD-windows-x64.zip](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.1.0/AOD-windows-x64.zip)
+- Download [AOD-windows-x64.zip](https://github.com/AnonymousAlloyLab/AOD/releases/download/v1.2.0/AOD-windows-x64.zip)
   and compare its `Get-FileHash` SHA-256 with the
-  [release checksums](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.1.0).
+  [release checksums](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.2.0).
   Extract the entire archive to `C:\Apps` so that `C:\Apps\AOD\run.cmd`
   exists. The Windows x64 bundle includes Python and Java.
 - Use a dedicated hostname with a valid certificate. Browsers must connect
@@ -47,15 +47,13 @@ mismatched profile.
 C:\Apps\AOD\run.cmd --port 8791 --config C:\AOD-private\public.json --require-public-origin https://aod.example.org
 ```
 
-On a small host with a build that lists `--small-server` in `run.cmd --help`,
-append that flag to the same command, including in Task Scheduler. It runs
-one Alloy job at a time with a 256 MiB Java heap. At most four of eight
-HTTP handlers can run or wait on solver work, leaving capacity for
-browsing. Excess requests can receive HTTP 503. Use `--small-server` for
+On a small host, append `--small-server` to the same command, including
+in Task Scheduler. AOD runs one Alloy job at a time with a 256 MiB Java
+heap. At most four of eight HTTP handlers can run or wait on solver work,
+leaving capacity for browsing. Excess requests can receive HTTP 503. Use `--small-server` for
 an always-on service. For short sessions, `--small-server=burst` reduces
 JVM compilation work at startup and may cost more CPU later.
 Allow extra RAM for Python, native JVM memory, Windows and IIS.
-The v1.1.0 release predates the flag.
 
 ### 2. Set up the HTTPS proxy
 
@@ -92,7 +90,7 @@ curl.exe -i https://aod.example.org/api/explain -H "Origin: https://aod.example.
 curl.exe -i https://aod.example.org/public.json
 ```
 
-To offer AI, [configure a provider](https://github.com/AnonymousAlloyLab/AOD/blob/v1.1.0/docs/ai-setup.md)
+To offer AI, [configure a provider](https://github.com/AnonymousAlloyLab/AOD/blob/v1.2.0/docs/ai-setup.md)
 in the private JSON and restart AOD. Verify **Create account** enables
 sending and **Sign out** hides it again. Neither action calls a provider.
 
@@ -103,7 +101,7 @@ sending and **Sign out** hides it again. Neither action calls a provider.
   program to `C:\Windows\System32\cmd.exe`, **Start in** to `C:\Apps\AOD`
   and arguments to `/d /c call run.cmd --port 8791 --config C:\AOD-private\public.json --require-public-origin https://aod.example.org`.
   Disable the time limit, restart on failure and prevent overlapping runs.
-- If using the smaller [v1.0.0 portable ZIP](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.0.0),
+- If using the smaller [v1.2.0 portable ZIP](https://github.com/AnonymousAlloyLab/AOD/releases/tag/v1.2.0),
   put Python 3.13+ and 64-bit Java 17+ on the backend account's PATH.
 - Preserve the private config and database across upgrades. Protect backups.
   AOD checks database and journal permissions and rejects links and junctions.
